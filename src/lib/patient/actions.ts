@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { auth } from "@/lib/auth/config";
 import { db } from "@/lib/db/client";
+import { encryptMealName } from "@/lib/patient/meal-names";
 import {
   GLUCOSE_VALUE_MAX_MGDL,
   GLUCOSE_VALUE_MIN_MGDL,
@@ -153,7 +154,9 @@ export async function createMeal(
       patientId,
       carbsG: Math.round(carbsG),
       eatenAt,
-      name: typeof name === "string" && name.trim() ? name.trim() : null,
+      name: encryptMealName(
+        typeof name === "string" && name.trim() ? name.trim() : null
+      ),
     },
   });
 

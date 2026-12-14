@@ -3,6 +3,7 @@ import {
   DEFAULT_GLUCOSE_THRESHOLDS,
   HBA1C_TARGET_PERCENT,
   estimateHbA1c,
+  HBA1C_MIN_RECORDS,
   glucoseAlert,
   hba1cColor,
 } from "./glucose";
@@ -84,10 +85,19 @@ describe("estimateHbA1c", () => {
     expect(estimateHbA1c([])).toBeNull();
   });
 
+  it(`retorna null com menos de ${HBA1C_MIN_RECORDS} registros nos 90 dias`, () => {
+    const records = Array.from({ length: HBA1C_MIN_RECORDS - 1 }, () => ({
+      valueMgdl: 154,
+    }));
+    expect(estimateHbA1c(records)).toBeNull();
+  });
+
   it("aplica a fórmula ADAG (Nathan et al. 2008) sobre a média dos valores", () => {
     // media = 154 mg/dL -> (154 + 46.7) / 28.7 = 7.0%, a mesma relação
     // citada no documento de referência pra meta de HbA1c < 7%
-    const hba1c = estimateHbA1c([{ valueMgdl: 154 }]);
+    const hba1c = estimateHbA1c(
+      Array.from({ length: HBA1C_MIN_RECORDS }, () => ({ valueMgdl: 154 }))
+    );
     expect(hba1c).not.toBeNull();
     expect(hba1c).toBeCloseTo(7.0, 1);
   });

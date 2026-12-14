@@ -1,5 +1,9 @@
 import { auth } from "@/lib/auth/config";
 import { db } from "@/lib/db/client";
+import {
+  withPlainLinkedMeal,
+  withPlainMealName,
+} from "@/lib/patient/meal-names";
 import { AppMain } from "@/components/AppMain";
 import { RelatorioPdfButton } from "@/components/patient/RelatorioPdfButton";
 import { buildReportHistories } from "@/lib/patient/history";
@@ -51,8 +55,8 @@ export default async function RelatoriosPage() {
 
   const thresholds = toGlucoseThresholds(thresholdsRow);
   const reportHistories = buildReportHistories(
-    glucoseRecords30d,
-    meals30d,
+    glucoseRecords30d.map(withPlainLinkedMeal),
+    meals30d.map(withPlainMealName),
     thresholds
   );
   const hba1c = estimateHbA1c(glucoseRecords90d);

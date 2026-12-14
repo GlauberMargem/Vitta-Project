@@ -146,7 +146,7 @@ export function hba1cStatus(value: number): HbA1cStatus {
 
 /** Fórmula ADAG (Nathan et al., Diabetes Care 2008) — ver specs/04-modelo-de-dados.md */
 export function estimateHbA1c(records: { valueMgdl: number }[]): number | null {
-  if (records.length === 0) return null;
+  if (records.length < HBA1C_MIN_RECORDS) return null;
   const average =
     records.reduce((sum, record) => sum + record.valueMgdl, 0) / records.length;
   return (average + 46.7) / 28.7;

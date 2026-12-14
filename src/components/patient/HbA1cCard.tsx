@@ -1,5 +1,6 @@
 import {
   HBA1C_LOW_PERCENT,
+  HBA1C_MIN_RECORDS,
   HBA1C_TARGET_PERCENT,
   hba1cColor,
   hba1cStatus,
@@ -12,12 +13,28 @@ const LOW_COLOR = "#B45309"; // âmbar escuro (contraste AA sobre branco)
 export function HbA1cCard({
   hba1c,
   patientName,
+  recordCount,
 }: {
   hba1c: number | null;
   patientName?: string;
+  /** Registros de glicose dos últimos 90 dias; explica por que não há estimativa. */
+  recordCount?: number;
 }) {
   if (hba1c === null) {
-    return null;
+    if (recordCount === undefined) return null;
+    const missing = Math.max(0, HBA1C_MIN_RECORDS - recordCount);
+    return (
+      <section className="rounded-lg bg-card p-5 shadow-sm">
+        <p className="text-sm text-muted-foreground">
+          {patientName
+            ? `Hemoglobina glicada estimada de ${patientName}: ainda sem dados suficientes`
+            : "Sua hemoglobina glicada estimada aparece aqui"}{" "}
+          — são necessários pelo menos {HBA1C_MIN_RECORDS} registros de glicose
+          nos últimos 90 dias ({recordCount} até agora
+          {missing > 0 ? `, faltam ${missing}` : ""}).
+        </p>
+      </section>
+    );
   }
   const status = hba1cStatus(hba1c);
   // Sprint 5 (U9): valor abaixo de HBA1C_LOW_PERCENT não aparece em verde

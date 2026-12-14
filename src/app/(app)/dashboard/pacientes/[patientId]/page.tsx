@@ -4,6 +4,10 @@ import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { auth } from "@/lib/auth/config";
 import { db } from "@/lib/db/client";
+import {
+  withPlainLinkedMeal,
+  withPlainMealName,
+} from "@/lib/patient/meal-names";
 import { AppMain } from "@/components/AppMain";
 import { GlicemiaChartCard } from "@/components/patient/GlicemiaChartCardLazy";
 import { HbA1cCard } from "@/components/patient/HbA1cCard";
@@ -93,10 +97,14 @@ export default async function PatientDetailPage({
   ]);
 
   const thresholds = toGlucoseThresholds(link.patient);
-  const history = buildHistory(glucoseRecords, meals, thresholds);
+  const history = buildHistory(
+    glucoseRecords.map(withPlainLinkedMeal),
+    meals.map(withPlainMealName),
+    thresholds
+  );
   const reportHistories = buildReportHistories(
-    glucoseRecords30d,
-    meals30d,
+    glucoseRecords30d.map(withPlainLinkedMeal),
+    meals30d.map(withPlainMealName),
     thresholds
   );
   const dailySeries = buildDailyGlucoseSeries(glucoseRecords90d);
@@ -124,7 +132,11 @@ export default async function PatientDetailPage({
         </p>
       </div>
 
-      <HbA1cCard hba1c={hba1c} patientName={patientName} />
+      <HbA1cCard
+        hba1c={hba1c}
+        patientName={patientName}
+        recordCount={glucoseRecords90d.length}
+      />
 
       <GlicemiaChartCard
         daily={dailySeries}

@@ -1,4 +1,5 @@
-// Criptografa (AES-256-GCM) as anotações clínicas e mensagens do chat que
+// Criptografa (AES-256-GCM) as anotações clínicas, mensagens do chat e nomes
+// de refeição (G2) que
 // ainda estão em texto puro no banco — RNF03. Pode rodar mais de uma vez:
 // linhas já criptografadas (prefixo "enc:v1:") são ignoradas.
 // Uso: node scripts/encrypt-existing-data.mjs
@@ -19,6 +20,7 @@ function encrypt(plain, key) {
 const TARGETS = [
   { table: "clinical_notes", column: "note" },
   { table: "messages", column: "body" },
+  { table: "meals", column: "name" },
 ];
 
 export async function encryptExistingData(client) {
@@ -29,7 +31,7 @@ export async function encryptExistingData(client) {
   const result = {};
   for (const { table, column } of TARGETS) {
     const { rows } = await client.query(
-      `SELECT id, ${column} AS value FROM ${table} WHERE ${column} NOT LIKE 'enc:v1:%'`
+      `SELECT id, ${column} AS value FROM ${table} WHERE ${column} IS NOT NULL AND ${column} NOT LIKE 'enc:v1:%'`
     );
     for (const row of rows) {
       await client.query(`UPDATE ${table} SET ${column} = $1 WHERE id = $2`, [

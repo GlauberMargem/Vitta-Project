@@ -1,6 +1,11 @@
 import Link from "next/link";
 import { auth } from "@/lib/auth/config";
 import { db } from "@/lib/db/client";
+import {
+  uniqueMealNames,
+  withPlainLinkedMeal,
+  withPlainMealName,
+} from "@/lib/patient/meal-names";
 import { AppMain } from "@/components/AppMain";
 import { GreetingHeader } from "@/components/GreetingHeader";
 import { AcoesRapidas } from "@/components/patient/AcoesRapidas";
@@ -73,9 +78,9 @@ export default async function DashboardPage() {
       }),
       db.meal.findMany({
         where: { patientId, name: { not: null } },
-        distinct: ["name"],
+        orderBy: { eatenAt: "desc" },
         select: { name: true },
-        take: 20,
+        take: 200,
       }),
       db.glucoseRecord.findMany({
         where: { patientId, measuredAt: { gte: ninetyDaysAgo } },
@@ -94,11 +99,11 @@ export default async function DashboardPage() {
     ]);
 
   const thresholds = toGlucoseThresholds(thresholdsRow);
-  const history = buildHistory(glucoseRecords, meals, thresholds);
+  const plainGlucoseRecords = glucoseRecords.map(withPlainLinkedMeal);
+  const plainMeals = meals.map(withPlainMealName);
+  const history = buildHistory(plainGlucoseRecords, plainMeals, thresholds);
 
-  const mealNameSuggestions = mealNameRows
-    .map((row) => row.name)
-    .filter((name): name is string => Boolean(name));
+  const mealNameSuggestions = uniqueMealNames(mealNameRows);
 
   const dailySeries = buildDailyGlucoseSeries(glucoseRecords90d);
   const weeklySeries = buildWeeklyGlucoseSeries(glucoseRecords90d);
@@ -110,15 +115,15 @@ export default async function DashboardPage() {
     <AppMain>
       <GreetingHeader name={session.user.name ?? "Paciente"} />
 
-      <HbA1cCard hba1c={hba1c} />
+      <HbA1cCard hba1c={hba1c} recordCount={glucoseRecords90d.length} />
 
       <section className="rounded-lg bg-card p-5 shadow-sm">
         <h2 className="mb-3 font-heading text-base font-semibold text-foreground">
           Ações
         </h2>
         <AcoesRapidas
-          recentMeals={meals}
-          recentGlucoseRecords={glucoseRecords}
+          recentMeals={plainMeals}
+          recentGlucoseRecords={plainGlucoseRecords}
           mealNameSuggestions={mealNameSuggestions}
         />
       </section>
