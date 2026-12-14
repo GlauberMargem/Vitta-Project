@@ -3,6 +3,7 @@
 import { useActionState, useState } from "react";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
+import { PrivacyConsentField } from "@/components/PrivacyConsentField";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
@@ -220,6 +221,8 @@ export function CadastroForm() {
             </div>
           </>
         )}
+
+        <PrivacyConsentField required={step === 2} />
 
         {errorMessage ? (
           <p className="text-sm text-destructive" role="alert">

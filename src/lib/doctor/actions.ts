@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { auth } from "@/lib/auth/config";
 import { db } from "@/lib/db/client";
 import { Prisma } from "@/generated/prisma/client";
+import { encryptField } from "@/lib/crypto/field-encryption";
 
 async function requireDoctorId(): Promise<string> {
   const session = await auth();
@@ -108,7 +109,7 @@ export async function createClinicalNote(
   }
 
   await db.clinicalNote.create({
-    data: { linkId, doctorId, note: note.trim() },
+    data: { linkId, doctorId, note: encryptField(note.trim()) },
   });
 
   revalidatePath(`/dashboard/pacientes/${link.patientId}`);

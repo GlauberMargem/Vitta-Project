@@ -1,3 +1,4 @@
+import { decryptField } from "@/lib/crypto/field-encryption";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
@@ -161,7 +162,7 @@ export default async function PatientDetailPage({
             {clinicalNotes.map((clinicalNote) => (
               <li key={clinicalNote.id} className="text-sm">
                 <p className="whitespace-pre-wrap text-foreground">
-                  {clinicalNote.note}
+                  {decryptField(clinicalNote.note)}
                 </p>
                 <time
                   className="text-xs text-muted-foreground"

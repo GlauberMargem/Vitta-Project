@@ -56,11 +56,15 @@ model User {
   // URL pública do arquivo no Vercel Blob — ver specs/08-design-system.md,
   // "Avatar" e src/lib/profile/actions.ts (updateAvatar)
   avatarUrl    String?  @map("avatar_url")
+  // Data do aceite da Política de Privacidade no cadastro (LGPD, art. 11, I).
+  // Null só para contas criadas antes desse aceite existir.
+  privacyConsentAt DateTime? @map("privacy_consent_at")
   createdAt    DateTime @default(now()) @map("created_at")
 
   patientProfile PatientProfile?
   doctorProfile  DoctorProfile?
   sentMessages   Message[]
+  passwordResetTokens PasswordResetToken[]
 
   @@map("users")
 }
@@ -175,4 +179,22 @@ model ClinicalNote {
   link PatientDoctorLink @relation(fields: [linkId], references: [id], onDelete: Cascade)
 
   @@map("clinical_notes")
+}
+
+// Recuperação de senha por e-mail (correção do problema P2 da avaliação
+// heurística) — guarda só o hash SHA-256 do token; o token em si vai apenas
+// no link do e-mail. Uso único, expira em 1 hora. Ver
+// specs/05-arquitetura.md, "Recuperação de senha".
+model PasswordResetToken {
+  id        String    @id @default(uuid()) @db.Uuid
+  userId    String    @map("user_id") @db.Uuid
+  tokenHash String    @unique @map("token_hash")
+  expiresAt DateTime  @map("expires_at")
+  usedAt    DateTime? @map("used_at")
+  createdAt DateTime  @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("password_reset_tokens")
 }

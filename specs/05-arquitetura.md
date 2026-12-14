@@ -504,3 +504,66 @@ mensagens seedadas direto no banco, as duas páginas renderizam o
 si só carrega no cliente (`useEffect`, depois da hidratação) — não dá pra
 confirmar por curl, precisa de teste manual no navegador pra validar o
 polling e o envio de verdade.
+
+## Recuperação de senha por e-mail (2026-12-13)
+
+Substitui o link "Fale com o suporte" (problema P2 da avaliação heurística,
+apontado pela banca como não resolvido). Fluxo: `/login` → "Esqueci minha
+senha" → `/recuperar-senha` (pede o email) → e-mail com link
+`/redefinir-senha?token=...` → nova senha.
+
+- Token de 256 bits (`randomBytes(32)`, base64url); no banco só o hash
+  SHA-256 (`password_reset_tokens`). Vazamento do banco não dá acesso ao link.
+- Uso único e validade de 1 hora. Um pedido novo invalida os anteriores. A
+  troca marca o token como usado na mesma transação (dois envios simultâneos:
+  só o primeiro vale).
+- Resposta igual exista ou não a conta (não revela quais emails estão
+  cadastrados). Conta só-Google não tem senha e não recebe e-mail.
+- No máximo um e-mail a cada 2 minutos por conta.
+- Envio por SMTP (`nodemailer`, variáveis `SMTP_*` no `.env`). Sem
+  `SMTP_HOST`, o e-mail é só escrito no terminal do servidor (teste local).
+- Lógica pura em `src/lib/auth/password-reset.ts` (com testes); server
+  actions em `src/lib/auth/password-reset-actions.ts`.
+
+## Criptografia de dados sensíveis (RNF03, 2026-12-13)
+
+Campos de texto livre com informação clínica são criptografados pela própria
+aplicação antes de ir para o banco: `clinical_notes.note` e `messages.body`.
+AES-256-GCM (`node:crypto`), IV aleatório de 12 bytes por valor, tag de
+autenticação de 16 bytes. Formato gravado: `enc:v1:` + base64(iv | tag |
+texto cifrado). Chave de 32 bytes em `DATA_ENCRYPTION_KEY` (só no servidor).
+
+- `src/lib/crypto/field-encryption.ts` (com testes): `encryptField` na
+  gravação (chat e anotação), `decryptField` na leitura. Valor sem o prefixo
+  é devolvido como está, para conviver com dados antigos.
+- `scripts/encrypt-existing-data.mjs` criptografa as linhas antigas em texto
+  puro (idempotente). O seed de demonstração já roda essa etapa.
+- Fora da criptografia por campo, por decisão: valores de glicose,
+  carboidratos e datas (o banco precisa deles para ordenar, filtrar e
+  agregar — gráficos, HbA1c, alertas) e nomes de refeição (usados na
+  sugestão por `distinct`). Esses ficam protegidos pelo controle de acesso
+  por vínculo e pela criptografia em repouso do provedor do banco na
+  publicação.
+- Perder a chave significa perder as anotações e mensagens já gravadas.
+
+## Consentimento LGPD no cadastro (2026-12-13)
+
+Checkbox obrigatório (`PrivacyConsentField`) na etapa 2 do cadastro e ao
+completar o cadastro via Google, com link para `/privacidade`. Validado de
+novo no servidor (`hasPrivacyConsent` em `src/lib/auth/actions.ts`); a data
+do aceite vai em `users.privacy_consent_at`. Base legal para dado de saúde:
+consentimento específico e destacado (LGPD, art. 11, I). A página
+`/privacidade` só descreve o que o sistema faz de fato — atualizar junto se
+mudar coleta, compartilhamento ou segurança. No login com Google o sistema
+guarda só nome e email confirmado (ver `jwt` em `src/lib/auth/config.ts`).
+
+## Desempenho (LCP) — fontes sem preload (2026-12-13)
+
+O LCP de todas as páginas medidas era texto, com quase todo o tempo em
+"render delay". As 7 fontes (Poppins 4 pesos + Quicksand 3 pesos, ~80 KB)
+eram pré-carregadas com prioridade alta e disputavam a rede com o HTML e o
+JS. Com `preload: false` nas duas fontes (`src/app/layout.tsx`), a mediana
+do LCP (Lighthouse 12.8.2, mobile, 5 execuções, versão de produção local)
+caiu em todas as 6 páginas. Custo: FCP um pouco maior e CLS de até 0,056
+(abaixo de 0,1, faixa "boa"). Dados brutos e tabela em
+`docs/avaliacao/lighthouse-sprint1.md`.

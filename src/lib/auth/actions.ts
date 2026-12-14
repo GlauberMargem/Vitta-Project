@@ -33,6 +33,15 @@ export async function authenticate(
   }
 }
 
+/** O checkbox também é `required` no formulário; a checagem aqui garante o
+ * aceite mesmo se o formulário for enviado sem passar pelo navegador. */
+function hasPrivacyConsent(formData: FormData): boolean {
+  return formData.get("privacyConsent") === "on";
+}
+
+const PRIVACY_CONSENT_ERROR =
+  "Para criar a conta, é preciso aceitar a Política de Privacidade.";
+
 type ProfileInput =
   | { role: "PATIENT"; birthDate: Date; diabetesType: DiabetesType }
   | { role: "DOCTOR"; crm: string; specialty: string };
@@ -107,6 +116,10 @@ export async function registerUser(
     return "Selecione o perfil (paciente ou médico).";
   }
 
+  if (!hasPrivacyConsent(formData)) {
+    return PRIVACY_CONSENT_ERROR;
+  }
+
   const trimmedEmail = email.trim();
   const existing = await db.user.findUnique({ where: { email: trimmedEmail } });
   if (existing) {
@@ -126,6 +139,7 @@ export async function registerUser(
       email: trimmedEmail,
       passwordHash,
       role: profile.role,
+      privacyConsentAt: new Date(),
       ...(profile.role === "PATIENT"
         ? {
             patientProfile: {
@@ -179,11 +193,15 @@ export async function completeGoogleSignup(
   if (typeof profile === "string") {
     return profile;
   }
+  if (!hasPrivacyConsent(formData)) {
+    return PRIVACY_CONSENT_ERROR;
+  }
 
   await db.user.update({
     where: { id: session.user.id },
     data: {
       role: profile.role,
+      privacyConsentAt: new Date(),
       ...(profile.role === "PATIENT"
         ? {
             patientProfile: {

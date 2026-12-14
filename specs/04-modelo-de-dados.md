@@ -15,6 +15,7 @@ Conta genérica, base para os dois perfis.
 | email | text unique | |
 | password_hash | text | nullable se login só via OAuth |
 | role | enum('patient','doctor') | define qual profile table consultar |
+| privacy_consent_at | timestamptz | nullable — data do aceite da Política de Privacidade no cadastro (LGPD, art. 11, I); null só em conta anterior a 2026-12-13 |
 | created_at | timestamptz | |
 
 ### `patient_profiles`
@@ -223,7 +224,7 @@ Anotação clínica do médico — RF09. Entidade separada dos dados do paciente
 | id | uuid PK | |
 | link_id | uuid FK → patient_doctor_links.id | garante que só existe se houver vínculo ativo |
 | doctor_id | uuid FK → doctor_profiles.user_id | |
-| note | text | |
+| note | text | criptografado (AES-256-GCM, prefixo `enc:v1:`) — ver 05-arquitetura.md, "Criptografia de dados sensíveis" |
 | created_at | timestamptz | |
 
 ## Índices essenciais (RNF06)
@@ -237,3 +238,17 @@ Anotação clínica do médico — RF09. Entidade separada dos dados do paciente
 
 - Notificações push (RF12 é motivacional simples, calculável on-the-fly a partir de
   `glucose_records`, não precisa de tabela própria no MVP).
+
+### `password_reset_tokens` (2026-12-13)
+Recuperação de senha por e-mail (correção do problema P2 da avaliação heurística).
+
+| Campo | Tipo | Observação |
+|---|---|---|
+| id | uuid PK | |
+| user_id | uuid FK → users.id | cascade |
+| token_hash | text unique | SHA-256 do token; o token em si só existe no link do e-mail |
+| expires_at | timestamptz | criação + 1 hora |
+| used_at | timestamptz | nullable — preenchido no uso; pedido novo invalida os anteriores |
+| created_at | timestamptz | |
+
+`messages.body` também é gravado criptografado (mesmo formato de `clinical_notes.note`).

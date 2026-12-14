@@ -2,6 +2,7 @@
 
 import { auth } from "@/lib/auth/config";
 import { db } from "@/lib/db/client";
+import { decryptField, encryptField } from "@/lib/crypto/field-encryption";
 
 export type ChatMessage = {
   id: string;
@@ -42,7 +43,7 @@ export async function getMessages(linkId: string): Promise<ChatMessage[]> {
 
   return messages.map((message) => ({
     id: message.id,
-    body: message.body,
+    body: decryptField(message.body),
     createdAt: message.createdAt.toISOString(),
     isMine: message.senderId === userId,
   }));
@@ -68,7 +69,7 @@ export async function sendMessage(
   const { userId } = await requireActiveLink(linkId);
 
   await db.message.create({
-    data: { linkId, senderId: userId, body: body.trim() },
+    data: { linkId, senderId: userId, body: encryptField(body.trim()) },
   });
 
   return null;

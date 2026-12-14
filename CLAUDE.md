@@ -84,6 +84,11 @@ src/app/(app)/[...slug]/       catch-all: sem sessão redireciona pra /login, co
                                 Route group não adiciona prefixo na URL — esse catch-all pega qualquer
                                 caminho não mapeado do app inteiro, não só "dentro" de /dashboard etc. Ver
                                 05-arquitetura.md, "404 e rota inexistente dentro da área logada"
+src/app/recuperar-senha/       pede o email e envia o link de redefinição (2026-12-13, ver 05-arquitetura.md,
+                                "Recuperação de senha por e-mail")
+src/app/redefinir-senha/       valida o token do link (uso único, 1 h) e grava a nova senha
+src/app/privacidade/           Política de Privacidade aceita no cadastro (LGPD) — descrever só o que o
+                                sistema faz de fato
 src/app/api/auth/[...nextauth]/route.ts  handler do Auth.js
 src/assets/images/              assets importados diretamente no código (logos etc.) — `import logo from
                                 "@/assets/images/arquivo.svg"` + `next/image`, dimensões inferidas
@@ -140,6 +145,17 @@ src/lib/auth/config.ts         config Auth.js completa (providers credenciais + 
                                 do app; signIn recusa Google se o email já tem conta por
                                 senha (sem vínculo automático, ver 05-arquitetura.md); jwt faz
                                 find-or-create por email (cadastro pendente, role null)
+src/lib/auth/password-reset.ts  token de redefinição de senha (geração, hash, validade) — com testes;
+                                server actions em password-reset-actions.ts
+src/lib/crypto/field-encryption.ts  AES-256-GCM dos campos clinical_notes.note e messages.body (RNF03,
+                                chave em DATA_ENCRYPTION_KEY) — ver 05-arquitetura.md, "Criptografia de
+                                dados sensíveis"
+src/lib/email/send.ts          envio de e-mail por SMTP (sem SMTP_HOST, só escreve no terminal)
+scripts/encrypt-existing-data.mjs  criptografa anotações/mensagens antigas em texto puro (idempotente)
+docs/avaliacao/gaps.md         pendências abertas para decidir com o orientador (deploy, escopo da
+                                criptografia, SMTP etc.) — consultar antes de mexer nesses pontos
+prisma/seed-demo.sql + .mjs    dados de demonstração, só usuários de TESTE (apaga todos os usuários!) —
+                                `node prisma/seed-demo.mjs`, senha Teste@123
 src/lib/auth/actions.ts        server actions: authenticate (login), registerUser (cadastro),
                                 completeGoogleSignup (completa perfil pendente de login Google), logout
 src/lib/patient/actions.ts     server actions: createGlucoseRecord (aceita linkedMealId opcional, retorna

@@ -7,12 +7,17 @@ const poppins = Poppins({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-poppins",
+  // Sem <link rel="preload">: as 7 fontes pré-carregadas competiam com o
+  // HTML e o JS na rede e atrasavam o LCP em conexão móvel lenta (RNF01).
+  // Medição antes/depois em docs/avaliacao/lighthouse-sprint1.md.
+  preload: false,
 });
 
 const quicksand = Quicksand({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
   variable: "--font-quicksand",
+  preload: false,
 });
 
 export const metadata: Metadata = {
