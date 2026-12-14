@@ -1,0 +1,23 @@
+digraph G {
+  graph [rankdir=LR, fontname="Arial", nodesep=0.5, ranksep=0.9, dpi=200, compound=true];
+  node [fontname="Arial", fontsize=11, shape=box3d, margin="0.18,0.1"];
+  edge [fontname="Arial", fontsize=10, arrowsize=0.7];
+  cli [label="«dispositivo»\nSmartphone ou computador\n\n«artefato» Navegador web\n(interface React, mobile-first)"];
+  subgraph cluster_srv { label="«nó» Servidor de aplicação\n(local durante a pesquisa; alvo: Vercel)"; fontname="Arial"; fontsize=11; style="rounded"; color="#555555";
+    node [shape=component];
+    rt [label="«ambiente de execução»\nNode.js"];
+    nx [label="«artefato» Next.js 16\nServer Components,\nServer Actions e middleware"];
+    au [label="«artefato» Auth.js v5\n(sessão JWT, bcrypt)"];
+    pr [label="«artefato» Prisma ORM 7\n+ criptografia AES-256-GCM"];
+  }
+  db [label="«nó» Servidor de banco de dados\n\n«SGBD» PostgreSQL"];
+  g [label="«serviço externo»\nGoogle OAuth 2.0\n(login social)"];
+  sm [label="«serviço externo»\nServidor SMTP\n(recuperação de senha)"];
+  bl [label="«serviço externo»\nVercel Blob\n(foto de perfil)"];
+  cli -> rt [label="HTTP(S)", dir=both, lhead=cluster_srv];
+  nx -> au [arrowhead=none, style=dashed]; nx -> pr [arrowhead=none, style=dashed]; rt -> nx [arrowhead=none, style=dotted, label="executa"];
+  pr -> db [label="TCP/SQL", ltail=cluster_srv];
+  au -> g [label="HTTPS / OpenID Connect", ltail=cluster_srv];
+  nx -> sm [label="SMTP", ltail=cluster_srv];
+  nx -> bl [label="HTTPS", ltail=cluster_srv];
+}

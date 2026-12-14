@@ -1,0 +1,32 @@
+digraph G {
+  graph [rankdir=TB, fontname="Arial", nodesep=0.35, ranksep=0.32, dpi=200, newrank=true];
+  node [fontname="Arial", fontsize=11, shape=box, style="rounded", margin="0.15,0.06"];
+  edge [fontname="Arial", fontsize=10, arrowsize=0.7];
+  subgraph cluster_m { label="Médico"; fontname="Arial Bold"; style="rounded"; color="#888888";
+    ini [shape=circle, style=filled, fillcolor=black, label="", width=0.22];
+    gera [label="Gerar código de convite"];
+    pend [label="Vínculo criado com status PENDING\n(código de 8 caracteres)", shape=note, style=""];
+    entrega [label="Entregar o código ao paciente\n(fora do sistema)"];
+    painel [label="Paciente aparece no painel:\nhistórico, relatório PDF,\nanotações clínicas e chat"];
+  }
+  subgraph cluster_p { label="Paciente"; fontname="Arial Bold"; style="rounded"; color="#888888";
+    digita [label="Informar o código no Perfil"];
+    d1 [shape=diamond, label="Já possui vínculo\nACTIVE?", style="", margin="0.02"];
+    e1 [label="Exibir: revogar o vínculo\natual antes de usar outro código"];
+    d2 [shape=diamond, label="Código existe, está\nPENDING e sem paciente?", style="", margin="0.02"];
+    e2 [label="Exibir: código inválido\nou já utilizado"];
+    ativa [label="Vínculo passa a ACTIVE\ncom o paciente associado"];
+    d3 [shape=diamond, label="Revogar\nvínculo?", style="", margin="0.02"];
+    rev [label="Vínculo passa a REVOKED:\nmédico perde o acesso"];
+    fim [shape=doublecircle, style=filled, fillcolor=black, label="", width=0.15];
+  }
+  ini -> gera -> pend -> entrega -> digita -> d1;
+  d1 -> e1 [taillabel="sim", labeldistance=2.2, labelangle=-30, minlen=3]; e1 -> fim;
+  d1 -> d2 [label="não"];
+  d2 -> e2 [xlabel="não"]; e2 -> digita [constraint=false, style=dashed, label="nova tentativa"];
+  d2 -> ativa [label="sim"];
+  ativa -> painel;
+  painel -> d3;
+  d3 -> rev [label="sim"]; rev -> fim;
+  d3 -> fim [label="não (vínculo segue ativo)"];
+}

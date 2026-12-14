@@ -1,0 +1,77 @@
+erDiagram
+  USERS ||--o| PATIENT_PROFILES : "é"
+  USERS ||--o| DOCTOR_PROFILES : "é"
+  USERS ||--o{ PASSWORD_RESET_TOKENS : "solicita"
+  USERS ||--o{ MESSAGES : "envia"
+  PATIENT_PROFILES ||--o{ GLUCOSE_RECORDS : "registra"
+  PATIENT_PROFILES ||--o{ MEALS : "registra"
+  MEALS |o--o{ GLUCOSE_RECORDS : "vinculada a"
+  DOCTOR_PROFILES ||--o{ PATIENT_DOCTOR_LINKS : "gera convite"
+  PATIENT_PROFILES |o--o{ PATIENT_DOCTOR_LINKS : "usa convite"
+  PATIENT_DOCTOR_LINKS ||--o{ CLINICAL_NOTES : "contém"
+  PATIENT_DOCTOR_LINKS ||--o{ MESSAGES : "contém"
+  USERS {
+    uuid id PK
+    string name
+    string email UK
+    string password_hash "bcrypt; nulo no login Google"
+    enum role "PATIENT | DOCTOR"
+    string avatar_url
+    timestamp privacy_consent_at
+    timestamp created_at
+  }
+  PATIENT_PROFILES {
+    uuid user_id PK, FK
+    date birth_date
+    enum diabetes_type
+    int hypo_threshold "padrão 70"
+    int severe_hypo_threshold "padrão 54"
+    int hyper_fasting_threshold "padrão 130"
+    int hyper_postprandial_threshold "padrão 180"
+  }
+  DOCTOR_PROFILES {
+    uuid user_id PK, FK
+    string crm
+    string specialty
+  }
+  GLUCOSE_RECORDS {
+    uuid id PK
+    uuid patient_id FK
+    int value_mgdl
+    enum context "JEJUM | POS_PRANDIAL | ANTES_DE_DORMIR | OUTRO"
+    timestamp measured_at
+    uuid linked_meal_id FK
+  }
+  MEALS {
+    uuid id PK
+    uuid patient_id FK
+    string name
+    int carbs_g
+    timestamp eaten_at
+  }
+  PATIENT_DOCTOR_LINKS {
+    uuid id PK
+    uuid doctor_id FK
+    uuid patient_id FK "nulo até o uso do convite"
+    string invite_code UK
+    enum status "PENDING | ACTIVE | REVOKED"
+  }
+  CLINICAL_NOTES {
+    uuid id PK
+    uuid link_id FK
+    uuid doctor_id
+    string note "cifrada (AES-256-GCM)"
+  }
+  MESSAGES {
+    uuid id PK
+    uuid link_id FK
+    uuid sender_id FK
+    string body "cifrada (AES-256-GCM)"
+  }
+  PASSWORD_RESET_TOKENS {
+    uuid id PK
+    uuid user_id FK
+    string token_hash UK "SHA-256"
+    timestamp expires_at
+    timestamp used_at
+  }
