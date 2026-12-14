@@ -1,0 +1,635 @@
+{
+ "avaliador": "A",
+ "rodadas": [
+  {
+   "versao": "inicial",
+   "problemas": [
+    {
+     "id": "A-I1",
+     "telas": "Login",
+     "heuristica": "H3",
+     "descricao": "O texto 'Esqueci minha senha' não é link nem botão (é um span sem ação): tocar nele não faz nada e não há outro meio de recuperar a senha.",
+     "gravidade": 3,
+     "recomendacao": "Implementar fluxo de recuperação de senha por e-mail com link funcional.",
+     "evidencia": "/root/eval_a/shots/i_pub_home.png"
+    },
+    {
+     "id": "A-I2",
+     "telas": "Cadastro (etapas 1 e 2)",
+     "heuristica": "H5",
+     "descricao": "Senhas diferentes passam pela etapa 1; o erro 'As senhas não coincidem' só aparece ao finalizar a etapa 2, e os campos já preenchidos dessa etapa (data de nascimento, tipo de diabetes) são apagados. O usuário precisa voltar sem saber onde está o erro e redigitar tudo.",
+     "gravidade": 3,
+     "recomendacao": "Validar a confirmação de senha na etapa 1, junto ao campo, antes de avançar; manter os dados já preenchidos.",
+     "evidencia": "/root/eval_a/shots/iMM_cad_fim.png"
+    },
+    {
+     "id": "A-I3",
+     "telas": "Cadastro; Nova glicose; Nova refeição",
+     "heuristica": "H5",
+     "descricao": "As regras dos campos não são informadas antes (senha com no mínimo 8 caracteres; glicose entre 10 e 600 mg/dL). Os erros aparecem só em balões nativos do navegador, que somem rápido e seguem o idioma do navegador (em inglês na captura).",
+     "gravidade": 2,
+     "recomendacao": "Exibir as regras abaixo dos campos e mensagens de erro do próprio sistema, em português e persistentes junto ao campo.",
+     "evidencia": "/root/eval_a/shots/i_cad_senhas.png; /root/eval_a/shots/iA_glic_2000.png"
+    },
+    {
+     "id": "A-I4",
+     "telas": "Início do paciente (Ações); barra de navegação inferior (paciente e médico)",
+     "heuristica": "H6",
+     "descricao": "Os botões de ação ('+' para glicose, talheres para refeição) e os itens da barra de navegação têm só ícone, sem texto. O usuário idoso precisa adivinhar o que cada ícone faz.",
+     "gravidade": 3,
+     "recomendacao": "Acrescentar rótulos visíveis ('Registrar glicose', 'Registrar refeição', 'Início', 'Perfil', 'Relatórios').",
+     "evidencia": "/root/eval_a/shots/iA_dash_vp.png"
+    },
+    {
+     "id": "A-I5",
+     "telas": "Nova glicose; Nova refeição; Perfil (Salvar)",
+     "heuristica": "H1",
+     "descricao": "Após salvar glicose, refeição ou dados do perfil não há nenhuma confirmação. O modal só fecha (ou nada muda), e o usuário não sabe se o registro foi gravado.",
+     "gravidade": 2,
+     "recomendacao": "Mostrar confirmação (toast ou mensagem) após cada gravação.",
+     "evidencia": "/root/eval_a/shots/iA_t1_jejum_apos.png; /root/eval_a/shots/iN_perfil_salvar2_300.png"
+    },
+    {
+     "id": "A-I6",
+     "telas": "Nova glicose (após salvar)",
+     "heuristica": "H2",
+     "descricao": "Depois de registrar uma glicemia de Jejum, o sistema pergunta 'Você comeu alguma coisa nas últimas 2 horas? Vamos registrar isso também!'. Isso contradiz o contexto informado e acrescenta um passo extra na tarefa mais frequente.",
+     "gravidade": 2,
+     "recomendacao": "Exibir o convite só para contextos pós-refeição (ou 'Outro').",
+     "evidencia": "/root/eval_a/shots/iA_t1_jejum_fb.png"
+    },
+    {
+     "id": "A-I7",
+     "telas": "Início do paciente (Histórico recente)",
+     "heuristica": "H3",
+     "descricao": "Não há como editar nem excluir uma medição ou refeição registrada por engano: tocar no item não faz nada e não há botões de ação. Um valor errado fica permanente e entra na HbA1c estimada e nos relatórios.",
+     "gravidade": 3,
+     "recomendacao": "Permitir editar e excluir registros, com confirmação.",
+     "evidencia": "/root/eval_a/shots/iA_item_click.png; /root/eval_a/shots/iA_hist_card.png"
+    },
+    {
+     "id": "A-I8",
+     "telas": "Início do paciente (card HbA1c); painel do médico",
+     "heuristica": "H2",
+     "descricao": "O card de HbA1c mostra sempre o valor em verde com a frase 'Não desanime, nossa meta é de até 7%', mesmo quando o valor está dentro da meta (6,1%) ou muito baixo (4,2% na paciente B, que tem hipoglicemias). No painel do médico, a HbA1c também aparece sempre em verde. A mensagem e a cor não correspondem à situação clínica.",
+     "gravidade": 3,
+     "recomendacao": "Adaptar cor e texto à faixa (abaixo, dentro, acima da meta), com alerta para valores baixos.",
+     "evidencia": "/root/eval_a/shots/iB_pg_dashboard.png; /root/eval_a/shots/iA_dash.png; /root/eval_a/shots/iM_pg_dashboard.png"
+    },
+    {
+     "id": "A-I9",
+     "telas": "Início do paciente e tela do paciente na visão do médico (gráfico Dia/Semana/Mês/3 meses)",
+     "heuristica": "H1",
+     "descricao": "O gráfico não mostra a faixa-alvo, os limites de hipo/hiperglicemia, a unidade (mg/dL) nem pontos ou valores das medições. A escala fixa de 50 a 500 achata a curva, e fica difícil perceber a tendência da semana (tarefa T2).",
+     "gravidade": 3,
+     "recomendacao": "Adicionar faixa-alvo sombreada, unidade no eixo, pontos com valor ao tocar e escala ajustada aos dados.",
+     "evidencia": "/root/eval_a/shots/iA_chart_Semana.png; /root/eval_a/shots/iA_chart_3_meses.png"
+    },
+    {
+     "id": "A-I10",
+     "telas": "Gráfico (todas as abas de período)",
+     "heuristica": "H8",
+     "descricao": "Os rótulos do eixo Y ficam cortados na borda esquerda ('500' e '350' aparecem pela metade).",
+     "gravidade": 1,
+     "recomendacao": "Reservar margem para os rótulos do eixo.",
+     "evidencia": "/root/eval_a/shots/iA_chart_Mês.png"
+    },
+    {
+     "id": "A-I11",
+     "telas": "Todas as telas logadas (barra de navegação flutuante)",
+     "heuristica": "H8",
+     "descricao": "A barra de navegação flutuante cobre conteúdo durante a rolagem: gráfico, histórico, abas do Perfil, campo do chat e anotações clínicas.",
+     "gravidade": 2,
+     "recomendacao": "Reservar espaço inferior (padding) do tamanho da barra ou fixá-la como barra de rodapé.",
+     "evidencia": "/root/eval_a/shots/iA_chart_Semana.png; /root/eval_a/shots/iA_pg_userConfig.png; /root/eval_a/shots/iB_chat_enviado.png; /root/eval_a/shots/iM_anot_salva.png"
+    },
+    {
+     "id": "A-I12",
+     "telas": "Perfil (Dados pessoais / Dados clínicos / Limites de alerta)",
+     "heuristica": "H6",
+     "descricao": "As abas 'Dados pessoais' e 'Dados clínicos' ficam abaixo do formulário, no meio da página, e são pouco visíveis. Os limites de alerta só aparecem dentro de 'Dados clínicos', sem nenhum outro acesso.",
+     "gravidade": 2,
+     "recomendacao": "Colocar as abas no topo da tela de perfil e dar acesso direto aos limites de alerta.",
+     "evidencia": "/root/eval_a/shots/iA_pg_userConfig.png; /root/eval_a/shots/iA_clinicos.png"
+    },
+    {
+     "id": "A-I13",
+     "telas": "Perfil do paciente (Revogar vínculo); painel do médico (Revogar código)",
+     "heuristica": "H4",
+     "descricao": "A ação destrutiva 'Revogar vínculo' usa um botão verde (cor de ação positiva), e no diálogo de confirmação 'Sim, desvincular' aparece como botão azul primário. Já no médico, 'Revogar' e 'Sim, revogar' são vermelhos: o mesmo tipo de ação tem tratamento visual diferente.",
+     "gravidade": 2,
+     "recomendacao": "Padronizar ações destrutivas em vermelho, ou como botão secundário, nos dois perfis.",
+     "evidencia": "/root/eval_a/shots/iA_pg_userConfig.png; /root/eval_a/shots/iA_revogar.png; /root/eval_a/shots/iM_convite_revogar.png"
+    },
+    {
+     "id": "A-I14",
+     "telas": "Chat (paciente)",
+     "heuristica": "H7",
+     "descricao": "O chat com o médico só é acessível por Perfil > Abrir chat. Não está na navegação principal nem na tela inicial.",
+     "gravidade": 2,
+     "recomendacao": "Incluir o chat na navegação principal.",
+     "evidencia": "/root/eval_a/shots/iA_pg_userConfig.png; /root/eval_a/shots/iB_pg_chat.png"
+    },
+    {
+     "id": "A-I15",
+     "telas": "Nova refeição",
+     "heuristica": "H4",
+     "descricao": "O horário da refeição começa vazio (dd/mm/aaaa --:--), sem a opção 'Agora' que existe no registro de glicose. O campo 'Refeição' tem o texto 'Buscar refeição já registrada', o que confunde quem quer cadastrar uma refeição nova. O placeholder de carboidratos aparece cortado.",
+     "gravidade": 2,
+     "recomendacao": "Usar o mesmo padrão 'Agora / Outro horário', deixar claro que é possível digitar uma refeição nova e encurtar o placeholder.",
+     "evidencia": "/root/eval_a/shots/iA_ref_form.png"
+    },
+    {
+     "id": "A-I16",
+     "telas": "Início (HbA1c); Perfil e chat; arquivo do relatório",
+     "heuristica": "H2",
+     "descricao": "Há convenções fora do padrão brasileiro e redundâncias: decimal com ponto ('6.1%'), tratamento duplicado 'Dr(a). Dra. Teste' e arquivo PDF chamado 'relatorio-vitta-weekly.pdf', em inglês.",
+     "gravidade": 1,
+     "recomendacao": "Usar vírgula decimal, não duplicar o título e nomear o arquivo em português.",
+     "evidencia": "/root/eval_a/shots/iA_dash.png; /root/eval_a/shots/iA_pg_userConfig.png; /root/eval_a/shots/iB_pg_chat.png"
+    },
+    {
+     "id": "A-I17",
+     "telas": "Relatórios (paciente e médico); PDF",
+     "heuristica": "H7",
+     "descricao": "O relatório só permite Dia, Semana ou Mês (o gráfico tem 3 meses) e não aceita período personalizado. O PDF é só uma lista de registros, sem resumo (média, % no alvo, número de hipo e hiper) e sem as datas de início e fim do período.",
+     "gravidade": 2,
+     "recomendacao": "Incluir resumo estatístico, datas do período e as mesmas opções de período do gráfico.",
+     "evidencia": "/root/eval_a/shots/iA_pg_relatorios.png; /root/eval_a/shots/iA_relpdf-1.png"
+    },
+    {
+     "id": "A-I18",
+     "telas": "Painel do médico (Pacientes vinculados)",
+     "heuristica": "H7",
+     "descricao": "A lista de pacientes não mostra a última glicemia nem a data e não tem busca, ordenação ou filtro. Todos os cards têm o mesmo fundo rosado e só o texto diferencia hipo de hiper. O card de convite ocupa o topo e empurra a lista para baixo da dobra.",
+     "gravidade": 2,
+     "recomendacao": "Priorizar a lista de pacientes, mostrar a última leitura e a data, diferenciar a gravidade por cor e ícone e oferecer busca e ordenação.",
+     "evidencia": "/root/eval_a/shots/iM_pg_dashboard.png"
+    },
+    {
+     "id": "A-I19",
+     "telas": "Painel do médico (Gerar código de convite)",
+     "heuristica": "H7",
+     "descricao": "O código gerado não tem botão para copiar ou compartilhar nem informa a validade. O médico precisa copiar à mão um código de 8 caracteres.",
+     "gravidade": 2,
+     "recomendacao": "Adicionar 'Copiar' e 'Compartilhar' e informar a validade.",
+     "evidencia": "/root/eval_a/shots/iM_convite_gerado.png"
+    },
+    {
+     "id": "A-I20",
+     "telas": "Início do paciente; tela do paciente (visão do médico)",
+     "heuristica": "H7",
+     "descricao": "Só existe o 'Histórico recente', com cerca de 10 registros em caixa com rolagem interna. Não há tela de histórico completo nem filtro por data ou contexto, o que limita a análise do médico.",
+     "gravidade": 2,
+     "recomendacao": "Criar tela de histórico completo com filtros por período e contexto.",
+     "evidencia": "/root/eval_a/shots/iA_hist_card.png; /root/eval_a/shots/iM_pg_dashboard_pacientes_44444444-4444-4444-4444-444444444444.png"
+    },
+    {
+     "id": "A-I21",
+     "telas": "Tela do paciente (visão do médico): Anotações clínicas",
+     "heuristica": "H3",
+     "descricao": "Uma anotação clínica salva não pode ser editada nem excluída.",
+     "gravidade": 2,
+     "recomendacao": "Permitir editar e excluir anotações (com confirmação).",
+     "evidencia": "/root/eval_a/shots/iM_anot_salva.png"
+    },
+    {
+     "id": "A-I22",
+     "telas": "Login, cadastro e botões primários em geral",
+     "heuristica": "H8",
+     "descricao": "Há baixo contraste: texto branco sobre o azul dos botões primários (cerca de 3,2:1) e textos secundários cinza de 12 px, como 'Esqueci minha senha' (cerca de 2,5:1). Isso prejudica a leitura por idosos.",
+     "gravidade": 2,
+     "recomendacao": "Escurecer o azul primário e os cinzas para pelo menos 4,5:1.",
+     "evidencia": "/root/eval_a/shots/i_pub_home.png"
+    },
+    {
+     "id": "A-I23",
+     "telas": "Início do paciente (conta nova, sem registros)",
+     "heuristica": "H1",
+     "descricao": "O gráfico vazio aparece só com os eixos, sem mensagem explicando que ainda não há medições nem convite para registrar a primeira.",
+     "gravidade": 1,
+     "recomendacao": "Mostrar estado vazio com orientação e botão de registro.",
+     "evidencia": "/root/eval_a/shots/i_cad_fim.png"
+    }
+   ],
+   "tarefas": [
+    {
+     "tarefa": "T1-jejum",
+     "passos": 6,
+     "detalhe": [
+      "Tocar no botão '+' (ícone sem rótulo) em Ações",
+      "Tocar no campo Valor e digitar 95 ('Agora' já vem selecionado)",
+      "Abrir o seletor Contexto",
+      "Escolher 'Jejum'",
+      "Tocar em 'Inserir glicose'",
+      "Fechar o convite 'Que tal registrar sua refeição?' (Agora não)"
+     ],
+     "concluida": true,
+     "obs": "Sem confirmação de gravação; convite para registrar refeição incoerente com Jejum."
+    },
+    {
+     "tarefa": "T1-outro-contexto",
+     "passos": 9,
+     "detalhe": [
+      "Tocar em '+'",
+      "Digitar o valor (182)",
+      "Tocar em 'Outro horário'",
+      "Abrir o seletor de data e hora",
+      "Ajustar e confirmar a hora (13:30)",
+      "Abrir Contexto",
+      "Escolher 'Depois de comer'",
+      "Tocar em 'Inserir glicose'",
+      "Fechar o convite de refeição (Agora não)"
+     ],
+     "concluida": true,
+     "obs": "Contagem mínima; o seletor nativo pode exigir mais toques. Sem confirmação de gravação."
+    },
+    {
+     "tarefa": "T2",
+     "passos": 1,
+     "detalhe": [
+      "Rolar a tela inicial até o card 'Glicemia ao longo da semana' (a aba Semana já vem selecionada)"
+     ],
+     "concluida": true,
+     "obs": "Acesso rápido, mas a interpretação é difícil: sem faixa-alvo nem unidade, escala de 50 a 500 achata a curva e os rótulos do eixo Y aparecem cortados."
+    },
+    {
+     "tarefa": "T3",
+     "passos": 2,
+     "detalhe": [
+      "Tocar no ícone de documento (Relatórios) na barra inferior",
+      "Tocar em 'Baixar relatório' (Semana já selecionada; +1 toque para trocar o período)"
+     ],
+     "concluida": true,
+     "obs": "O PDF (relatorio-vitta-weekly.pdf) foi baixado; contém só a lista de registros."
+    },
+    {
+     "tarefa": "T4",
+     "passos": 3,
+     "detalhe": [
+      "Rolar o painel além do card de convite até 'Pacientes vinculados' e identificar o rótulo 'Hiperglicemia/Hipoglicemia (últimos 7 dias)'",
+      "Tocar no card do paciente (ex.: Paciente de Teste C)",
+      "Rolar até 'Histórico recente'"
+     ],
+     "concluida": true,
+     "obs": "Todos os cards têm o mesmo destaque; não há última leitura nem ordenação por gravidade."
+    }
+   ]
+  },
+  {
+   "versao": "final",
+   "problemas": [
+    {
+     "id": "A-F1",
+     "telas": "Cadastro (etapas 1 e 2)",
+     "heuristica": "H5",
+     "descricao": "Persiste: senhas diferentes só são detectadas ao finalizar a etapa 2 ('As senhas não coincidem') e a data de nascimento e o tipo de diabetes preenchidos são apagados.",
+     "gravidade": 3,
+     "recomendacao": "Validar a confirmação de senha na etapa 1 e preservar os dados.",
+     "evidencia": "/root/eval_a/shots/fMM_cad_fim.png"
+    },
+    {
+     "id": "A-F2",
+     "telas": "Cadastro; Nova glicose; Nova refeição",
+     "heuristica": "H5",
+     "descricao": "Persiste: as regras dos campos (senha com no mínimo 8 caracteres; glicose entre 10 e 600) não aparecem antes, e os erros continuam em balões nativos do navegador. Só a tela de redefinição de senha informa o mínimo de 8 caracteres.",
+     "gravidade": 2,
+     "recomendacao": "Exibir as regras junto aos campos e mensagens próprias, em português.",
+     "evidencia": "/root/eval_a/shots/f_cad_senhas.png; /root/eval_a/shots/fA_glic_2000.png"
+    },
+    {
+     "id": "A-F3",
+     "telas": "Início do paciente (Ações); barra de navegação",
+     "heuristica": "H6",
+     "descricao": "Persiste: as ações '+' e talheres e os 4 ícones da barra de navegação (incluindo o novo ícone de chat) continuam sem rótulo de texto.",
+     "gravidade": 3,
+     "recomendacao": "Acrescentar rótulos visíveis.",
+     "evidencia": "/root/eval_a/shots/fN_cad_fim.png; /root/eval_a/shots/fA_dash.png"
+    },
+    {
+     "id": "A-F4",
+     "telas": "Perfil (Salvar dados pessoais)",
+     "heuristica": "H1",
+     "descricao": "Corrigido em parte: glicose e refeição agora mostram um toast ('Glicose registrada', 'Refeição registrada'), mas salvar os dados do perfil ainda não dá nenhuma confirmação.",
+     "gravidade": 1,
+     "recomendacao": "Mostrar confirmação também no perfil.",
+     "evidencia": "/root/eval_a/shots/fA_t1_jejum_fb0.png; /root/eval_a/shots/fN_perfil_salvar2_300.png"
+    },
+    {
+     "id": "A-F5",
+     "telas": "Início do paciente (card HbA1c)",
+     "heuristica": "H2",
+     "descricao": "Corrigido em parte: o texto agora varia, mas 4,2% (paciente B, com hipoglicemias) aparece em verde com 'Muito bem, você está dentro da meta de até 7%'. A interface trata uma HbA1c baixa como sucesso. No painel do médico, o valor deixou de ser verde.",
+     "gravidade": 3,
+     "recomendacao": "Considerar limite inferior e alertar sobre HbA1c baixa e hipoglicemias frequentes.",
+     "evidencia": "/root/eval_a/shots/fB_pg_dashboard.png; /root/eval_a/shots/fM_pg_dashboard.png"
+    },
+    {
+     "id": "A-F6",
+     "telas": "Gráfico (paciente e visão do médico)",
+     "heuristica": "H1",
+     "descricao": "Corrigido em parte: agora há faixa-alvo sombreada e a escala se ajusta aos dados. Ainda faltam a unidade no eixo, uma legenda que explique a faixa verde e o limite de hipo, e pontos ou valores das medições. O preenchimento azul sob a curva se sobrepõe à faixa e dificulta a leitura.",
+     "gravidade": 2,
+     "recomendacao": "Adicionar unidade, legenda e pontos com valor; usar linha sem preenchimento.",
+     "evidencia": "/root/eval_a/shots/fA_chart_Semana.png; /root/eval_a/shots/fB_pg_dashboard.png"
+    },
+    {
+     "id": "A-F7",
+     "telas": "Todas as telas logadas",
+     "heuristica": "H8",
+     "descricao": "Persiste: a barra de navegação flutuante cobre conteúdo (gráfico, abas do Perfil, anotações).",
+     "gravidade": 2,
+     "recomendacao": "Reservar espaço inferior para a barra.",
+     "evidencia": "/root/eval_a/shots/fA_chart_Semana.png; /root/eval_a/shots/fA_pg_userConfig.png; /root/eval_a/shots/fM_anot_salva.png"
+    },
+    {
+     "id": "A-F8",
+     "telas": "Perfil (abas e Limites de alerta)",
+     "heuristica": "H6",
+     "descricao": "Persiste: as abas 'Dados pessoais' e 'Dados clínicos' ficam abaixo do formulário e os limites de alerta continuam escondidos em 'Dados clínicos'.",
+     "gravidade": 2,
+     "recomendacao": "Colocar as abas no topo.",
+     "evidencia": "/root/eval_a/shots/fA_pg_userConfig.png; /root/eval_a/shots/fA_clinicos.png"
+    },
+    {
+     "id": "A-F9",
+     "telas": "Perfil do paciente (Revogar vínculo) e painel do médico (Revogar código)",
+     "heuristica": "H4",
+     "descricao": "Persiste: 'Revogar vínculo' continua em verde e 'Sim, desvincular' em azul primário, enquanto as ações destrutivas do médico e a exclusão de registro usam vermelho.",
+     "gravidade": 2,
+     "recomendacao": "Padronizar ações destrutivas em vermelho.",
+     "evidencia": "/root/eval_a/shots/fA_pg_userConfig.png; /root/eval_a/shots/fA_revogar.png; /root/eval_a/shots/fA_del_confirm.png"
+    },
+    {
+     "id": "A-F10",
+     "telas": "Nova refeição",
+     "heuristica": "H4",
+     "descricao": "Persiste: o horário começa vazio, sem a opção 'Agora'; o campo 'Refeição' tem o texto 'Buscar refeição já registrada'; o placeholder de carboidratos aparece cortado.",
+     "gravidade": 2,
+     "recomendacao": "Usar o mesmo padrão do registro de glicose.",
+     "evidencia": "/root/eval_a/shots/fA_ref_form.png"
+    },
+    {
+     "id": "A-F11",
+     "telas": "Início, Perfil e chat, arquivo PDF",
+     "heuristica": "H2",
+     "descricao": "Persiste: '6.1%' com ponto decimal, 'Dr(a). Dra. Teste' e arquivo 'relatorio-vitta-weekly.pdf'.",
+     "gravidade": 1,
+     "recomendacao": "Ajustar para as convenções em português.",
+     "evidencia": "/root/eval_a/shots/fA_dash.png; /root/eval_a/shots/fA_pg_chat.png"
+    },
+    {
+     "id": "A-F12",
+     "telas": "Relatórios; PDF",
+     "heuristica": "H7",
+     "descricao": "Persiste: só há Dia, Semana ou Mês, e o PDF lista registros sem resumo estatístico e sem as datas do período.",
+     "gravidade": 2,
+     "recomendacao": "Incluir resumo e datas; alinhar os períodos aos do gráfico.",
+     "evidencia": "/root/eval_a/shots/fA_pg_relatorios.png; /root/eval_a/shots/fA_relpdf-1.png"
+    },
+    {
+     "id": "A-F13",
+     "telas": "Painel do médico",
+     "heuristica": "H7",
+     "descricao": "Persiste: a lista de pacientes não mostra a última leitura e não tem busca nem ordenação; todos os cards têm o mesmo fundo rosado; o card de convite fica no topo.",
+     "gravidade": 2,
+     "recomendacao": "Priorizar a lista e mostrar a última leitura e a gravidade.",
+     "evidencia": "/root/eval_a/shots/fM_pg_dashboard.png"
+    },
+    {
+     "id": "A-F14",
+     "telas": "Painel do médico (convite)",
+     "heuristica": "H7",
+     "descricao": "Persiste: o código de convite não tem botão de copiar ou compartilhar nem informa a validade.",
+     "gravidade": 2,
+     "recomendacao": "Adicionar copiar e compartilhar e informar a validade.",
+     "evidencia": "/root/eval_a/shots/fM_convite_gerado.png"
+    },
+    {
+     "id": "A-F15",
+     "telas": "Início do paciente; tela do paciente (visão do médico)",
+     "heuristica": "H7",
+     "descricao": "Persiste: só existe o histórico recente (cerca de 10 itens), sem histórico completo nem filtros.",
+     "gravidade": 2,
+     "recomendacao": "Criar tela de histórico completo com filtros.",
+     "evidencia": "/root/eval_a/shots/fA_dash.png; /root/eval_a/shots/fM_pg_dashboard_pacientes_44444444-4444-4444-4444-444444444444.png"
+    },
+    {
+     "id": "A-F16",
+     "telas": "Anotações clínicas (médico)",
+     "heuristica": "H3",
+     "descricao": "Persiste: a anotação salva não pode ser editada nem excluída.",
+     "gravidade": 2,
+     "recomendacao": "Permitir editar e excluir.",
+     "evidencia": "/root/eval_a/shots/fM_anot_salva.png"
+    },
+    {
+     "id": "A-F17",
+     "telas": "Histórico recente (paciente)",
+     "heuristica": "H3",
+     "descricao": "Corrigido em parte: agora é possível excluir um registro (lixeira com confirmação), mas não editar. Para corrigir um valor ou horário, é preciso excluir e registrar de novo.",
+     "gravidade": 2,
+     "recomendacao": "Permitir editar o registro.",
+     "evidencia": "/root/eval_a/shots/fA_del_confirm.png; /root/eval_a/shots/fA_del_apos.png"
+    },
+    {
+     "id": "A-F18",
+     "telas": "Início do paciente (conta nova)",
+     "heuristica": "H1",
+     "descricao": "Persiste: o gráfico vazio aparece só com os eixos, sem mensagem de estado vazio.",
+     "gravidade": 1,
+     "recomendacao": "Mostrar orientação no estado vazio.",
+     "evidencia": "/root/eval_a/shots/fN_cad_fim.png"
+    },
+    {
+     "id": "A-F19",
+     "telas": "Redefinir senha",
+     "heuristica": "H9",
+     "descricao": "Novo: depois do erro 'As senhas não coincidem', o campo 'Nova senha' é apagado e a mensagem de erro continua na tela, sem indicar qual campo corrigir.",
+     "gravidade": 1,
+     "recomendacao": "Manter os valores, destacar o campo de confirmação e limpar a mensagem quando o usuário corrigir.",
+     "evidencia": "/root/eval_a/shots/f_reset_ok.png"
+    }
+   ],
+   "tarefas": [
+    {
+     "tarefa": "T1-jejum",
+     "passos": 5,
+     "detalhe": [
+      "Tocar em '+' (ícone sem rótulo)",
+      "Digitar o valor ('Agora' já vem selecionado)",
+      "Abrir Contexto (há ajuda '?' com a explicação de cada contexto)",
+      "Escolher 'Jejum'",
+      "Tocar em 'Inserir glicose' (aparece o toast 'Glicose registrada')"
+     ],
+     "concluida": true,
+     "obs": "O convite de refeição não aparece mais para Jejum; um passo a menos que na versão inicial."
+    },
+    {
+     "tarefa": "T1-outro-contexto",
+     "passos": 9,
+     "detalhe": [
+      "Tocar em '+'",
+      "Digitar o valor",
+      "Tocar em 'Outro horário'",
+      "Abrir o seletor de data e hora",
+      "Ajustar e confirmar a hora",
+      "Abrir Contexto",
+      "Escolher 'Depois de comer'",
+      "Tocar em 'Inserir glicose'",
+      "Responder ao convite de refeição (Agora não)"
+     ],
+     "concluida": true,
+     "obs": "Convite pertinente neste contexto; toast de confirmação."
+    },
+    {
+     "tarefa": "T2",
+     "passos": 1,
+     "detalhe": [
+      "Rolar a tela inicial até o gráfico semanal (Semana já selecionada)"
+     ],
+     "concluida": true,
+     "obs": "Leitura melhor: faixa-alvo e escala ajustada; ainda sem unidade, legenda e pontos."
+    },
+    {
+     "tarefa": "T3",
+     "passos": 2,
+     "detalhe": [
+      "Tocar no ícone Relatórios",
+      "Tocar em 'Baixar relatório'"
+     ],
+     "concluida": true,
+     "obs": "Sem mudança em relação à versão inicial."
+    },
+    {
+     "tarefa": "T4",
+     "passos": 3,
+     "detalhe": [
+      "Rolar o painel até 'Pacientes vinculados' e identificar o rótulo de hiper/hipo",
+      "Tocar no card do paciente",
+      "Rolar até 'Histórico recente'"
+     ],
+     "concluida": true,
+     "obs": "Sem mudança no fluxo; a HbA1c deixou de aparecer em verde no painel."
+    }
+   ]
+  }
+ ],
+ "persistencia": [
+  {
+   "id_inicial": "A-I1",
+   "situacao_na_final": "corrigido",
+   "obs": "Agora é um link para /recuperar-senha, com envio de link, mensagem neutra e tela de redefinição funcional (testada com a paciente C)."
+  },
+  {
+   "id_inicial": "A-I2",
+   "situacao_na_final": "persiste",
+   "obs": "Ver A-F1."
+  },
+  {
+   "id_inicial": "A-I3",
+   "situacao_na_final": "persiste",
+   "obs": "Ver A-F2; só a redefinição de senha informa a regra."
+  },
+  {
+   "id_inicial": "A-I4",
+   "situacao_na_final": "persiste",
+   "obs": "Ver A-F3; o ícone de chat entrou na barra também sem rótulo."
+  },
+  {
+   "id_inicial": "A-I5",
+   "situacao_na_final": "parcial",
+   "obs": "Toasts na glicose e na refeição; o perfil continua sem confirmação (A-F4)."
+  },
+  {
+   "id_inicial": "A-I6",
+   "situacao_na_final": "corrigido",
+   "obs": "O convite de refeição não aparece após registro de Jejum; aparece após 'Depois de comer'."
+  },
+  {
+   "id_inicial": "A-I7",
+   "situacao_na_final": "parcial",
+   "obs": "A exclusão com confirmação foi adicionada; a edição não existe (A-F17)."
+  },
+  {
+   "id_inicial": "A-I8",
+   "situacao_na_final": "parcial",
+   "obs": "O texto agora varia e o médico não vê mais o valor em verde, mas 4,2% ainda é apresentado como 'Muito bem, dentro da meta' (A-F5)."
+  },
+  {
+   "id_inicial": "A-I9",
+   "situacao_na_final": "parcial",
+   "obs": "Foram adicionadas faixa-alvo e escala dinâmica; faltam unidade, legenda e pontos (A-F6)."
+  },
+  {
+   "id_inicial": "A-I10",
+   "situacao_na_final": "corrigido",
+   "obs": "Os rótulos do eixo Y aparecem inteiros."
+  },
+  {
+   "id_inicial": "A-I11",
+   "situacao_na_final": "persiste",
+   "obs": "Ver A-F7."
+  },
+  {
+   "id_inicial": "A-I12",
+   "situacao_na_final": "persiste",
+   "obs": "Ver A-F8."
+  },
+  {
+   "id_inicial": "A-I13",
+   "situacao_na_final": "persiste",
+   "obs": "Ver A-F9."
+  },
+  {
+   "id_inicial": "A-I14",
+   "situacao_na_final": "corrigido",
+   "obs": "O chat está na barra de navegação inferior do paciente."
+  },
+  {
+   "id_inicial": "A-I15",
+   "situacao_na_final": "persiste",
+   "obs": "Ver A-F10."
+  },
+  {
+   "id_inicial": "A-I16",
+   "situacao_na_final": "persiste",
+   "obs": "Ver A-F11."
+  },
+  {
+   "id_inicial": "A-I17",
+   "situacao_na_final": "persiste",
+   "obs": "Ver A-F12."
+  },
+  {
+   "id_inicial": "A-I18",
+   "situacao_na_final": "persiste",
+   "obs": "Ver A-F13 (só a cor da HbA1c mudou)."
+  },
+  {
+   "id_inicial": "A-I19",
+   "situacao_na_final": "persiste",
+   "obs": "Ver A-F14."
+  },
+  {
+   "id_inicial": "A-I20",
+   "situacao_na_final": "persiste",
+   "obs": "Ver A-F15."
+  },
+  {
+   "id_inicial": "A-I21",
+   "situacao_na_final": "persiste",
+   "obs": "Ver A-F16."
+  },
+  {
+   "id_inicial": "A-I22",
+   "situacao_na_final": "corrigido",
+   "obs": "Botão primário mais escuro (cerca de 5,3:1) e cinza secundário mais escuro (cerca de 4,8:1)."
+  },
+  {
+   "id_inicial": "A-I23",
+   "situacao_na_final": "persiste",
+   "obs": "Ver A-F18."
+  }
+ ]
+}

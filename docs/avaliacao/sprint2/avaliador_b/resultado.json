@@ -1,0 +1,763 @@
+{
+ "avaliador": "B",
+ "rodadas": [
+  {
+   "versao": "inicial",
+   "problemas": [
+    {
+     "id": "B-I1",
+     "telas": "Login",
+     "heuristica": "H3",
+     "descricao": "O texto 'Esqueci minha senha' é só um texto, não um link: tocar nele não faz nada. Quem esquece a senha não tem como recuperar a conta.",
+     "gravidade": 3,
+     "recomendacao": "Transformar em link para um fluxo de recuperação de senha por e-mail.",
+     "evidencia": "/root/eval_b/shots/i_login_errado.png"
+    },
+    {
+     "id": "B-I2",
+     "telas": "Início do paciente (card Ações) e barra de navegação inferior (paciente e médica)",
+     "heuristica": "H6",
+     "descricao": "Os botões de ação principais ('+' para glicose, garfo e faca para refeição) e os itens da barra inferior (casa, pessoa com engrenagem, documento) mostram só ícones, sem texto. O usuário tem que lembrar ou adivinhar o que cada um faz. Para idosos ou quem tem pouco letramento digital, o '+' não deixa claro que serve para registrar glicose.",
+     "gravidade": 3,
+     "recomendacao": "Colocar rótulos de texto visíveis ('Registrar glicose', 'Registrar refeição', 'Início', 'Perfil', 'Relatórios').",
+     "evidencia": "/root/eval_b/shots/i_pa_home_vp.png"
+    },
+    {
+     "id": "B-I3",
+     "telas": "Início do paciente, Perfil, painel da médica, tela do paciente (médica)",
+     "heuristica": "H8",
+     "descricao": "A barra de navegação flutua sobre o conteúdo e esconde partes dele: título 'Histórico recente', eixo do gráfico, botões 'Dados pessoais/Dados clínicos' do perfil, cartões dos pacientes no painel da médica.",
+     "gravidade": 2,
+     "recomendacao": "Reservar espaço no fim da página (padding inferior) ou fixar a barra fora da área de conteúdo.",
+     "evidencia": "/root/eval_b/shots/i_pa_userConfig.png"
+    },
+    {
+     "id": "B-I4",
+     "telas": "Início do paciente e tela do paciente (médica): gráfico",
+     "heuristica": "H8",
+     "descricao": "Os rótulos do eixo Y do gráfico aparecem cortados à esquerda ('500' vira '›00', '350' vira '›50').",
+     "gravidade": 1,
+     "recomendacao": "Aumentar a margem esquerda do gráfico.",
+     "evidencia": "/root/eval_b/shots/i_pa_graf_Dia.png"
+    },
+    {
+     "id": "B-I5",
+     "telas": "Gráfico de glicemia (Dia/Semana/Mês/3 meses), visões do paciente e da médica",
+     "heuristica": "H2",
+     "descricao": "O gráfico tem escala fixa de 50 a 500 mg/dL, sem faixa-alvo, sem linhas de limite, sem pontos e sem unidade. As variações ficam achatadas numa linha quase reta perto do fundo. Hipoglicemias (ex.: 61 mg/dL da paciente B) não se destacam, e valores abaixo de 50 ficariam fora da escala. Na visão 'Dia' há só 2 pontos ligados por uma área. Fica difícil ler a tendência da semana (T2).",
+     "gravidade": 3,
+     "recomendacao": "Ajustar a escala aos dados e mostrar a faixa-alvo (70–180), linhas de hipo/hiper, pontos clicáveis com valor e a unidade mg/dL.",
+     "evidencia": "/root/eval_b/shots/i_pa_graf_3_meses.png"
+    },
+    {
+     "id": "B-I6",
+     "telas": "Início de conta nova (sem registros)",
+     "heuristica": "H1",
+     "descricao": "Sem registros, o gráfico aparece vazio (só uma linha vertical solta), sem nenhuma mensagem do tipo 'registre sua primeira glicose'.",
+     "gravidade": 1,
+     "recomendacao": "Mostrar um estado vazio com explicação e um atalho para o primeiro registro.",
+     "evidencia": "/root/eval_b/shots/i_novo_home.png"
+    },
+    {
+     "id": "B-I7",
+     "telas": "Início do paciente (card HbA1c) e painel da médica",
+     "heuristica": "H2",
+     "descricao": "A mensagem 'Não desanime, nossa meta é de até 7%' é fixa e em verde para qualquer valor: aparece para 6,1% (dentro da meta) e para a paciente B, com 4,2% e hipoglicemias repetidas, o que passa a ideia de que está tudo bem. No painel da médica, todas as HbA1c também aparecem em verde. O valor usa ponto decimal ('6.1%') em vez de vírgula.",
+     "gravidade": 3,
+     "recomendacao": "Fazer a mensagem e a cor dependerem do valor (incluindo valores baixos com hipoglicemia) e usar vírgula decimal.",
+     "evidencia": "/root/eval_b/shots/i_home_pacienteb.png"
+    },
+    {
+     "id": "B-I8",
+     "telas": "Notificações (sino) do paciente; registro de glicose",
+     "heuristica": "H1",
+     "descricao": "As notificações só mostram 'Você registrou sua glicose todos os dias essa semana'. Não há aviso de hipo ou hiperglicemia: a paciente B, com hipoglicemias repetidas, e a paciente C, com hiperglicemias, recebem a mesma mensagem. Depois de registrar 245 mg/dL o sistema não alerta nada: só pergunta se a pessoa quer registrar uma refeição.",
+     "gravidade": 3,
+     "recomendacao": "Gerar notificação e alerta imediato ao registrar valor fora dos limites configurados, com orientação básica (ex.: regra dos 15 g na hipoglicemia, procurar o médico).",
+     "evidencia": "/root/eval_b/shots/i_t1_pos_after.png"
+    },
+    {
+     "id": "B-I9",
+     "telas": "Nova glicose, Nova refeição, Perfil (Salvar), Limites de alerta",
+     "heuristica": "H1",
+     "descricao": "Depois de salvar não aparece confirmação. O modal de glicose ou refeição só fecha, e no perfil e nos limites de alerta nada muda na tela. O usuário não sabe se a ação deu certo.",
+     "gravidade": 2,
+     "recomendacao": "Mostrar uma mensagem breve de sucesso (toast ou texto) depois de cada gravação.",
+     "evidencia": "/root/eval_b/shots/i_t1_jejum_fb.png"
+    },
+    {
+     "id": "B-I10",
+     "telas": "Histórico recente (paciente)",
+     "heuristica": "H3",
+     "descricao": "Os itens do histórico não podem ser tocados: não há como editar nem excluir uma medição ou refeição registrada por engano (ex.: valor digitado errado).",
+     "gravidade": 3,
+     "recomendacao": "Permitir editar e excluir registros, com confirmação.",
+     "evidencia": "/root/eval_b/shots/i_hist_click.png"
+    },
+    {
+     "id": "B-I11",
+     "telas": "Nova refeição",
+     "heuristica": "H2",
+     "descricao": "O campo 'Carboidratos (g)' é obrigatório, e a maioria dos pacientes não sabe estimar gramas de carboidrato. O campo do nome da refeição tem o placeholder 'Buscar refeição já registrada', o que confunde: não fica claro se é para buscar ou para digitar uma refeição nova.",
+     "gravidade": 2,
+     "recomendacao": "Tornar carboidratos opcional ou oferecer estimativa/porções, e trocar o rótulo para 'Nome da refeição (ou escolha uma já registrada)'.",
+     "evidencia": "/root/eval_b/shots/i_refeicao_vazio.png"
+    },
+    {
+     "id": "B-I12",
+     "telas": "Nova refeição × Nova glicose",
+     "heuristica": "H4",
+     "descricao": "No registro de glicose o horário já vem como 'Agora', mas na refeição o horário começa vazio e é obrigatório. É preciso abrir o seletor de data e hora sempre.",
+     "gravidade": 2,
+     "recomendacao": "Usar o mesmo padrão 'Agora / Outro horário' na refeição.",
+     "evidencia": "/root/eval_b/shots/i_ref_busca.png"
+    },
+    {
+     "id": "B-I13",
+     "telas": "Cadastro (etapas 1 e 2)",
+     "heuristica": "H5",
+     "descricao": "A confirmação de senha diferente passa da etapa 1 sem erro. A mensagem 'As senhas não coincidem' só aparece ao finalizar a etapa 2, e aí o formulário inteiro (nome, e-mail, senha, perfil, data, tipo de diabetes) é apagado. Os requisitos da senha (mínimo de 8 caracteres) não aparecem antes do erro.",
+     "gravidade": 3,
+     "recomendacao": "Validar a confirmação na etapa 1, no próprio campo, manter os dados depois de um erro e mostrar os requisitos de senha junto ao campo.",
+     "evidencia": "/root/eval_b/shots/i_cad_voltar_apos_erro.png"
+    },
+    {
+     "id": "B-I14",
+     "telas": "Perfil (paciente e médica)",
+     "heuristica": "H4",
+     "descricao": "Os botões que trocam entre 'Dados pessoais' e 'Dados clínicos/profissionais' ficam abaixo do formulário, como se fossem navegação de rodapé. A aba ativa aparece esmaecida, com cara de desabilitada, e a inativa em destaque, o que inverte o padrão.",
+     "gravidade": 2,
+     "recomendacao": "Colocar abas no topo, com a aba ativa destacada.",
+     "evidencia": "/root/eval_b/shots/i_pa_clinicos.png"
+    },
+    {
+     "id": "B-I15",
+     "telas": "Perfil do paciente (Vínculo com médico)",
+     "heuristica": "H4",
+     "descricao": "'Revogar vínculo', uma ação destrutiva, usa botão verde cheio, a cor de ação positiva, e chama mais atenção que 'Abrir chat'. Existe diálogo de confirmação.",
+     "gravidade": 2,
+     "recomendacao": "Usar estilo de ação destrutiva (vermelho, contorno) e menos destaque.",
+     "evidencia": "/root/eval_b/shots/i_pa_userConfig.png"
+    },
+    {
+     "id": "B-I16",
+     "telas": "Perfil do paciente, Chat",
+     "heuristica": "H8",
+     "descricao": "O nome da médica aparece com título duplicado: 'Dr(a). Dra. Teste (Médica de Teste)'.",
+     "gravidade": 1,
+     "recomendacao": "Não acrescentar 'Dr(a).' quando o nome já tem título.",
+     "evidencia": "/root/eval_b/shots/i_pb_chat_vp.png"
+    },
+    {
+     "id": "B-I17",
+     "telas": "Chat (paciente e médica)",
+     "heuristica": "H7",
+     "descricao": "O chat do paciente só abre por Perfil > 'Abrir chat', sem item na navegação. Não há indicação de mensagem nova para nenhum dos dois perfis, e a médica nem tem sino de notificações.",
+     "gravidade": 2,
+     "recomendacao": "Colocar o chat na navegação principal e mostrar indicador de mensagens não lidas.",
+     "evidencia": "/root/eval_b/shots/i_pb_chat_vp.png"
+    },
+    {
+     "id": "B-I18",
+     "telas": "Relatórios (paciente) e Relatório na tela do paciente (médica); PDF",
+     "heuristica": "H1",
+     "descricao": "O PDF diz só 'Período: Semana', sem as datas de início e fim. Não traz resumo (média, % no alvo, número de hipos e hipers). A tela oferece só Dia, Semana e Mês, enquanto o gráfico tem também '3 meses'.",
+     "gravidade": 2,
+     "recomendacao": "Mostrar o intervalo de datas, um resumo estatístico e oferecer os mesmos períodos do gráfico.",
+     "evidencia": "/root/eval_b/shots/i_pdf-1.png"
+    },
+    {
+     "id": "B-I19",
+     "telas": "Painel da médica (Pacientes vinculados)",
+     "heuristica": "H7",
+     "descricao": "Todos os cartões de paciente têm o mesmo fundo rosa, qualquer que seja a gravidade. Mostram só HbA1c e um rótulo genérico ('Hiperglicemia (últimos 7 dias)'), sem a última glicemia, a quantidade de episódios ou a data do último registro. Não há busca, ordenação nem filtro, o que pesa com muitos pacientes.",
+     "gravidade": 2,
+     "recomendacao": "Diferenciar a gravidade (hipo × hiper, frequência), mostrar a última medição e permitir ordenar e filtrar.",
+     "evidencia": "/root/eval_b/shots/i_home_medicateste@vitta.png"
+    },
+    {
+     "id": "B-I20",
+     "telas": "Tela do paciente (médica)",
+     "heuristica": "H8",
+     "descricao": "Gráfico, histórico, relatório, chat e anotações ficam numa única página longa. O 'Histórico recente' mostra só as últimas ~10 medições, sem acesso ao histórico completo nem filtro por período.",
+     "gravidade": 2,
+     "recomendacao": "Separar em abas e oferecer histórico completo com filtro por período e tipo.",
+     "evidencia": "/root/eval_b/shots/i_med_pacB.png"
+    },
+    {
+     "id": "B-I21",
+     "telas": "Anotações clínicas (médica)",
+     "heuristica": "H3",
+     "descricao": "Uma anotação salva não pode ser editada nem excluída.",
+     "gravidade": 2,
+     "recomendacao": "Permitir editar e excluir, com confirmação.",
+     "evidencia": "/root/eval_b/shots/i_nota_fb.png"
+    },
+    {
+     "id": "B-I22",
+     "telas": "Painel da médica (Vincular paciente / Códigos pendentes)",
+     "heuristica": "H7",
+     "descricao": "O código gerado não tem botão de copiar ou compartilhar e não informa validade. A médica precisa ditar ou digitar o código de 8 letras.",
+     "gravidade": 2,
+     "recomendacao": "Adicionar 'Copiar' e 'Compartilhar' (WhatsApp) e mostrar a validade.",
+     "evidencia": "/root/eval_b/shots/i_convite_gerado.png"
+    },
+    {
+     "id": "B-I23",
+     "telas": "Todas as telas (textos secundários, placeholders, rodapés; botões primários)",
+     "heuristica": "H8",
+     "descricao": "Os textos secundários são cinza-claro (#9CA3AF) sobre branco, contraste de cerca de 2,5:1, muitas vezes em 12 px. Ex.: 'Esqueci minha senha', a explicação da HbA1c, as datas do histórico. O texto branco nos botões azul-claros tem cerca de 3,2:1. É difícil de ler para idosos.",
+     "gravidade": 3,
+     "recomendacao": "Escurecer textos e botões para contraste ≥ 4,5:1 e aumentar o tamanho mínimo da fonte.",
+     "evidencia": "/root/eval_b/shots/i_root.png"
+    },
+    {
+     "id": "B-I24",
+     "telas": "Todas as telas",
+     "heuristica": "H10",
+     "descricao": "Não há ajuda nem explicação de termos: 'Contexto', 'pós-prandial', 'HbA1c', 'Vincular a uma refeição', 'Limites de alerta'. Também não há orientação inicial para conta nova.",
+     "gravidade": 2,
+     "recomendacao": "Adicionar dicas contextuais (ícone ?) e uma tela breve de boas-vindas e ajuda.",
+     "evidencia": "/root/eval_b/shots/i_pa_novaglic.png"
+    },
+    {
+     "id": "B-I25",
+     "telas": "Login, Cadastro, modais, PDF",
+     "heuristica": "H4",
+     "descricao": "Há textos em inglês misturados: botão 'Login', crédito 'Work illustrations by Storyset' no cadastro, botão de fechar com nome acessível 'Close' e arquivo baixado como 'relatorio-vitta-weekly.pdf'.",
+     "gravidade": 1,
+     "recomendacao": "Padronizar em português ('Entrar', 'Fechar', 'relatorio-vitta-semana.pdf').",
+     "evidencia": "/root/eval_b/shots/i_cad_etapa2.png"
+    },
+    {
+     "id": "B-I26",
+     "telas": "Modais (Nova glicose, Nova refeição)",
+     "heuristica": "H4",
+     "descricao": "Os modais usam uma família tipográfica diferente das telas (formas arredondadas), uma inconsistência visual.",
+     "gravidade": 1,
+     "recomendacao": "Usar a mesma fonte do restante do sistema.",
+     "evidencia": "/root/eval_b/shots/i_pa_novaglic.png"
+    },
+    {
+     "id": "B-I27",
+     "telas": "Modais (botão X), Notificações, Códigos pendentes, Perfil, Gráfico",
+     "heuristica": "H5",
+     "descricao": "Vários alvos de toque são pequenos: X de fechar com 16×16 px, 'Revogar' com 66×24, 'Alterar senha' com 95×20, botões de período do gráfico com 28 px de altura. Isso favorece toques errados, principalmente em idosos.",
+     "gravidade": 2,
+     "recomendacao": "Garantir alvos de pelo menos 44×44 px.",
+     "evidencia": "/root/eval_b/shots/i_pa_notif.png"
+    },
+    {
+     "id": "B-I28",
+     "telas": "Histórico (paciente e médica), painel da médica",
+     "heuristica": "H4",
+     "descricao": "Hiperglicemia, hipoglicemia e hipoglicemia grave aparecem com o mesmo fundo rosa. Só o texto pequeno diferencia situações opostas e de urgência diferente.",
+     "gravidade": 2,
+     "recomendacao": "Usar cores e ícones distintos para hipo (ex.: vermelho forte) e hiper (ex.: laranja).",
+     "evidencia": "/root/eval_b/shots/i_med_pacB.png"
+    }
+   ],
+   "tarefas": [
+    {
+     "tarefa": "T1-jejum",
+     "passos": 7,
+     "detalhe": [
+      "Tocar no botão '+' (Nova glicose) no card Ações",
+      "Digitar o valor (98)",
+      "Tocar em 'Outro horário'",
+      "Ajustar data e hora no seletor nativo (07:00)",
+      "Abrir o campo Contexto",
+      "Escolher 'Jejum'",
+      "Tocar em 'Inserir glicose'"
+     ],
+     "concluida": true,
+     "obs": "Com horário 'Agora' seriam 5 passos. Não houve confirmação de sucesso: o modal fecha e o registro aparece no histórico. O botão '+' não tem rótulo."
+    },
+    {
+     "tarefa": "T1-depois-de-comer",
+     "passos": 6,
+     "detalhe": [
+      "Tocar no '+'",
+      "Digitar o valor (245)",
+      "Abrir Contexto",
+      "Escolher 'Depois de comer'",
+      "Tocar em 'Inserir glicose'",
+      "Responder ao diálogo 'Que tal registrar sua refeição?' ('Agora não')"
+     ],
+     "concluida": true,
+     "obs": "Horário 'Agora' (padrão). O valor de 245 mg/dL não gerou alerta, só o convite para registrar refeição."
+    },
+    {
+     "tarefa": "T2",
+     "passos": 1,
+     "detalhe": [
+      "Rolar a tela inicial até o card 'Glicemia ao longo da semana' (o período Semana já vem selecionado)"
+     ],
+     "concluida": true,
+     "obs": "Acesso rápido, mas a escala fixa de 50 a 500, sem faixa-alvo, achata a curva e dificulta perceber a tendência."
+    },
+    {
+     "tarefa": "T3",
+     "passos": 2,
+     "detalhe": [
+      "Tocar no ícone de documento (Relatórios) na barra inferior",
+      "Tocar em 'Baixar relatório' (Semana já selecionada)"
+     ],
+     "concluida": true,
+     "obs": "Escolher outro período acrescenta 1 passo. O PDF não mostra as datas do período."
+    },
+    {
+     "tarefa": "T4",
+     "passos": 2,
+     "detalhe": [
+      "No painel, identificar pelo rótulo 'Hipoglicemia (últimos 7 dias)' a Paciente de Teste B e tocar no cartão",
+      "Rolar até 'Histórico recente' na tela do paciente"
+     ],
+     "concluida": true,
+     "obs": "Todos os 3 pacientes aparecem igualmente em rosa, sem valores nem gravidade. O histórico mostra só ~10 registros."
+    }
+   ]
+  },
+  {
+   "versao": "final",
+   "problemas": [
+    {
+     "id": "B-F1",
+     "telas": "Início do paciente (Ações) e barra inferior (agora com Chat)",
+     "heuristica": "H6",
+     "descricao": "Os botões '+' e garfo/faca e os 4 itens da barra inferior continuam só com ícones, sem texto.",
+     "gravidade": 3,
+     "recomendacao": "Colocar rótulos de texto visíveis.",
+     "evidencia": "/root/eval_b/shots/f_pa_home_vp.png"
+    },
+    {
+     "id": "B-F2",
+     "telas": "Início, Perfil, painel da médica, tela do paciente",
+     "heuristica": "H8",
+     "descricao": "A barra de navegação flutuante continua cobrindo conteúdo (gráfico, título do histórico, abas do perfil, cartões de pacientes).",
+     "gravidade": 2,
+     "recomendacao": "Reservar espaço inferior para a barra.",
+     "evidencia": "/root/eval_b/shots/f_pa_userConfig.png"
+    },
+    {
+     "id": "B-F3",
+     "telas": "Gráfico de glicemia (paciente e médica)",
+     "heuristica": "H2",
+     "descricao": "A escala agora se adapta aos dados e há faixa-alvo sombreada, mas falta legenda explicando a faixa verde. O gráfico continua sendo uma área suavizada sem pontos nem valores tocáveis, e na visão 'Dia' há só 2 pontos.",
+     "gravidade": 2,
+     "recomendacao": "Adicionar legenda da faixa, pontos com valor ao tocar e unidade.",
+     "evidencia": "/root/eval_b/shots/f_pa_graf_Dia.png"
+    },
+    {
+     "id": "B-F4",
+     "telas": "Início de conta nova",
+     "heuristica": "H1",
+     "descricao": "O gráfico vazio continua sem mensagem nem orientação.",
+     "gravidade": 1,
+     "recomendacao": "Mostrar um estado vazio com chamada para o primeiro registro.",
+     "evidencia": "/root/eval_b/shots/f_novo_home.png"
+    },
+    {
+     "id": "B-F5",
+     "telas": "Início do paciente (card HbA1c)",
+     "heuristica": "H2",
+     "descricao": "A mensagem agora varia, mas a paciente B (HbA1c 4,2%, com hipoglicemias repetidas) recebe em verde 'Muito bem, você está dentro da meta de até 7%', um reforço positivo enganoso. O valor ainda usa ponto decimal.",
+     "gravidade": 3,
+     "recomendacao": "Considerar o limite inferior e os episódios de hipoglicemia na mensagem, e usar vírgula decimal.",
+     "evidencia": "/root/eval_b/shots/f_home_pacienteb.png"
+    },
+    {
+     "id": "B-F6",
+     "telas": "Notificações e registro de glicose",
+     "heuristica": "H1",
+     "descricao": "As notificações continuam só com a mensagem de constância. Registrar 245 mg/dL ou 52 mg/dL (hipoglicemia grave) mostra apenas o toast 'Glicose registrada' e a pergunta sobre refeição, sem alerta nem orientação.",
+     "gravidade": 3,
+     "recomendacao": "Alertar e orientar de imediato quando o valor está fora dos limites, e criar notificações de hipo/hiper.",
+     "evidencia": "/root/eval_b/shots/f_toast_hipo.png"
+    },
+    {
+     "id": "B-F7",
+     "telas": "Perfil (Salvar), Limites de alerta",
+     "heuristica": "H1",
+     "descricao": "A glicose agora confirma com 'Glicose registrada', mas salvar dados pessoais ou limites de alerta continua sem nenhuma confirmação visível.",
+     "gravidade": 2,
+     "recomendacao": "Padronizar a confirmação em todas as gravações.",
+     "evidencia": "/root/eval_b/shots/f_limites_salvo_400.png"
+    },
+    {
+     "id": "B-F8",
+     "telas": "Histórico recente (paciente)",
+     "heuristica": "H3",
+     "descricao": "Agora há lixeira com confirmação para excluir, mas continua impossível editar um registro: é preciso excluir e registrar de novo.",
+     "gravidade": 2,
+     "recomendacao": "Permitir edição do registro.",
+     "evidencia": "/root/eval_b/shots/f_hist_vp.png"
+    },
+    {
+     "id": "B-F9",
+     "telas": "Nova refeição",
+     "heuristica": "H2",
+     "descricao": "Carboidratos (g) continua obrigatório, e o campo do nome continua com o placeholder ambíguo 'Buscar refeição já registrada'.",
+     "gravidade": 2,
+     "recomendacao": "Tornar carboidratos opcional ou estimável e esclarecer o rótulo.",
+     "evidencia": "/root/eval_b/shots/f_refeicao_vazio.png"
+    },
+    {
+     "id": "B-F10",
+     "telas": "Nova refeição × Nova glicose",
+     "heuristica": "H4",
+     "descricao": "O horário da refeição continua sem o padrão 'Agora', ao contrário da glicose.",
+     "gravidade": 2,
+     "recomendacao": "Usar o mesmo padrão 'Agora / Outro horário'.",
+     "evidencia": "/root/eval_b/shots/f_ref_busca.png"
+    },
+    {
+     "id": "B-F11",
+     "telas": "Cadastro",
+     "heuristica": "H5",
+     "descricao": "A senha divergente continua passando da etapa 1. O erro só aparece ao finalizar, e então todo o formulário é apagado. Os requisitos de senha não aparecem antes.",
+     "gravidade": 3,
+     "recomendacao": "Validar na etapa 1, manter os dados e mostrar os requisitos.",
+     "evidencia": "/root/eval_b/shots/f_cad_voltar_apos_erro.png"
+    },
+    {
+     "id": "B-F12",
+     "telas": "Perfil (paciente e médica)",
+     "heuristica": "H4",
+     "descricao": "As abas 'Dados pessoais/Dados clínicos' continuam abaixo do formulário, com a aba ativa esmaecida.",
+     "gravidade": 2,
+     "recomendacao": "Abas no topo, com a ativa destacada.",
+     "evidencia": "/root/eval_b/shots/f_pa_userConfig.png"
+    },
+    {
+     "id": "B-F13",
+     "telas": "Perfil do paciente",
+     "heuristica": "H4",
+     "descricao": "'Revogar vínculo' continua em verde cheio, com mais destaque que 'Abrir chat'.",
+     "gravidade": 2,
+     "recomendacao": "Usar estilo destrutivo e menos destaque.",
+     "evidencia": "/root/eval_b/shots/f_pa_userConfig.png"
+    },
+    {
+     "id": "B-F14",
+     "telas": "Perfil do paciente, Chat",
+     "heuristica": "H8",
+     "descricao": "O título continua duplicado: 'Dr(a). Dra. Teste'.",
+     "gravidade": 1,
+     "recomendacao": "Não duplicar o título.",
+     "evidencia": "/root/eval_b/shots/f_pa_chat_vp.png"
+    },
+    {
+     "id": "B-F15",
+     "telas": "Chat / painel da médica",
+     "heuristica": "H1",
+     "descricao": "O paciente agora tem o Chat na barra inferior. Porém nenhum dos dois perfis vê indicação de mensagem nova: depois de a paciente B enviar mensagem, o painel da médica não mostra nada, e a médica continua sem sino.",
+     "gravidade": 2,
+     "recomendacao": "Indicador de não lidas no painel e na navegação.",
+     "evidencia": "/root/eval_b/shots/f_med_home_apos_msg.png"
+    },
+    {
+     "id": "B-F16",
+     "telas": "Relatórios / PDF",
+     "heuristica": "H1",
+     "descricao": "O PDF continua com 'Período: Semana', sem datas e sem resumo estatístico. Não há a opção '3 meses'.",
+     "gravidade": 2,
+     "recomendacao": "Mostrar intervalo de datas, resumo e os mesmos períodos do gráfico.",
+     "evidencia": "/root/eval_b/shots/f_pdf-1.png"
+    },
+    {
+     "id": "B-F17",
+     "telas": "Painel da médica",
+     "heuristica": "H7",
+     "descricao": "Os cartões continuam todos com o mesmo fundo rosa, sem a última medição nem a gravidade, e sem busca, ordenação ou filtro. A HbA1c agora aparece em preto (corrigido).",
+     "gravidade": 2,
+     "recomendacao": "Diferenciar a gravidade, mostrar a última medição, ordenar e filtrar.",
+     "evidencia": "/root/eval_b/shots/f_home_medicateste@vitta.png"
+    },
+    {
+     "id": "B-F18",
+     "telas": "Tela do paciente (médica)",
+     "heuristica": "H8",
+     "descricao": "Continua tudo numa página longa, com histórico limitado às últimas ~10 medições e sem histórico completo nem filtros.",
+     "gravidade": 2,
+     "recomendacao": "Abas e histórico completo com filtros.",
+     "evidencia": "/root/eval_b/shots/f_med_pacB.png"
+    },
+    {
+     "id": "B-F19",
+     "telas": "Anotações clínicas",
+     "heuristica": "H3",
+     "descricao": "As anotações continuam sem edição ou exclusão.",
+     "gravidade": 2,
+     "recomendacao": "Permitir editar e excluir.",
+     "evidencia": "/root/eval_b/shots/f_nota_fb.png"
+    },
+    {
+     "id": "B-F20",
+     "telas": "Painel da médica (convites)",
+     "heuristica": "H7",
+     "descricao": "O código continua sem botão de copiar ou compartilhar e sem validade informada.",
+     "gravidade": 2,
+     "recomendacao": "Adicionar copiar/compartilhar e validade.",
+     "evidencia": "/root/eval_b/shots/f_convite_gerado.png"
+    },
+    {
+     "id": "B-F21",
+     "telas": "Modais, Login, Códigos pendentes, Perfil, Gráfico",
+     "heuristica": "H5",
+     "descricao": "Os alvos de toque continuam pequenos: X de 16 px, link 'Esqueci minha senha' com 128×16, 'Revogar' com 66×24, botões de período com 28 px.",
+     "gravidade": 2,
+     "recomendacao": "Alvos de pelo menos 44×44 px.",
+     "evidencia": "/root/eval_b/shots/f_pa_notif.png"
+    },
+    {
+     "id": "B-F22",
+     "telas": "Login, Cadastro, modais, PDF",
+     "heuristica": "H4",
+     "descricao": "Continuam os textos em inglês: 'Login', 'Work illustrations by Storyset', 'Close', 'relatorio-vitta-weekly.pdf'.",
+     "gravidade": 1,
+     "recomendacao": "Padronizar em português.",
+     "evidencia": "/root/eval_b/shots/f_cad_etapa2.png"
+    },
+    {
+     "id": "B-F23",
+     "telas": "Modais",
+     "heuristica": "H4",
+     "descricao": "Os modais continuam com tipografia diferente do resto do sistema.",
+     "gravidade": 1,
+     "recomendacao": "Unificar a fonte.",
+     "evidencia": "/root/eval_b/shots/f_pa_novaglic.png"
+    },
+    {
+     "id": "B-F24",
+     "telas": "Todas as telas",
+     "heuristica": "H10",
+     "descricao": "Surgiram a ajuda do campo 'Contexto' (ícone ?) e a página de Política de Privacidade. Ainda faltam explicação de HbA1c, 'pós-prandial' e limites, e orientação inicial para conta nova. A ajuda de 'Contexto' não explica a opção 'Outro'.",
+     "gravidade": 2,
+     "recomendacao": "Estender a ajuda contextual a outros termos e criar uma tela de boas-vindas.",
+     "evidencia": "/root/eval_b/shots/f_ctx_help.png"
+    },
+    {
+     "id": "B-F25",
+     "telas": "Histórico (paciente e médica), painel da médica",
+     "heuristica": "H4",
+     "descricao": "'Hipoglicemia grave' (52 mg/dL) e 'Hiperglicemia' (245 mg/dL) aparecem com o mesmo fundo rosa, lado a lado.",
+     "gravidade": 2,
+     "recomendacao": "Usar cores e ícones distintos por tipo e gravidade.",
+     "evidencia": "/root/eval_b/shots/f_hist_vp.png"
+    },
+    {
+     "id": "B-F26",
+     "telas": "Redefinir senha (nova tela)",
+     "heuristica": "H9",
+     "descricao": "Na tela 'Criar nova senha', depois do erro 'As senhas não coincidem', os dois campos são apagados e é preciso redigitar tudo. O resto do fluxo de recuperação funcionou bem: mensagem neutra, validade de 1 hora informada e link de uso único.",
+     "gravidade": 1,
+     "recomendacao": "Manter o primeiro campo preenchido e mostrar o erro junto ao campo de confirmação.",
+     "evidencia": "/root/eval_b/shots/f_redefinir_mismatch.png"
+    }
+   ],
+   "tarefas": [
+    {
+     "tarefa": "T1-jejum",
+     "passos": 7,
+     "detalhe": [
+      "Tocar no '+' (Nova glicose)",
+      "Digitar o valor (98)",
+      "Tocar em 'Outro horário'",
+      "Ajustar data e hora (07:00)",
+      "Abrir Contexto",
+      "Escolher 'Jejum'",
+      "Tocar em 'Inserir glicose'"
+     ],
+     "concluida": true,
+     "obs": "Aparece o toast 'Glicose registrada'. Há ajuda (?) opcional no campo Contexto. Com 'Agora' seriam 5 passos."
+    },
+    {
+     "tarefa": "T1-depois-de-comer",
+     "passos": 6,
+     "detalhe": [
+      "Tocar no '+'",
+      "Digitar o valor (245)",
+      "Abrir Contexto",
+      "Escolher 'Depois de comer'",
+      "Tocar em 'Inserir glicose'",
+      "Responder ao diálogo de refeição ('Agora não')"
+     ],
+     "concluida": true,
+     "obs": "Toast de sucesso, mas nenhum alerta de hiperglicemia. Com 52 mg/dL (contexto Outro) também não houve alerta."
+    },
+    {
+     "tarefa": "T2",
+     "passos": 1,
+     "detalhe": [
+      "Rolar a tela inicial até 'Glicemia ao longo da semana' (Semana já selecionada)"
+     ],
+     "concluida": true,
+     "obs": "Leitura melhor: escala adaptada e faixa-alvo sombreada (sem legenda). A barra flutuante cobre parte do gráfico."
+    },
+    {
+     "tarefa": "T3",
+     "passos": 2,
+     "detalhe": [
+      "Tocar em Relatórios (ícone de documento) na barra inferior",
+      "Tocar em 'Baixar relatório'"
+     ],
+     "concluida": true,
+     "obs": "Igual à versão inicial. O PDF continua sem datas do período."
+    },
+    {
+     "tarefa": "T4",
+     "passos": 2,
+     "detalhe": [
+      "No painel, tocar no cartão da Paciente de Teste B (rótulo 'Hipoglicemia (últimos 7 dias)')",
+      "Rolar até 'Histórico recente'"
+     ],
+     "concluida": true,
+     "obs": "Igual à inicial. A HbA1c não aparece mais em verde, mas os cartões continuam sem diferenciação de gravidade."
+    }
+   ]
+  }
+ ],
+ "persistencia": [
+  {
+   "id_inicial": "B-I1",
+   "situacao_na_final": "corrigido",
+   "obs": "'Esqueci minha senha' agora leva a /recuperar-senha. O fluxo funcionou: mensagem neutra, validade de 1 h, link de uso único (ver B-F26)."
+  },
+  {
+   "id_inicial": "B-I2",
+   "situacao_na_final": "persiste",
+   "obs": "Continua só com ícones; o novo item Chat também não tem rótulo (B-F1)."
+  },
+  {
+   "id_inicial": "B-I3",
+   "situacao_na_final": "persiste",
+   "obs": "B-F2."
+  },
+  {
+   "id_inicial": "B-I4",
+   "situacao_na_final": "corrigido",
+   "obs": "Rótulos do eixo Y aparecem inteiros (200, 160...)."
+  },
+  {
+   "id_inicial": "B-I5",
+   "situacao_na_final": "parcial",
+   "obs": "Escala adaptativa e faixa-alvo sombreada. Faltam legenda, pontos e valores (B-F3)."
+  },
+  {
+   "id_inicial": "B-I6",
+   "situacao_na_final": "persiste",
+   "obs": "B-F4."
+  },
+  {
+   "id_inicial": "B-I7",
+   "situacao_na_final": "parcial",
+   "obs": "A mensagem agora depende do valor e a HbA1c no painel da médica não está mais em verde, mas a paciente com 4,2% e hipoglicemias recebe 'Muito bem' (B-F5)."
+  },
+  {
+   "id_inicial": "B-I8",
+   "situacao_na_final": "persiste",
+   "obs": "B-F6."
+  },
+  {
+   "id_inicial": "B-I9",
+   "situacao_na_final": "parcial",
+   "obs": "Glicose (e exclusão) com toast. Perfil e limites continuam sem confirmação (B-F7)."
+  },
+  {
+   "id_inicial": "B-I10",
+   "situacao_na_final": "parcial",
+   "obs": "Exclusão com confirmação adicionada; edição não existe (B-F8)."
+  },
+  {
+   "id_inicial": "B-I11",
+   "situacao_na_final": "persiste",
+   "obs": "B-F9."
+  },
+  {
+   "id_inicial": "B-I12",
+   "situacao_na_final": "persiste",
+   "obs": "B-F10."
+  },
+  {
+   "id_inicial": "B-I13",
+   "situacao_na_final": "persiste",
+   "obs": "B-F11. A versão final acrescentou consentimento de privacidade obrigatório na etapa 2."
+  },
+  {
+   "id_inicial": "B-I14",
+   "situacao_na_final": "persiste",
+   "obs": "B-F12."
+  },
+  {
+   "id_inicial": "B-I15",
+   "situacao_na_final": "persiste",
+   "obs": "B-F13."
+  },
+  {
+   "id_inicial": "B-I16",
+   "situacao_na_final": "persiste",
+   "obs": "B-F14."
+  },
+  {
+   "id_inicial": "B-I17",
+   "situacao_na_final": "parcial",
+   "obs": "Chat entrou na barra inferior do paciente; continua sem indicador de mensagens novas, e a médica não tem notificações (B-F15)."
+  },
+  {
+   "id_inicial": "B-I18",
+   "situacao_na_final": "persiste",
+   "obs": "B-F16."
+  },
+  {
+   "id_inicial": "B-I19",
+   "situacao_na_final": "parcial",
+   "obs": "Só a cor verde da HbA1c foi corrigida; o restante persiste (B-F17)."
+  },
+  {
+   "id_inicial": "B-I20",
+   "situacao_na_final": "persiste",
+   "obs": "B-F18."
+  },
+  {
+   "id_inicial": "B-I21",
+   "situacao_na_final": "persiste",
+   "obs": "B-F19."
+  },
+  {
+   "id_inicial": "B-I22",
+   "situacao_na_final": "persiste",
+   "obs": "B-F20."
+  },
+  {
+   "id_inicial": "B-I23",
+   "situacao_na_final": "corrigido",
+   "obs": "Cinza secundário passou a #6B7280 (~4,8:1) e o botão primário a #3B6EA8 (~5,6:1). Os textos de 12 px continuam pequenos."
+  },
+  {
+   "id_inicial": "B-I24",
+   "situacao_na_final": "parcial",
+   "obs": "Ajuda no campo Contexto e Política de Privacidade adicionadas; faltam outras explicações (B-F24)."
+  },
+  {
+   "id_inicial": "B-I25",
+   "situacao_na_final": "persiste",
+   "obs": "B-F22."
+  },
+  {
+   "id_inicial": "B-I26",
+   "situacao_na_final": "persiste",
+   "obs": "B-F23."
+  },
+  {
+   "id_inicial": "B-I27",
+   "situacao_na_final": "persiste",
+   "obs": "B-F21."
+  },
+  {
+   "id_inicial": "B-I28",
+   "situacao_na_final": "persiste",
+   "obs": "B-F25."
+  }
+ ]
+}

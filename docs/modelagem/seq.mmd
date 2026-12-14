@@ -1,0 +1,32 @@
+sequenceDiagram
+  autonumber
+  actor P as Paciente
+  participant N as Navegador (React)
+  participant S as Servidor Next.js (Server Action)
+  participant A as Auth.js (sessão JWT)
+  participant DB as PostgreSQL
+  actor M as Médico
+  P->>N: Informa valor, horário e contexto
+  N->>S: createGlucoseRecord(formulário)
+  S->>A: auth()
+  A-->>S: sessão com papel PATIENT
+  S->>S: valida valor (10 a 600 mg/dL), horário e contexto
+  alt dados inválidos
+    S-->>N: mensagem de erro
+    N-->>P: exibe o erro no formulário
+  else dados válidos
+    S->>DB: INSERT glucose_records
+    DB-->>S: registro criado
+    S->>S: revalidatePath("/dashboard")
+    S-->>N: confirmação (id do registro)
+    N-->>P: confirmação e histórico atualizado
+    Note over N,P: valor fora dos limites do paciente aparece<br/>destacado e com o rótulo do alerta
+  end
+  M->>N: Abre o painel do médico
+  N->>S: requisição da página (Server Component)
+  S->>A: auth()
+  A-->>S: sessão com papel DOCTOR
+  S->>DB: vínculos ACTIVE do médico e registros dos últimos 7 dias
+  DB-->>S: registros dos pacientes vinculados
+  S->>S: glucoseAlert() por registro e mostSevereAlert() por paciente
+  S-->>N: painel com indicador de risco por paciente
