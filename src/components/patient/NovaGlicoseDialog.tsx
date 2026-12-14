@@ -23,6 +23,7 @@ import {
 } from "@/components/ui/dialog";
 import { createGlucoseRecord } from "@/lib/patient/actions";
 import { formatDateTime } from "@/lib/patient/format";
+import { glucoseAlertGuidance } from "@/lib/patient/glucose";
 import {
   GLUCOSE_VALUE_MAX_MGDL,
   GLUCOSE_VALUE_MIN_MGDL,
@@ -52,6 +53,9 @@ export function NovaGlicoseDialog({
   const [linkedMealId, setLinkedMealId] = useState("");
   const [timeMode, setTimeMode] = useState<"now" | "past">("now");
   const [measuredAt, setMeasuredAt] = useState("");
+  // Controlado (Sprint 5, U3): o reset automático do form após a action não
+  // apaga o valor quando o servidor devolve erro.
+  const [value, setValue] = useState("");
   const submittedAtRef = useRef<Date | null>(null);
   const [state, formAction, isPending] = useActionState(createGlucoseRecord, {
     error: null,
@@ -66,7 +70,9 @@ export function NovaGlicoseDialog({
           Math.abs(meal.eatenAt.getTime() - submittedAt.getTime()) <=
           TWO_HOURS_MS
       );
+      const guidance = glucoseAlertGuidance(state.alert ?? null);
       if (
+        !guidance &&
         !linkedMealId &&
         !hasNearbyMeal &&
         context !== "JEJUM" &&
@@ -74,7 +80,21 @@ export function NovaGlicoseDialog({
       ) {
         onSuggestMealLink?.(state.recordId, submittedAt);
       }
-      toast.success("Glicose registrada");
+      // Sprint 5 (U27): valor fora dos limites gera aviso com orientação, que
+      // fica na tela até ser fechado (e não convida a registrar refeição).
+      if (guidance) {
+        const show =
+          state.alert === "HIPERGLICEMIA" ? toast.warning : toast.error;
+        show(`Glicose registrada. ${guidance.title}`, {
+          description: guidance.description,
+          duration: Infinity,
+          closeButton: true,
+          richColors: true,
+        });
+      } else {
+        toast.success("Glicose registrada");
+      }
+      setValue("");
       setOpen(false);
       setContext("");
       setLinkedMealId("");
@@ -87,13 +107,9 @@ export function NovaGlicoseDialog({
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button
-          type="button"
-          size="icon-lg"
-          className="rounded-lg"
-          aria-label="Nova glicose"
-        >
-          <Plus />
+        <Button type="button" size="lg" className="h-12 rounded-lg px-4">
+          <Plus aria-hidden />
+          Nova glicose
         </Button>
       </DialogTrigger>
       <DialogContent>
@@ -128,6 +144,8 @@ export function NovaGlicoseDialog({
               max={GLUCOSE_VALUE_MAX_MGDL}
               placeholder="Digite o valor da sua glicose"
               required
+              value={value}
+              onChange={(event) => setValue(event.target.value)}
               className="font-support"
             />
           </div>
@@ -150,7 +168,8 @@ export function NovaGlicoseDialog({
                 aria-pressed={timeMode === "past"}
                 onClick={() => {
                   setTimeMode("past");
-                  if (!measuredAt) setMeasuredAt(toDateTimeLocalValue(new Date()));
+                  if (!measuredAt)
+                    setMeasuredAt(toDateTimeLocalValue(new Date()));
                 }}
                 className="h-11 rounded-lg font-support"
               >
@@ -175,7 +194,10 @@ export function NovaGlicoseDialog({
           </div>
 
           <div className="flex flex-col gap-2">
-            <Label htmlFor="context" className="flex items-center gap-1.5 font-support">
+            <Label
+              htmlFor="context"
+              className="flex items-center gap-1.5 font-support"
+            >
               Contexto
               <HelpPopover>
                 <p>
@@ -187,8 +209,8 @@ export function NovaGlicoseDialog({
                   uma refeição.
                 </p>
                 <p className="mt-2">
-                  <strong>Antes de dormir</strong>: medição feita perto da
-                  hora de deitar.
+                  <strong>Antes de dormir</strong>: medição feita perto da hora
+                  de deitar.
                 </p>
               </HelpPopover>
             </Label>
@@ -212,7 +234,10 @@ export function NovaGlicoseDialog({
                 Vincular a uma refeição (opcional)
               </Label>
               <Select value={linkedMealId} onValueChange={setLinkedMealId}>
-                <SelectTrigger id="linkedMealId" className="w-full font-support">
+                <SelectTrigger
+                  id="linkedMealId"
+                  className="w-full font-support"
+                >
                   <SelectValue placeholder="Nenhuma refeição vinculada" />
                 </SelectTrigger>
                 <SelectContent>
@@ -235,7 +260,11 @@ export function NovaGlicoseDialog({
             </p>
           ) : null}
 
-          <Button type="submit" disabled={isPending} className="w-full rounded-lg">
+          <Button
+            type="submit"
+            disabled={isPending}
+            className="w-full rounded-lg"
+          >
             {isPending ? "Salvando..." : "Inserir glicose"}
           </Button>
         </form>

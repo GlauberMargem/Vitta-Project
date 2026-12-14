@@ -69,12 +69,12 @@ export function NovaRefeicaoDialog({
       <DialogTrigger asChild>
         <Button
           type="button"
-          size="icon-lg"
+          size="lg"
           variant="secondary"
-          className="rounded-lg"
-          aria-label="Nova refeição"
+          className="h-12 rounded-lg px-4"
         >
-          <Utensils />
+          <Utensils aria-hidden />
+          Nova refeição
         </Button>
       </DialogTrigger>
       <DialogContent>
@@ -166,7 +166,11 @@ export function NovaRefeicaoDialog({
             </p>
           ) : null}
 
-          <Button type="submit" disabled={isPending} className="w-full rounded-lg">
+          <Button
+            type="submit"
+            disabled={isPending}
+            className="w-full rounded-lg"
+          >
             {isPending ? "Salvando..." : "Inserir refeição"}
           </Button>
         </form>

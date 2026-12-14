@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { startTransition, useActionState, useState } from "react";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { PrivacyConsentField } from "@/components/PrivacyConsentField";
@@ -35,6 +35,21 @@ export function CadastroForm() {
     if (form && !form.reportValidity()) {
       return;
     }
+    // Sprint 5 (U2): senhas divergentes são barradas já na etapa 1, em vez
+    // de só aparecerem como erro do servidor depois da etapa 2.
+    if (form) {
+      const password = (form.elements.namedItem("password") as HTMLInputElement)
+        .value;
+      const confirm = (
+        form.elements.namedItem("confirmPassword") as HTMLInputElement
+      ).value;
+      if (password !== confirm) {
+        setStepOneError(
+          "As senhas não coincidem. Digite a mesma senha nos dois campos."
+        );
+        return;
+      }
+    }
     if (!role) {
       setStepOneError("Selecione o perfil (paciente ou médico).");
       return;
@@ -44,7 +59,17 @@ export function CadastroForm() {
   }
 
   return (
-    <form action={formAction} className="flex w-full flex-col gap-4">
+    <form
+      // Sprint 5 (U2): onSubmit em vez de `action` — com `action` o React 19
+      // limpa o formulário inteiro após a resposta, e um erro do servidor
+      // (ex.: e-mail já cadastrado) apagava tudo o que foi digitado.
+      onSubmit={(event) => {
+        event.preventDefault();
+        const formData = new FormData(event.currentTarget);
+        startTransition(() => formAction(formData));
+      }}
+      className="flex w-full flex-col gap-4"
+    >
       <div className={step === 1 ? "flex flex-col gap-4" : "hidden"}>
         <p className="text-xs text-muted-foreground">
           Preencha os campos com seus dados pessoais.
@@ -213,11 +238,7 @@ export function CadastroForm() {
                   <SelectItem value="OUTRO">Outro</SelectItem>
                 </SelectContent>
               </Select>
-              <input
-                type="hidden"
-                name="diabetesType"
-                value={diabetesType}
-              />
+              <input type="hidden" name="diabetesType" value={diabetesType} />
             </div>
           </>
         )}

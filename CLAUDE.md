@@ -152,6 +152,7 @@ src/lib/crypto/field-encryption.ts  AES-256-GCM dos campos clinical_notes.note e
                                 dados sensíveis"
 src/lib/email/send.ts          envio de e-mail por SMTP (sem SMTP_HOST, só escreve no terminal)
 scripts/encrypt-existing-data.mjs  criptografa anotações/mensagens antigas em texto puro (idempotente)
+docs/avaliacao/sprint5-usabilidade.md  correções de usabilidade pós-banca (U27, U9, N1, U2, U5)
 docs/avaliacao/gaps.md         pendências abertas para decidir com o orientador (deploy, escopo da
                                 criptografia, SMTP etc.) — consultar antes de mexer nesses pontos
 prisma/seed-demo.sql + .mjs    dados de demonstração, só usuários de TESTE (apaga todos os usuários!) —
@@ -159,7 +160,8 @@ prisma/seed-demo.sql + .mjs    dados de demonstração, só usuários de TESTE (
 src/lib/auth/actions.ts        server actions: authenticate (login), registerUser (cadastro),
                                 completeGoogleSignup (completa perfil pendente de login Google), logout
 src/lib/patient/actions.ts     server actions: createGlucoseRecord (aceita linkedMealId opcional, retorna
-                                {error, recordId} — RF14), createMeal (aceita linkedGlucoseRecordId
+                                {error, recordId, alert} — RF14; alert = aviso imediato do valor fora
+                                dos limites, Sprint 5 de correções), createMeal (aceita linkedGlucoseRecordId
                                 opcional), deleteGlucoseRecord, deleteMeal (exclusão permanente, só o
                                 próprio paciente — ver HistoricoList), consumeInviteCode, revokeLink
 src/lib/patient/format.ts      helpers de exibição (contextLabel, formatDateTime)

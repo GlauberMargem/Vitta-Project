@@ -10,6 +10,12 @@ import {
   isGlucoseValueInRange,
   isMealCarbsInRange,
 } from "@/lib/patient/limits";
+import {
+  DEFAULT_GLUCOSE_THRESHOLDS,
+  type GlucoseAlert,
+  glucoseAlert,
+  toGlucoseThresholds,
+} from "@/lib/patient/glucose";
 
 async function requirePatientId(): Promise<string> {
   const session = await auth();
@@ -22,6 +28,10 @@ async function requirePatientId(): Promise<string> {
 export type CreateGlucoseRecordState = {
   error: string | null;
   recordId?: string;
+  /** Sprint 5 (U27): alerta do valor recém-registrado, calculado com os
+   * limites do próprio paciente, pra tela avisar na hora em vez de só
+   * "Glicose registrada". */
+  alert?: GlucoseAlert;
 };
 
 export async function createGlucoseRecord(
@@ -79,8 +89,25 @@ export async function createGlucoseRecord(
     },
   });
 
+  const profile = await db.patientProfile.findUnique({
+    where: { userId: patientId },
+    select: {
+      hypoThreshold: true,
+      severeHypoThreshold: true,
+      hyperFastingThreshold: true,
+      hyperPostprandialThreshold: true,
+    },
+  });
+  const thresholds = profile
+    ? toGlucoseThresholds(profile)
+    : DEFAULT_GLUCOSE_THRESHOLDS;
+
   revalidatePath("/dashboard");
-  return { error: null, recordId: record.id };
+  return {
+    error: null,
+    recordId: record.id,
+    alert: glucoseAlert(record.valueMgdl, context, thresholds),
+  };
 }
 
 export async function createMeal(

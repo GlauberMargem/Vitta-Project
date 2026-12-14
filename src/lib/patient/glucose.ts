@@ -63,10 +63,7 @@ export function isHyperglycemia(
 }
 
 export type GlucoseAlert =
-  | "HIPOGLICEMIA_GRAVE"
-  | "HIPOGLICEMIA"
-  | "HIPERGLICEMIA"
-  | null;
+  "HIPOGLICEMIA_GRAVE" | "HIPOGLICEMIA" | "HIPERGLICEMIA" | null;
 
 export function glucoseAlert(
   valueMgdl: number,
@@ -100,12 +97,58 @@ export function glucoseAlertLabel(alert: GlucoseAlert): string {
   }
 }
 
+/** Sprint 5 (U27): mensagem exibida logo após registrar um valor fora dos
+ * limites. Hipoglicemia segue a "regra dos 15" (15 g de carboidrato de
+ * absorção rápida e nova medição em 15 min), orientação das diretrizes da
+ * SBD/ADA; o texto remete sempre à orientação do médico do paciente. */
+export function glucoseAlertGuidance(
+  alert: GlucoseAlert
+): { title: string; description: string } | null {
+  switch (alert) {
+    case "HIPOGLICEMIA_GRAVE":
+      return {
+        title: "Atenção: hipoglicemia grave",
+        description:
+          "Consuma agora 15 g de carboidrato de absorção rápida (ex.: meio copo de suco ou refrigerante comum) e meça de novo em 15 minutos. Se houver confusão, desmaio ou a glicose não subir, procure atendimento de urgência (SAMU 192).",
+      };
+    case "HIPOGLICEMIA":
+      return {
+        title: "Glicose abaixo do limite (hipoglicemia)",
+        description:
+          "Consuma 15 g de carboidrato de absorção rápida (ex.: meio copo de suco) e meça de novo em 15 minutos. Siga a orientação do seu médico.",
+      };
+    case "HIPERGLICEMIA":
+      return {
+        title: "Glicose acima do limite (hiperglicemia)",
+        description:
+          "Siga o plano combinado com seu médico, beba água e meça de novo mais tarde. Se os valores continuarem altos, fale com seu médico pelo Chat.",
+      };
+    default:
+      return null;
+  }
+}
+
+/** Sprint 5 (N3): HbA1c estimada só aparece com um mínimo de registros nos
+ * 90 dias — com poucas medições a média não representa o período. */
+export const HBA1C_MIN_RECORDS = 10;
+
+/** Sprint 5 (U9): mensagem do card de HbA1c. Valor muito baixo não é
+ * "muito bem": pode indicar hipoglicemias frequentes. */
+export const HBA1C_LOW_PERCENT = 5;
+
+export type HbA1cStatus = "LOW" | "ON_TARGET" | "ABOVE_TARGET";
+
+export function hba1cStatus(value: number): HbA1cStatus {
+  if (value < HBA1C_LOW_PERCENT) return "LOW";
+  if (value <= HBA1C_TARGET_PERCENT) return "ON_TARGET";
+  return "ABOVE_TARGET";
+}
+
 /** Fórmula ADAG (Nathan et al., Diabetes Care 2008) — ver specs/04-modelo-de-dados.md */
 export function estimateHbA1c(records: { valueMgdl: number }[]): number | null {
   if (records.length === 0) return null;
   const average =
-    records.reduce((sum, record) => sum + record.valueMgdl, 0) /
-    records.length;
+    records.reduce((sum, record) => sum + record.valueMgdl, 0) / records.length;
   return (average + 46.7) / 28.7;
 }
 
@@ -181,7 +224,27 @@ export function getPeriodRange(
   return { start, end };
 }
 
-export type GlucosePoint = { label: string; value: number | null };
+/** `min`/`max` (Sprint 5, N1): nos períodos agregados (semana, mês, 3 meses)
+ * a média esconde hipoglicemias — o gráfico também mostra o menor e o maior
+ * valor de cada dia/semana. No gráfico do dia (um ponto por registro) ficam
+ * ausentes. */
+export type GlucosePoint = {
+  label: string;
+  value: number | null;
+  min?: number | null;
+  max?: number | null;
+};
+
+function summarizeBucket(values: number[]): Omit<GlucosePoint, "label"> {
+  if (values.length === 0) return { value: null, min: null, max: null };
+  return {
+    value: Math.round(
+      values.reduce((sum, value) => sum + value, 0) / values.length
+    ),
+    min: Math.min(...values),
+    max: Math.max(...values),
+  };
+}
 
 /** Semana corrente (segunda a domingo), média diária dos registros. */
 export function buildWeeklyGlucoseSeries(
@@ -203,11 +266,7 @@ export function buildWeeklyGlucoseSeries(
 
   return buckets.map((values, index) => ({
     label: WEEKDAY_LABELS[index],
-    value: values.length
-      ? Math.round(
-          values.reduce((sum, value) => sum + value, 0) / values.length
-        )
-      : null,
+    ...summarizeBucket(values),
   }));
 }
 
@@ -259,11 +318,7 @@ export function buildMonthlyGlucoseSeries(
         day: "2-digit",
         month: "2-digit",
       }),
-      value: values.length
-        ? Math.round(
-            values.reduce((sum, value) => sum + value, 0) / values.length
-          )
-        : null,
+      ...summarizeBucket(values),
     };
   });
 }
@@ -305,11 +360,7 @@ export function buildQuarterlyGlucoseSeries(
         day: "2-digit",
         month: "2-digit",
       }),
-      value: values.length
-        ? Math.round(
-            values.reduce((sum, value) => sum + value, 0) / values.length
-          )
-        : null,
+      ...summarizeBucket(values),
     };
   });
 }

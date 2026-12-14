@@ -26,7 +26,8 @@ const PATIENT_ITEMS = [
 
 export function Navbar({ role }: { role: Role | null }) {
   const pathname = usePathname();
-  const items = role === "PATIENT" ? [...BASE_ITEMS, ...PATIENT_ITEMS] : BASE_ITEMS;
+  const items =
+    role === "PATIENT" ? [...BASE_ITEMS, ...PATIENT_ITEMS] : BASE_ITEMS;
 
   return (
     <nav className="fixed bottom-4 left-1/2 z-50 flex -translate-x-1/2 items-center gap-2 rounded-lg border border-border bg-card p-1.5 shadow-lg">
@@ -36,16 +37,17 @@ export function Navbar({ role }: { role: Role | null }) {
           <Link
             key={href}
             href={href}
-            aria-label={label}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "flex size-11 items-center justify-center rounded-lg transition-colors",
+              "flex min-h-11 min-w-16 flex-col items-center justify-center gap-0.5 rounded-lg px-2 py-1 text-xs font-medium transition-colors",
               active
                 ? "bg-primary text-primary-foreground"
                 : "text-muted-foreground hover:bg-muted"
             )}
           >
-            <Icon className="size-6" />
+            {/* Sprint 5 (U5): rótulo visível sob o ícone (antes só aria-label). */}
+            <Icon className="size-5" aria-hidden />
+            <span>{label}</span>
           </Link>
         );
       })}
