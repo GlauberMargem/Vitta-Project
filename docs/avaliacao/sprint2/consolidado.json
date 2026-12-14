@@ -1,0 +1,602 @@
+[
+ {
+  "id": "U1",
+  "desc": "\"Esqueci minha senha\" sem ação; sem recuperação de acesso",
+  "heur": "H3",
+  "autor": "P2",
+  "gautor": 3,
+  "gi": 3,
+  "pi": {
+   "A": 3,
+   "B": 3,
+   "C": 3
+  },
+  "gf": null,
+  "pf": {},
+  "sit": "corrigido"
+ },
+ {
+  "id": "U2",
+  "desc": "Cadastro: senhas divergentes só detectadas ao finalizar a etapa 2, com dados apagados",
+  "heur": "H5",
+  "autor": "",
+  "gautor": null,
+  "gi": 3,
+  "pi": {
+   "A": 3,
+   "B": 3,
+   "C": 2
+  },
+  "gf": 3,
+  "pf": {
+   "A": 3,
+   "B": 3,
+   "C": 2
+  },
+  "sit": "persiste"
+ },
+ {
+  "id": "U3",
+  "desc": "Campos apagados após erro (nova glicose sem contexto, código de vínculo inválido)",
+  "heur": "H9",
+  "autor": "",
+  "gautor": null,
+  "gi": 3,
+  "pi": {
+   "C": 3
+  },
+  "gf": 3,
+  "pf": {
+   "C": 3
+  },
+  "sit": "persiste"
+ },
+ {
+  "id": "U4",
+  "desc": "Regras dos campos não informadas antes (senha mínima, faixa de glicose)",
+  "heur": "H5",
+  "autor": "",
+  "gautor": null,
+  "gi": 2,
+  "pi": {
+   "A": 2,
+   "C": 2
+  },
+  "gf": 2,
+  "pf": {
+   "A": 2,
+   "C": 2
+  },
+  "sit": "persiste"
+ },
+ {
+  "id": "U5",
+  "desc": "Botões de ação e barra de navegação só com ícones, sem rótulo",
+  "heur": "H6",
+  "autor": "P6",
+  "gautor": 2,
+  "gi": 3,
+  "pi": {
+   "A": 3,
+   "B": 3,
+   "C": 3
+  },
+  "gf": 3,
+  "pf": {
+   "A": 3,
+   "B": 3,
+   "C": 3
+  },
+  "sit": "persiste"
+ },
+ {
+  "id": "U6",
+  "desc": "Sem confirmação após salvar (glicose, refeição, perfil, limites)",
+  "heur": "H1",
+  "autor": "P9",
+  "gautor": 1,
+  "gi": 2,
+  "pi": {
+   "A": 2,
+   "B": 2,
+   "C": 2
+  },
+  "gf": 2,
+  "pf": {
+   "A": 1,
+   "B": 2,
+   "C": 2
+  },
+  "sit": "parcial"
+ },
+ {
+  "id": "U7",
+  "desc": "Sugestão de refeição após medição em jejum",
+  "heur": "H2",
+  "autor": "P3",
+  "gautor": 2,
+  "gi": 2,
+  "pi": {
+   "A": 2,
+   "C": 2
+  },
+  "gf": null,
+  "pf": {},
+  "sit": "corrigido"
+ },
+ {
+  "id": "U8",
+  "desc": "Registros sem edição nem exclusão",
+  "heur": "H3",
+  "autor": "P1",
+  "gautor": 3,
+  "gi": 3,
+  "pi": {
+   "A": 3,
+   "B": 3,
+   "C": 3
+  },
+  "gf": 2,
+  "pf": {
+   "A": 2,
+   "B": 2,
+   "C": 2
+  },
+  "sit": "parcial"
+ },
+ {
+  "id": "U9",
+  "desc": "Card de HbA1c: mensagem e cor de sucesso para HbA1c baixa com hipoglicemias",
+  "heur": "H2",
+  "autor": "P7+P8",
+  "gautor": 1,
+  "gi": 3,
+  "pi": {
+   "A": 3,
+   "B": 3,
+   "C": 3
+  },
+  "gf": 3,
+  "pf": {
+   "A": 3,
+   "B": 3,
+   "C": 3
+  },
+  "sit": "parcial"
+ },
+ {
+  "id": "U10",
+  "desc": "Gráfico: escala fixa, sem faixa-alvo, sem unidade e sem legenda",
+  "heur": "H1",
+  "autor": "P4",
+  "gautor": 2,
+  "gi": 3,
+  "pi": {
+   "A": 3,
+   "B": 3,
+   "C": 2
+  },
+  "gf": 2,
+  "pf": {
+   "A": 2,
+   "B": 2,
+   "C": 1
+  },
+  "sit": "parcial"
+ },
+ {
+  "id": "U11",
+  "desc": "Rótulos do eixo Y cortados",
+  "heur": "H8",
+  "autor": "P10",
+  "gautor": 1,
+  "gi": 1,
+  "pi": {
+   "A": 1,
+   "B": 1
+  },
+  "gf": null,
+  "pf": {},
+  "sit": "corrigido"
+ },
+ {
+  "id": "U12",
+  "desc": "Barra de navegação flutuante cobre conteúdo",
+  "heur": "H8",
+  "autor": "",
+  "gautor": null,
+  "gi": 2,
+  "pi": {
+   "A": 2,
+   "B": 2,
+   "C": 2
+  },
+  "gf": 2,
+  "pf": {
+   "A": 2,
+   "B": 2,
+   "C": 2
+  },
+  "sit": "persiste"
+ },
+ {
+  "id": "U13",
+  "desc": "Abas do perfil abaixo do formulário, aba ativa esmaecida, limites escondidos",
+  "heur": "H4",
+  "autor": "",
+  "gautor": null,
+  "gi": 2,
+  "pi": {
+   "A": 2,
+   "B": 2,
+   "C": 2
+  },
+  "gf": 2,
+  "pf": {
+   "A": 2,
+   "B": 2,
+   "C": 2
+  },
+  "sit": "persiste"
+ },
+ {
+  "id": "U14",
+  "desc": "\"Revogar vínculo\" (ação destrutiva) em botão verde",
+  "heur": "H4",
+  "autor": "",
+  "gautor": null,
+  "gi": 2,
+  "pi": {
+   "A": 2,
+   "B": 2,
+   "C": 2
+  },
+  "gf": 2,
+  "pf": {
+   "A": 2,
+   "B": 2,
+   "C": 2
+  },
+  "sit": "persiste"
+ },
+ {
+  "id": "U15",
+  "desc": "Chat só pelo Perfil; sem indicador de mensagens novas",
+  "heur": "H7",
+  "autor": "P5",
+  "gautor": 2,
+  "gi": 2,
+  "pi": {
+   "A": 2,
+   "B": 2,
+   "C": 2
+  },
+  "gf": 2,
+  "pf": {
+   "B": 2,
+   "C": 2
+  },
+  "sit": "parcial"
+ },
+ {
+  "id": "U16",
+  "desc": "Nova refeição: horário vazio sem \"Agora\", rótulo ambíguo, carboidratos obrigatório",
+  "heur": "H4",
+  "autor": "",
+  "gautor": null,
+  "gi": 2,
+  "pi": {
+   "A": 2,
+   "B": 2,
+   "C": 2
+  },
+  "gf": 2,
+  "pf": {
+   "A": 2,
+   "B": 2,
+   "C": 2
+  },
+  "sit": "persiste"
+ },
+ {
+  "id": "U17",
+  "desc": "Falta ajuda para termos (contextos, carboidratos, HbA1c, limites)",
+  "heur": "H10",
+  "autor": "P11",
+  "gautor": 1,
+  "gi": 2,
+  "pi": {
+   "B": 2,
+   "C": 2
+  },
+  "gf": 2,
+  "pf": {
+   "B": 2,
+   "C": 2
+  },
+  "sit": "parcial"
+ },
+ {
+  "id": "U18",
+  "desc": "Convenções fora do padrão brasileiro e textos em inglês (ponto decimal, \"Login\", \"Close\", arquivo do PDF)",
+  "heur": "H4",
+  "autor": "",
+  "gautor": null,
+  "gi": 1,
+  "pi": {
+   "A": 1,
+   "B": 1,
+   "C": 1
+  },
+  "gf": 1,
+  "pf": {
+   "A": 1,
+   "B": 1,
+   "C": 1
+  },
+  "sit": "persiste"
+ },
+ {
+  "id": "U19",
+  "desc": "Tratamento duplicado \"Dr(a). Dra.\"",
+  "heur": "H8",
+  "autor": "",
+  "gautor": null,
+  "gi": 1,
+  "pi": {
+   "B": 1,
+   "C": 1
+  },
+  "gf": 1,
+  "pf": {
+   "B": 1,
+   "C": 1
+  },
+  "sit": "persiste"
+ },
+ {
+  "id": "U20",
+  "desc": "Relatório: sem \"3 meses\", sem datas do período, sem resumo",
+  "heur": "H7",
+  "autor": "",
+  "gautor": null,
+  "gi": 2,
+  "pi": {
+   "A": 2,
+   "B": 2,
+   "C": 2
+  },
+  "gf": 2,
+  "pf": {
+   "A": 2,
+   "B": 2,
+   "C": 2
+  },
+  "sit": "persiste"
+ },
+ {
+  "id": "U21",
+  "desc": "Painel do médico: cards sem última medição, sem ordenação por risco nem busca",
+  "heur": "H7",
+  "autor": "",
+  "gautor": null,
+  "gi": 2,
+  "pi": {
+   "A": 2,
+   "B": 2,
+   "C": 2
+  },
+  "gf": 2,
+  "pf": {
+   "A": 2,
+   "B": 2,
+   "C": 2
+  },
+  "sit": "persiste"
+ },
+ {
+  "id": "U22",
+  "desc": "Código de convite sem copiar/compartilhar e sem validade",
+  "heur": "H7",
+  "autor": "",
+  "gautor": null,
+  "gi": 2,
+  "pi": {
+   "A": 2,
+   "B": 2,
+   "C": 1
+  },
+  "gf": 2,
+  "pf": {
+   "A": 2,
+   "B": 2,
+   "C": 1
+  },
+  "sit": "persiste"
+ },
+ {
+  "id": "U23",
+  "desc": "Só histórico recente (~10 itens), sem histórico completo nem filtros",
+  "heur": "H7",
+  "autor": "",
+  "gautor": null,
+  "gi": 2,
+  "pi": {
+   "A": 2,
+   "B": 2,
+   "C": 2
+  },
+  "gf": 2,
+  "pf": {
+   "A": 2,
+   "B": 2,
+   "C": 2
+  },
+  "sit": "persiste"
+ },
+ {
+  "id": "U24",
+  "desc": "Anotações clínicas sem edição nem exclusão",
+  "heur": "H3",
+  "autor": "",
+  "gautor": null,
+  "gi": 2,
+  "pi": {
+   "A": 2,
+   "B": 2
+  },
+  "gf": 2,
+  "pf": {
+   "A": 2,
+   "B": 2
+  },
+  "sit": "persiste"
+ },
+ {
+  "id": "U25",
+  "desc": "Contraste insuficiente de textos e botões",
+  "heur": "H8",
+  "autor": "",
+  "gautor": null,
+  "gi": 2,
+  "pi": {
+   "A": 2,
+   "B": 3,
+   "C": 2
+  },
+  "gf": null,
+  "pf": {},
+  "sit": "corrigido"
+ },
+ {
+  "id": "U26",
+  "desc": "Gráfico vazio sem mensagem para conta nova",
+  "heur": "H1",
+  "autor": "",
+  "gautor": null,
+  "gi": 1,
+  "pi": {
+   "A": 1,
+   "B": 1,
+   "C": 1
+  },
+  "gf": 1,
+  "pf": {
+   "A": 1,
+   "B": 1,
+   "C": 1
+  },
+  "sit": "persiste"
+ },
+ {
+  "id": "U27",
+  "desc": "Sem alerta ao registrar valor fora dos limites; notificações sem hipo/hiper",
+  "heur": "H1",
+  "autor": "",
+  "gautor": null,
+  "gi": 3,
+  "pi": {
+   "B": 3,
+   "C": 3
+  },
+  "gf": 3,
+  "pf": {
+   "B": 3,
+   "C": 3
+  },
+  "sit": "persiste"
+ },
+ {
+  "id": "U28",
+  "desc": "Hipo e hiperglicemia com a mesma cor, sem legenda",
+  "heur": "H4",
+  "autor": "",
+  "gautor": null,
+  "gi": 2,
+  "pi": {
+   "B": 2,
+   "C": 2
+  },
+  "gf": 2,
+  "pf": {
+   "B": 2,
+   "C": 2
+  },
+  "sit": "persiste"
+ },
+ {
+  "id": "U29",
+  "desc": "Alvos de toque pequenos",
+  "heur": "H5",
+  "autor": "",
+  "gautor": null,
+  "gi": 2,
+  "pi": {
+   "B": 2
+  },
+  "gf": 2,
+  "pf": {
+   "B": 2
+  },
+  "sit": "persiste"
+ },
+ {
+  "id": "U30",
+  "desc": "Tipografia diferente nos modais",
+  "heur": "H4",
+  "autor": "",
+  "gautor": null,
+  "gi": 1,
+  "pi": {
+   "B": 1
+  },
+  "gf": 1,
+  "pf": {
+   "B": 1
+  },
+  "sit": "persiste"
+ },
+ {
+  "id": "U31",
+  "desc": "Redefinir senha: campos apagados após erro (tela nova)",
+  "heur": "H9",
+  "autor": "",
+  "gautor": null,
+  "gi": null,
+  "pi": {},
+  "gf": 1,
+  "pf": {
+   "A": 1,
+   "B": 1
+  },
+  "sit": "novo"
+ },
+ {
+  "id": "U32",
+  "desc": "Gráfico \"Dia\": eixo de tempo categórico e linha suavizada entre medições",
+  "heur": "H2",
+  "autor": "",
+  "gautor": null,
+  "gi": null,
+  "pi": {},
+  "gf": 2,
+  "pf": {
+   "C": 2
+  },
+  "sit": "novo"
+ },
+ {
+  "id": "U33",
+  "desc": "Chat aberto pela barra mostra \"← Perfil\" como origem",
+  "heur": "H4",
+  "autor": "",
+  "gautor": null,
+  "gi": null,
+  "pi": {},
+  "gf": 1,
+  "pf": {
+   "C": 1
+  },
+  "sit": "novo"
+ }
+]
