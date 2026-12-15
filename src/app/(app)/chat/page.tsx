@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
 import { auth } from "@/lib/auth/config";
 import { db } from "@/lib/db/client";
 import { AppMain } from "@/components/AppMain";
 import { ChatPanel } from "@/components/chat/ChatPanel";
+import { doctorLabel } from "@/lib/doctor/name";
 
 export default async function ChatPage() {
   const session = await auth();
@@ -20,8 +20,12 @@ export default async function ChatPage() {
     return (
       <AppMain>
         <p className="text-sm text-muted-foreground">
-          Você precisa estar vinculado a um médico pra usar o chat. Vincule-se
-          pela tela de Perfil.
+          Você precisa estar vinculado a um médico pra usar o chat. Peça o
+          código de convite ao seu médico e informe-o na{" "}
+          <Link href="/userConfig" className="font-medium text-foreground underline">
+            tela de Perfil
+          </Link>
+          .
         </p>
       </AppMain>
     );
@@ -29,16 +33,9 @@ export default async function ChatPage() {
 
   return (
     <AppMain>
-      <Link
-        href="/userConfig"
-        className="inline-flex items-center gap-1 text-sm text-muted-foreground"
-      >
-        <ArrowLeft className="size-4" />
-        Perfil
-      </Link>
       <ChatPanel
         linkId={link.id}
-        otherPersonLabel={`Dr(a). ${link.doctor.user.name}`}
+        otherPersonLabel={doctorLabel(link.doctor.user.name)}
       />
     </AppMain>
   );

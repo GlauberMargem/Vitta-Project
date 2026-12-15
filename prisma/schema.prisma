@@ -140,6 +140,10 @@ model PatientDoctorLink {
   inviteCode String     @unique @map("invite_code")
   status     LinkStatus @default(PENDING)
   createdAt  DateTime   @default(now()) @map("created_at")
+  // Última vez que cada lado abriu o chat (rodada 3 da avaliação): o painel
+  // do médico conta as mensagens do paciente posteriores a doctorReadAt.
+  doctorReadAt  DateTime? @map("doctor_read_at")
+  patientReadAt DateTime? @map("patient_read_at")
 
   patient  PatientProfile? @relation(fields: [patientId], references: [userId], onDelete: Cascade)
   doctor   DoctorProfile   @relation(fields: [doctorId], references: [userId], onDelete: Cascade)

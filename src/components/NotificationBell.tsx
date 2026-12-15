@@ -15,6 +15,7 @@ import {
   trendAlertLabel,
   type TrendAlert,
 } from "@/lib/patient/trend";
+import type { RecentAlert } from "@/lib/patient/recent-alerts";
 
 const MAX_READINGS_SHOWN = 6;
 
@@ -26,10 +27,12 @@ const MAX_READINGS_SHOWN = 6;
 export function NotificationBell({
   motivationMessage,
   trend,
+  recentAlerts,
   defaultOpen = false,
 }: {
   motivationMessage: string;
   trend: TrendAlert;
+  recentAlerts: RecentAlert[];
   /** Abre já montado (clique feito antes do carregamento adiado). */
   defaultOpen?: boolean;
 }) {
@@ -47,7 +50,7 @@ export function NotificationBell({
           className="relative flex size-11 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted"
         >
           <Bell className="size-5" />
-          {trend ? (
+          {trend || recentAlerts.length > 0 ? (
             <span
               aria-hidden
               className="absolute right-2 top-2 size-2 rounded-full bg-destructive"
@@ -61,6 +64,36 @@ export function NotificationBell({
         </DialogHeader>
 
         <div className="flex flex-col gap-3">
+          {recentAlerts.length > 0 ? (
+            <div className="rounded-lg bg-alert/20 p-4">
+              <p className="text-sm font-medium text-foreground">
+                {recentAlerts.length === 1
+                  ? "1 alerta de glicose nos últimos 7 dias"
+                  : `${recentAlerts.length} alertas de glicose nos últimos 7 dias`}
+              </p>
+              <ul className="mt-2 flex flex-col gap-1">
+                {recentAlerts.slice(0, MAX_READINGS_SHOWN).map((alert, index) => (
+                  <li
+                    key={index}
+                    className="flex justify-between gap-2 text-xs text-muted-foreground"
+                  >
+                    <span>
+                      {formatDateTime(alert.measuredAt)} · {alert.label}
+                    </span>
+                    <span className="font-medium text-foreground">
+                      {alert.valueMgdl} mg/dL
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              {recentAlerts.length > MAX_READINGS_SHOWN ? (
+                <p className="mt-1 text-xs text-muted-foreground">
+                  Veja todos no histórico completo.
+                </p>
+              ) : null}
+            </div>
+          ) : null}
+
           <div className="rounded-lg bg-muted p-4">
             <p className="text-sm text-foreground">{motivationMessage}</p>
           </div>

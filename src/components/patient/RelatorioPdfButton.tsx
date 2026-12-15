@@ -1,11 +1,19 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { glucoseAlertLabel, type ReportPeriod } from "@/lib/patient/glucose";
+import {
+  formatPeriodRange,
+  glucoseAlertLabel,
+  type ReportPeriod,
+} from "@/lib/patient/glucose";
 import { groupHistoryByDay, type HistoryItem } from "@/lib/patient/history";
-import { formatDayLabel, formatTime } from "@/lib/patient/format";
+import {
+  formatDayLabel,
+  formatPercent,
+  formatTime,
+} from "@/lib/patient/format";
 
 const PRIMARY_RGB: [number, number, number] = [105, 147, 197];
 const PRIMARY_TINT_RGB: [number, number, number] = [224, 234, 245];
@@ -13,10 +21,13 @@ const ALERT_TINT_RGB: [number, number, number] = [255, 231, 225];
 const FOREGROUND_RGB: [number, number, number] = [45, 45, 45];
 const MUTED_RGB: [number, number, number] = [120, 120, 120];
 
-const PERIOD_OPTIONS: { value: ReportPeriod; label: string }[] = [
-  { value: "daily", label: "Dia" },
-  { value: "weekly", label: "Semana" },
-  { value: "monthly", label: "Mês" },
+// Mesmos períodos do gráfico (janelas móveis até hoje). `file` vai no nome
+// do arquivo baixado.
+const PERIOD_OPTIONS: { value: ReportPeriod; label: string; file: string }[] = [
+  { value: "daily", label: "Hoje", file: "hoje" },
+  { value: "weekly", label: "7 dias", file: "7-dias" },
+  { value: "monthly", label: "30 dias", file: "30-dias" },
+  { value: "quarterly", label: "3 meses", file: "3-meses" },
 ];
 
 export function RelatorioPdfButton({
@@ -30,9 +41,17 @@ export function RelatorioPdfButton({
 }) {
   const [period, setPeriod] = useState<ReportPeriod>("weekly");
   const [isGenerating, setIsGenerating] = useState(false);
+  const [status, setStatus] = useState<string | null>(null);
+  // Datas calculadas só no navegador (fuso do usuário), pra não divergir
+  // do HTML gerado no servidor.
+  const [rangeText, setRangeText] = useState("");
+  useEffect(() => {
+    setRangeText(formatPeriodRange(period));
+  }, [period]);
 
   async function handleDownload() {
     setIsGenerating(true);
+    setStatus(null);
     try {
       const [{ jsPDF }, { autoTable }] = await Promise.all([
         import("jspdf"),
@@ -42,9 +61,8 @@ export function RelatorioPdfButton({
       const pageWidth = doc.internal.pageSize.getWidth();
       const pageHeight = doc.internal.pageSize.getHeight();
       const marginX = 14;
-      const periodLabel = PERIOD_OPTIONS.find(
-        (option) => option.value === period
-      )!.label;
+      const option = PERIOD_OPTIONS.find((item) => item.value === period)!;
+      const periodLabel = `${option.label} (${formatPeriodRange(period)})`;
 
       doc.setFillColor(...PRIMARY_RGB);
       doc.rect(0, 0, pageWidth, 28, "F");
@@ -77,7 +95,7 @@ export function RelatorioPdfButton({
         doc.setFont("helvetica", "bold");
         doc.text("HbA1c estimada (90 dias)", rightColX, infoY);
         doc.setFont("helvetica", "normal");
-        doc.text(`${hba1c.toFixed(1)}%`, rightColX, infoY + 5);
+        doc.text(formatPercent(hba1c), rightColX, infoY + 5);
       }
 
       doc.setDrawColor(230, 230, 230);
@@ -131,7 +149,17 @@ export function RelatorioPdfButton({
             .lastAutoTable.finalY + 10;
       }
 
-      doc.save(`relatorio-vitta-${period}.pdf`);
+      const today = new Date();
+      const stamp = [
+        today.getFullYear(),
+        String(today.getMonth() + 1).padStart(2, "0"),
+        String(today.getDate()).padStart(2, "0"),
+      ].join("-");
+      const fileName = `relatorio-vitta-${option.file}-${stamp}.pdf`;
+      doc.save(fileName);
+      setStatus(`Relatório baixado: ${fileName}`);
+    } catch {
+      setStatus("Não foi possível gerar o relatório. Tente novamente.");
     } finally {
       setIsGenerating(false);
     }
@@ -139,7 +167,7 @@ export function RelatorioPdfButton({
 
   return (
     <section className="rounded-lg bg-card p-5 shadow-sm">
-      <div className="mb-3 flex items-center justify-between gap-2">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <h2 className="font-heading text-base font-semibold text-foreground">
           Relatório em PDF
         </h2>
@@ -156,7 +184,11 @@ export function RelatorioPdfButton({
                   ? "bg-primary text-primary-foreground hover:bg-primary"
                   : undefined
               )}
-              onClick={() => setPeriod(option.value)}
+              aria-pressed={option.value === period}
+              onClick={() => {
+                setPeriod(option.value);
+                setStatus(null);
+              }}
             >
               {option.label}
             </Button>
@@ -171,6 +203,12 @@ export function RelatorioPdfButton({
       >
         {isGenerating ? "Gerando..." : "Baixar relatório"}
       </Button>
+      <p className="mt-2 text-xs text-muted-foreground">
+        {rangeText ? `Período: ${rangeText}` : "\u00a0"}
+      </p>
+      <p role="status" aria-live="polite" className="mt-1 text-sm text-foreground">
+        {status}
+      </p>
     </section>
   );
 }

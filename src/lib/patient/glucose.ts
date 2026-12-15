@@ -185,10 +185,24 @@ export function hba1cColor(value: number): string {
   return `rgb(${r}, ${g}, ${b})`;
 }
 
-const WEEKDAY_LABELS = ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"];
+// Indexado por Date.getDay() (0 = domingo).
+const WEEKDAY_SHORT = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
+const WEEKLY_WINDOW_DAYS = 7;
 const MONTHLY_WINDOW_DAYS = 30;
+const QUARTERLY_WINDOW_DAYS = 90;
 
-export type ReportPeriod = "daily" | "weekly" | "monthly";
+export type ReportPeriod = "daily" | "weekly" | "monthly" | "quarterly";
+
+/** Janela móvel de `days` dias terminando no fim do dia de referência. */
+function rollingRange(days: number, referenceDate: Date) {
+  const start = new Date(referenceDate);
+  start.setHours(0, 0, 0, 0);
+  start.setDate(start.getDate() - (days - 1));
+  const end = new Date(referenceDate);
+  end.setHours(0, 0, 0, 0);
+  end.setDate(end.getDate() + 1);
+  return { start, end };
+}
 
 /** Janela de datas [start, end) de cada período — usada pelos gráficos e pelo
  * relatório em PDF (RF04, RF08), pra não duplicar a definição de "semana
@@ -205,23 +219,30 @@ export function getPeriodRange(
     return { start, end };
   }
 
-  if (period === "weekly") {
-    const start = new Date(referenceDate);
-    const isoWeekday = (start.getDay() + 6) % 7; // 0 = segunda
-    start.setDate(start.getDate() - isoWeekday);
-    start.setHours(0, 0, 0, 0);
-    const end = new Date(start);
-    end.setDate(end.getDate() + 7);
-    return { start, end };
-  }
+  // Rodada 3 da avaliação: "Semana" era a semana do calendário (seg-dom) e,
+  // no início da semana, escondia as medições dos dias anteriores. Agora
+  // todos os períodos são janelas móveis: 7, 30 e 90 dias até hoje.
+  if (period === "weekly") return rollingRange(WEEKLY_WINDOW_DAYS, referenceDate);
+  if (period === "monthly") return rollingRange(MONTHLY_WINDOW_DAYS, referenceDate);
+  return rollingRange(QUARTERLY_WINDOW_DAYS, referenceDate);
+}
 
-  const start = new Date(referenceDate);
-  start.setHours(0, 0, 0, 0);
-  start.setDate(start.getDate() - (MONTHLY_WINDOW_DAYS - 1));
-  const end = new Date(referenceDate);
-  end.setHours(0, 0, 0, 0);
-  end.setDate(end.getDate() + 1);
-  return { start, end };
+const shortDate = new Intl.DateTimeFormat("pt-BR", {
+  day: "2-digit",
+  month: "2-digit",
+  year: "numeric",
+});
+
+/** "09/12/2026 a 15/12/2026" (ou só a data, no período de um dia). */
+export function formatPeriodRange(
+  period: ReportPeriod,
+  referenceDate: Date = new Date()
+): string {
+  const { start, end } = getPeriodRange(period, referenceDate);
+  const last = new Date(end.getTime() - 1);
+  const from = shortDate.format(start);
+  const to = shortDate.format(last);
+  return from === to ? from : `${from} a ${to}`;
 }
 
 /** `min`/`max` (Sprint 5, N1): nos períodos agregados (semana, mês, 3 meses)
@@ -246,28 +267,36 @@ function summarizeBucket(values: number[]): Omit<GlucosePoint, "label"> {
   };
 }
 
-/** Semana corrente (segunda a domingo), média diária dos registros. */
+/** Últimos 7 dias (janela móvel), média diária dos registros; rótulo com o
+ * dia da semana e o dia do mês ("Ter 09"). */
 export function buildWeeklyGlucoseSeries(
   records: { valueMgdl: number; measuredAt: Date }[],
   referenceDate: Date = new Date()
 ): GlucosePoint[] {
   const { start } = getPeriodRange("weekly", referenceDate);
 
-  const buckets: number[][] = Array.from({ length: 7 }, () => []);
+  const buckets: number[][] = Array.from(
+    { length: WEEKLY_WINDOW_DAYS },
+    () => []
+  );
 
   for (const record of records) {
     const diffDays = Math.floor(
       (record.measuredAt.getTime() - start.getTime()) / 86_400_000
     );
-    if (diffDays >= 0 && diffDays < 7) {
+    if (diffDays >= 0 && diffDays < WEEKLY_WINDOW_DAYS) {
       buckets[diffDays].push(record.valueMgdl);
     }
   }
 
-  return buckets.map((values, index) => ({
-    label: WEEKDAY_LABELS[index],
-    ...summarizeBucket(values),
-  }));
+  return buckets.map((values, index) => {
+    const date = new Date(start);
+    date.setDate(date.getDate() + index);
+    return {
+      label: `${WEEKDAY_SHORT[date.getDay()]} ${String(date.getDate()).padStart(2, "0")}`,
+      ...summarizeBucket(values),
+    };
+  });
 }
 
 /** Dia corrente, um ponto por registro (sem média) — mostra a variação intradiária. */
@@ -323,7 +352,6 @@ export function buildMonthlyGlucoseSeries(
   });
 }
 
-const QUARTERLY_WINDOW_DAYS = 90;
 const QUARTERLY_BUCKET_DAYS = 7;
 
 /** Últimos 90 dias, média semanal — pedido do Glauber em 2026-10-12 pra
@@ -335,9 +363,7 @@ export function buildQuarterlyGlucoseSeries(
   records: { valueMgdl: number; measuredAt: Date }[],
   referenceDate: Date = new Date()
 ): GlucosePoint[] {
-  const start = new Date(referenceDate);
-  start.setHours(0, 0, 0, 0);
-  start.setDate(start.getDate() - (QUARTERLY_WINDOW_DAYS - 1));
+  const { start } = getPeriodRange("quarterly", referenceDate);
 
   const bucketCount = Math.ceil(QUARTERLY_WINDOW_DAYS / QUARTERLY_BUCKET_DAYS);
   const buckets: number[][] = Array.from({ length: bucketCount }, () => []);

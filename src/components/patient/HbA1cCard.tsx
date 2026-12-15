@@ -1,3 +1,4 @@
+import { formatPercent } from "@/lib/patient/format";
 import {
   HBA1C_LOW_PERCENT,
   HBA1C_MIN_RECORDS,
@@ -47,7 +48,7 @@ export function HbA1cCard({
         <p className="text-sm text-muted-foreground">
           Hemoglobina glicada estimada de {patientName}:{" "}
           <span className="font-semibold text-foreground">
-            {hba1c.toFixed(1)}%
+            {formatPercent(hba1c)}
           </span>{" "}
           (meta de referência: até {HBA1C_TARGET_PERCENT}%)
           {status === "LOW"
@@ -61,7 +62,7 @@ export function HbA1cCard({
             em
           </p>
           <p className="text-4xl font-extrabold" style={{ color: valueColor }}>
-            {hba1c.toFixed(1)}%
+            {formatPercent(hba1c)}
           </p>
           <p className="mt-1 text-xs text-muted-foreground">
             {status === "LOW" ? (

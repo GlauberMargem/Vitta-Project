@@ -33,12 +33,22 @@ async function requireActiveLink(linkId: string) {
 }
 
 export async function getMessages(linkId: string): Promise<ChatMessage[]> {
-  const { userId } = await requireActiveLink(linkId);
+  const { userId, link } = await requireActiveLink(linkId);
 
   const messages = await db.message.findMany({
     where: { linkId },
     orderBy: { createdAt: "asc" },
     take: MAX_MESSAGES,
+  });
+
+  // Quem está com o chat aberto leu as mensagens até agora; o painel do
+  // médico usa isso para indicar mensagens novas.
+  await db.patientDoctorLink.update({
+    where: { id: linkId },
+    data:
+      link.doctorId === userId
+        ? { doctorReadAt: new Date() }
+        : { patientReadAt: new Date() },
   });
 
   return messages.map((message) => ({

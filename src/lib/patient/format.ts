@@ -1,5 +1,13 @@
 import type { GlucoseContext } from "@/generated/prisma/client";
 
+/** HbA1c com vírgula decimal (padrão brasileiro): 6,2%. */
+export function formatPercent(value: number): string {
+  return `${value.toLocaleString("pt-BR", {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1,
+  })}%`;
+}
+
 export function contextLabel(context: GlucoseContext): string {
   switch (context) {
     case "JEJUM":

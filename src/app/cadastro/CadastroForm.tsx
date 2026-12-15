@@ -169,7 +169,7 @@ export function CadastroForm() {
                 rel="noopener noreferrer"
                 className="text-[10px] text-muted-foreground hover:underline"
               >
-                Work illustrations by Storyset
+                Ilustrações: Storyset
               </a>
             </div>
 
@@ -207,7 +207,7 @@ export function CadastroForm() {
                 rel="noopener noreferrer"
                 className="text-[10px] text-muted-foreground hover:underline"
               >
-                Work illustrations by Storyset
+                Ilustrações: Storyset
               </a>
             </div>
 

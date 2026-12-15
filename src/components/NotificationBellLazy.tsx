@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Bell } from "lucide-react";
 import { useDeferredModule } from "@/lib/ui/use-after-load";
 import type { TrendAlert } from "@/lib/patient/trend";
+import type { RecentAlert } from "@/lib/patient/recent-alerts";
 
 function BellButton({
   hasTrend,
@@ -39,6 +40,7 @@ const loadBell = () =>
 export function NotificationBellLazy(props: {
   motivationMessage: string;
   trend: TrendAlert;
+  recentAlerts: RecentAlert[];
 }) {
   const [NotificationBell, load] = useDeferredModule(loadBell);
   const [openOnLoad, setOpenOnLoad] = useState(false);
@@ -46,7 +48,7 @@ export function NotificationBellLazy(props: {
   if (!NotificationBell) {
     return (
       <BellButton
-        hasTrend={Boolean(props.trend)}
+        hasTrend={Boolean(props.trend) || props.recentAlerts.length > 0}
         onClick={() => {
           setOpenOnLoad(true);
           load();

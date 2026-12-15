@@ -27,7 +27,8 @@ import {
 } from "@/lib/patient/glucose";
 
 const NINETY_DAYS_MS = 90 * 24 * 60 * 60 * 1000;
-const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
+// Maior período do relatório: 3 meses (90 dias), com um dia de folga.
+const REPORT_WINDOW_MS = 91 * 24 * 60 * 60 * 1000;
 
 export default async function PatientDetailPage({
   params,
@@ -55,14 +56,14 @@ export default async function PatientDetailPage({
 
   const patientName = link.patient.user.name;
   const ninetyDaysAgo = new Date(Date.now() - NINETY_DAYS_MS);
-  const thirtyDaysAgo = new Date(Date.now() - THIRTY_DAYS_MS);
+  const reportWindowStart = new Date(Date.now() - REPORT_WINDOW_MS);
 
   const [
     glucoseRecords,
     meals,
     glucoseRecords90d,
-    glucoseRecords30d,
-    meals30d,
+    glucoseRecordsReport,
+    mealsReport,
     clinicalNotes,
   ] = await Promise.all([
     db.glucoseRecord.findMany({
@@ -82,12 +83,12 @@ export default async function PatientDetailPage({
       orderBy: { measuredAt: "asc" },
     }),
     db.glucoseRecord.findMany({
-      where: { patientId, measuredAt: { gte: thirtyDaysAgo } },
+      where: { patientId, measuredAt: { gte: reportWindowStart } },
       orderBy: { measuredAt: "desc" },
       include: { linkedMeal: { select: { name: true } } },
     }),
     db.meal.findMany({
-      where: { patientId, eatenAt: { gte: thirtyDaysAgo } },
+      where: { patientId, eatenAt: { gte: reportWindowStart } },
       orderBy: { eatenAt: "desc" },
     }),
     db.clinicalNote.findMany({
@@ -103,8 +104,8 @@ export default async function PatientDetailPage({
     thresholds
   );
   const reportHistories = buildReportHistories(
-    glucoseRecords30d.map(withPlainLinkedMeal),
-    meals30d.map(withPlainMealName),
+    glucoseRecordsReport.map(withPlainLinkedMeal),
+    mealsReport.map(withPlainMealName),
     thresholds
   );
   const dailySeries = buildDailyGlucoseSeries(glucoseRecords90d);
@@ -151,6 +152,12 @@ export default async function PatientDetailPage({
           Histórico recente
         </h2>
         <HistoricoList history={history} />
+        <Link
+          href={`/dashboard/pacientes/${patientId}/historico`}
+          className="mt-3 inline-flex h-10 w-full items-center justify-center rounded-lg border border-input text-sm font-medium text-foreground"
+        >
+          Ver histórico completo
+        </Link>
       </section>
 
       <RelatorioPdfButton
@@ -159,7 +166,9 @@ export default async function PatientDetailPage({
         histories={reportHistories}
       />
 
-      <ChatPanel linkId={link.id} otherPersonLabel={patientName} />
+      <div id="chat" className="scroll-mt-4">
+        <ChatPanel linkId={link.id} otherPersonLabel={patientName} />
+      </div>
 
       <section className="rounded-lg bg-card p-5 shadow-sm">
         <h2 className="mb-3 font-heading text-base font-semibold text-foreground">

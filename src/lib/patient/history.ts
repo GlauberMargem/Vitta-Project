@@ -90,10 +90,10 @@ export function groupHistoryByDay(history: HistoryItem[]): HistoryDayGroup[] {
   return groups;
 }
 
-const REPORT_PERIODS: ReportPeriod[] = ["daily", "weekly", "monthly"];
+const REPORT_PERIODS: ReportPeriod[] = ["daily", "weekly", "monthly", "quarterly"];
 
 /** Histórico completo (sem limite) de cada período — usado no relatório em PDF
- * (RF08). `glucoseRecords`/`meals` devem cobrir pelo menos os últimos 30 dias
+ * (RF08). `glucoseRecords`/`meals` devem cobrir pelo menos os últimos 90 dias
  * (a maior janela), já que "diária"/"semanal" são recortes dela. */
 export function buildReportHistories(
   glucoseRecords: GlucoseRecordLike[],

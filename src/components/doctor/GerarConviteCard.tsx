@@ -1,6 +1,7 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
+import { Check, Copy } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   generateInviteCode,
@@ -14,6 +15,16 @@ export function GerarConviteCard() {
     generateInviteCode,
     initialState
   );
+  const [copied, setCopied] = useState<string | null>(null);
+
+  async function copyCode(code: string) {
+    try {
+      await navigator.clipboard.writeText(code);
+      setCopied(code);
+    } catch {
+      setCopied(null);
+    }
+  }
 
   return (
     <section className="rounded-lg bg-card p-5 shadow-sm">
@@ -35,9 +46,27 @@ export function GerarConviteCard() {
         </p>
       ) : null}
       {state.code ? (
-        <p className="mt-3 rounded-lg bg-muted px-4 py-3 text-center font-mono text-lg tracking-widest text-foreground">
-          {state.code}
-        </p>
+        <div className="mt-3 flex flex-col gap-2">
+          <p className="rounded-lg bg-muted px-4 py-3 text-center font-mono text-lg tracking-widest text-foreground">
+            {state.code}
+          </p>
+          <Button
+            type="button"
+            variant="outline"
+            className="rounded-lg"
+            onClick={() => copyCode(state.code!)}
+          >
+            {copied === state.code ? (
+              <Check className="size-4" aria-hidden />
+            ) : (
+              <Copy className="size-4" aria-hidden />
+            )}
+            {copied === state.code ? "Código copiado" : "Copiar código"}
+          </Button>
+          <p className="text-xs text-muted-foreground">
+            O código vale até ser usado pelo paciente ou revogado por você.
+          </p>
+        </div>
       ) : null}
     </section>
   );

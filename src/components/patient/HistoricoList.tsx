@@ -10,9 +10,12 @@ import { DeleteHistoryItemButtonLazy } from "./DeleteHistoryItemButtonLazy";
 export function HistoricoList({
   history,
   editable = false,
+  scroll = true,
 }: {
   history: HistoryItem[];
   editable?: boolean;
+  /** `false` no histórico completo, em que a própria página rola. */
+  scroll?: boolean;
 }) {
   if (history.length === 0) {
     return (
@@ -21,7 +24,12 @@ export function HistoricoList({
   }
 
   return (
-    <ul className="flex max-h-80 flex-col gap-3 overflow-y-auto pr-1">
+    <ul
+      className={cn(
+        "flex flex-col gap-3",
+        scroll ? "max-h-80 overflow-y-auto pr-1" : undefined
+      )}
+    >
       {history.map((item) => (
         <li
           key={`${item.kind}-${item.id}`}

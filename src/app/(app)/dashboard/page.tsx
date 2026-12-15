@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { MessageCircle } from "lucide-react";
 import { auth } from "@/lib/auth/config";
 import { db } from "@/lib/db/client";
 import {
@@ -29,6 +30,7 @@ import {
   toGlucoseThresholds,
 } from "@/lib/patient/glucose";
 import { cn } from "@/lib/utils";
+import { formatPercent } from "@/lib/patient/format";
 
 const NINETY_DAYS_MS = 90 * 24 * 60 * 60 * 1000;
 const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
@@ -141,6 +143,12 @@ export default async function DashboardPage() {
           Histórico recente
         </h2>
         <HistoricoList history={history} editable />
+        <Link
+          href="/historico"
+          className="mt-3 inline-flex h-10 w-full items-center justify-center rounded-lg border border-input text-sm font-medium text-foreground"
+        >
+          Ver histórico completo
+        </Link>
       </section>
     </AppMain>
   );
@@ -228,7 +236,30 @@ async function DoctorDashboard({
     ])
   );
 
+  // Mensagens do paciente que o médico ainda não viu (enviadas depois da
+  // última abertura do chat). Rodada 3 da avaliação.
+  const unreadRows = activeLinks.length
+    ? await db.message.groupBy({
+        by: ["linkId"],
+        where: {
+          OR: activeLinks.map((link) => ({
+            linkId: link.id,
+            senderId: { not: doctorId },
+            createdAt: { gt: link.doctorReadAt ?? new Date(0) },
+          })),
+        },
+        _count: { _all: true },
+      })
+    : [];
+  const unreadByLink = new Map(
+    unreadRows.map((row) => [row.linkId, row._count._all])
+  );
+  const totalUnread = [...unreadByLink.values()].reduce((a, b) => a + b, 0);
+
   const sortedLinks = [...activeLinks].sort((a, b) => {
+    const unreadA = unreadByLink.get(a.id) ?? 0;
+    const unreadB = unreadByLink.get(b.id) ?? 0;
+    if ((unreadA > 0) !== (unreadB > 0)) return unreadA > 0 ? -1 : 1;
     const hba1cA = a.patientId ? (hba1cByPatient.get(a.patientId) ?? null) : null;
     const hba1cB = b.patientId ? (hba1cByPatient.get(b.patientId) ?? null) : null;
     if (hba1cA === null && hba1cB === null) return 0;
@@ -241,19 +272,22 @@ async function DoctorDashboard({
     <AppMain>
       <GreetingHeader name={name} />
 
-      <GerarConviteCard />
-
-      <PendingInviteCodes
-        codes={pendingCodes.map((link) => ({
-          id: link.id,
-          code: link.inviteCode,
-        }))}
-      />
 
       <section className="rounded-lg bg-card p-5 shadow-sm">
         <h2 className="mb-3 font-heading text-base font-semibold text-foreground">
           Pacientes vinculados
         </h2>
+        {totalUnread > 0 ? (
+          <p
+            role="status"
+            className="mb-3 flex items-center gap-2 rounded-lg bg-primary/15 px-3 py-2 text-sm font-medium text-foreground"
+          >
+            <MessageCircle className="size-4 shrink-0" aria-hidden />
+            {totalUnread === 1
+              ? "1 mensagem nova de paciente."
+              : `${totalUnread} mensagens novas de pacientes.`}
+          </p>
+        ) : null}
         {sortedLinks.length === 0 ? (
           <p className="text-sm text-muted-foreground">
             Nenhum paciente vinculado ainda.
@@ -266,17 +300,30 @@ async function DoctorDashboard({
                 alertsByPatient.get(link.patientId) ?? []
               );
               const hba1c = hba1cByPatient.get(link.patientId) ?? null;
+              const unread = unreadByLink.get(link.id) ?? 0;
               return (
                 <li key={link.id}>
                   <Link
-                    href={`/dashboard/pacientes/${link.patientId}`}
+                    href={`/dashboard/pacientes/${link.patientId}${unread ? "#chat" : ""}`}
                     className={cn(
                       "flex items-center justify-between gap-2 rounded-lg px-3 py-2 text-sm transition-colors hover:bg-muted",
                       risk ? "bg-alert/20" : undefined
                     )}
                   >
-                    <span className="font-medium text-foreground">
-                      {link.patient?.user.name ?? "Paciente"}
+                    <span className="flex flex-col gap-0.5">
+                      <span className="font-medium text-foreground">
+                        {link.patient?.user.name ?? "Paciente"}
+                      </span>
+                      {unread > 0 ? (
+                        <span className="inline-flex items-center gap-1 text-xs font-semibold text-primary-foreground">
+                          <span className="inline-flex items-center gap-1 rounded-full bg-primary px-2 py-0.5">
+                            <MessageCircle className="size-3" aria-hidden />
+                            {unread === 1
+                              ? "1 mensagem nova"
+                              : `${unread} mensagens novas`}
+                          </span>
+                        </span>
+                      ) : null}
                     </span>
                     <span className="flex flex-col items-end gap-0.5">
                       {hba1c !== null ? (
@@ -287,7 +334,7 @@ async function DoctorDashboard({
                           )}
                           style={risk ? undefined : { color: hba1cColor(hba1c) }}
                         >
-                          HbA1c {hba1c.toFixed(1)}%
+                          HbA1c {formatPercent(hba1c)}
                         </span>
                       ) : (
                         <span className="text-xs text-muted-foreground">
@@ -307,6 +354,15 @@ async function DoctorDashboard({
           </ul>
         )}
       </section>
+
+      <GerarConviteCard />
+
+      <PendingInviteCodes
+        codes={pendingCodes.map((link) => ({
+          id: link.id,
+          code: link.inviteCode,
+        }))}
+      />
     </AppMain>
   );
 }

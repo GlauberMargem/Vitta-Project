@@ -5,6 +5,8 @@ import { db } from "@/lib/db/client";
 import { initials } from "@/lib/utils";
 import { countDaysWithGlucoseRecord, motivationalMessage } from "@/lib/patient/motivation";
 import { detectGlucoseTrend } from "@/lib/patient/trend";
+import { toGlucoseThresholds } from "@/lib/patient/glucose";
+import { recentGlucoseAlerts } from "@/lib/patient/recent-alerts";
 import { NotificationBellLazy } from "@/components/NotificationBellLazy";
 import wordmark from "@/assets/images/tittle.svg";
 
@@ -25,18 +27,32 @@ export async function Header() {
   const notifications =
     session?.user.role === "PATIENT"
       ? await (async () => {
-          const records30d = await db.glucoseRecord.findMany({
-            where: {
-              patientId: session.user.id,
-              measuredAt: { gte: new Date(Date.now() - THIRTY_DAYS_MS) },
-            },
-            select: { valueMgdl: true, measuredAt: true },
-          });
+          const [records30d, thresholdsRow] = await Promise.all([
+            db.glucoseRecord.findMany({
+              where: {
+                patientId: session.user.id,
+                measuredAt: { gte: new Date(Date.now() - THIRTY_DAYS_MS) },
+              },
+              select: { valueMgdl: true, measuredAt: true, context: true },
+            }),
+            db.patientProfile.findUnique({
+              where: { userId: session.user.id },
+              select: {
+                hypoThreshold: true,
+                severeHypoThreshold: true,
+                hyperFastingThreshold: true,
+                hyperPostprandialThreshold: true,
+              },
+            }),
+          ]);
           return {
             motivationMessage: motivationalMessage(
               countDaysWithGlucoseRecord(records30d)
             ),
             trend: detectGlucoseTrend(records30d),
+            recentAlerts: thresholdsRow
+              ? recentGlucoseAlerts(records30d, toGlucoseThresholds(thresholdsRow))
+              : [],
           };
         })()
       : null;
@@ -58,6 +74,7 @@ export async function Header() {
             <NotificationBellLazy
               motivationMessage={notifications.motivationMessage}
               trend={notifications.trend}
+              recentAlerts={notifications.recentAlerts}
             />
           ) : null}
           <Link

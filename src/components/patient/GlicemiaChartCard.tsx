@@ -9,9 +9,9 @@ import { cn } from "@/lib/utils";
 type Period = "daily" | "weekly" | "monthly" | "quarterly";
 
 const PERIOD_OPTIONS: { value: Period; label: string; title: string }[] = [
-  { value: "daily", label: "Dia", title: "Glicemia ao longo do dia" },
-  { value: "weekly", label: "Semana", title: "Glicemia ao longo da semana" },
-  { value: "monthly", label: "Mês", title: "Glicemia nos últimos 30 dias" },
+  { value: "daily", label: "Hoje", title: "Glicemia de hoje" },
+  { value: "weekly", label: "7 dias", title: "Glicemia nos últimos 7 dias" },
+  { value: "monthly", label: "30 dias", title: "Glicemia nos últimos 30 dias" },
   {
     value: "quarterly",
     label: "3 meses",

@@ -1,5 +1,6 @@
 "use client";
 
+import { doctorLabel } from "@/lib/doctor/name";
 import { useActionState, useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -59,7 +60,7 @@ function RevokeLinkForm({ link }: { link: ActiveLink }) {
     <div className="flex flex-col gap-3">
       <p className="text-sm text-foreground">
         Vinculado a{" "}
-        <span className="font-semibold">Dr(a). {link.doctorName}</span>
+        <span className="font-semibold">{doctorLabel(link.doctorName)}</span>
       </p>
 
       <Button asChild variant="outline" className="rounded-lg">
@@ -80,18 +81,18 @@ function RevokeLinkForm({ link }: { link: ActiveLink }) {
         <DialogTrigger asChild>
           <Button
             type="button"
-            variant="secondary"
+            variant="outline"
             disabled={isPending}
-            className="rounded-lg"
+            className="rounded-lg border-destructive text-destructive hover:bg-destructive/10 hover:text-destructive"
           >
-            {isPending ? "Revogando..." : "Revogar vínculo"}
+            {isPending ? "Desvinculando..." : "Desvincular do médico"}
           </Button>
         </DialogTrigger>
         <DialogContent>
           <DialogHeader>
             <DialogTitle>Desvincular do médico?</DialogTitle>
             <DialogDescription>
-              Você vai deixar de estar vinculado a Dr(a). {link.doctorName}.
+              Você vai deixar de estar vinculado a {doctorLabel(link.doctorName)}.
               Pra se vincular de novo, vai precisar de um novo código de
               convite.
             </DialogDescription>
@@ -108,6 +109,7 @@ function RevokeLinkForm({ link }: { link: ActiveLink }) {
             <Button
               type="submit"
               form="revoke-link-form"
+              variant="destructive"
               className="rounded-lg"
               onClick={() => setConfirmOpen(false)}
             >
