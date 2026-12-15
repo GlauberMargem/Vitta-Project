@@ -104,7 +104,9 @@ model DoctorProfile {
 model GlucoseRecord {
   id           String         @id @default(uuid()) @db.Uuid
   patientId    String         @map("patient_id") @db.Uuid
-  valueMgdl    Int            @map("value_mgdl")
+  // G3: valor cifrado (AES-256-GCM, formato enc:v1:...). O cliente em
+  // src/lib/db/client.ts cifra ao gravar e devolve número ao ler.
+  valueMgdl    String         @map("value_mgdl")
   context      GlucoseContext
   measuredAt   DateTime       @map("measured_at")
   createdAt    DateTime       @default(now()) @map("created_at")

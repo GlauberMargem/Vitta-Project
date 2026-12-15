@@ -1,5 +1,5 @@
-// Criptografa (AES-256-GCM) as anotações clínicas, mensagens do chat e nomes
-// de refeição (G2) que
+// Criptografa (AES-256-GCM) as anotações clínicas, mensagens do chat, nomes
+// de refeição (G2) e valores de glicose (G3) que
 // ainda estão em texto puro no banco — RNF03. Pode rodar mais de uma vez:
 // linhas já criptografadas (prefixo "enc:v1:") são ignoradas.
 // Uso: node scripts/encrypt-existing-data.mjs
@@ -21,6 +21,7 @@ const TARGETS = [
   { table: "clinical_notes", column: "note" },
   { table: "messages", column: "body" },
   { table: "meals", column: "name" },
+  { table: "glucose_records", column: "value_mgdl" },
 ];
 
 export async function encryptExistingData(client) {

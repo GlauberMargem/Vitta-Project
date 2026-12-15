@@ -83,7 +83,7 @@ export async function createGlucoseRecord(
   const record = await db.glucoseRecord.create({
     data: {
       patientId,
-      valueMgdl: Math.round(valueMgdl),
+      valueMgdl: String(Math.round(valueMgdl)),
       measuredAt,
       context,
       linkedMealId,
