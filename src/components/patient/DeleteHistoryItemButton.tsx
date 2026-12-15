@@ -17,13 +17,16 @@ import { deleteGlucoseRecord, deleteMeal } from "@/lib/patient/actions";
 export function DeleteHistoryItemButton({
   kind,
   id,
+  defaultOpen = false,
 }: {
   kind: "glucose" | "meal";
   id: string;
+  /** Abre a confirmação já montada (clique feito antes do carregamento adiado). */
+  defaultOpen?: boolean;
 }) {
   const action = kind === "glucose" ? deleteGlucoseRecord : deleteMeal;
   const [error, formAction, isPending] = useActionState(action, null);
-  const [confirmOpen, setConfirmOpen] = useState(false);
+  const [confirmOpen, setConfirmOpen] = useState(defaultOpen);
   const formId = `delete-history-item-${kind}-${id}`;
   const wasPendingRef = useRef(false);
 

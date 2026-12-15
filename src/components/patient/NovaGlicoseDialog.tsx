@@ -44,11 +44,14 @@ function toDateTimeLocalValue(date: Date) {
 export function NovaGlicoseDialog({
   recentMeals = [],
   onSuggestMealLink,
+  defaultOpen = false,
 }: {
   recentMeals?: RecentMeal[];
   onSuggestMealLink?: (glucoseRecordId: string, measuredAt: Date) => void;
+  /** Abre já montado (clique feito antes do carregamento adiado, ver AcoesRapidas). */
+  defaultOpen?: boolean;
 }) {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(defaultOpen);
   const [context, setContext] = useState("");
   const [linkedMealId, setLinkedMealId] = useState("");
   const [timeMode, setTimeMode] = useState<"now" | "past">("now");

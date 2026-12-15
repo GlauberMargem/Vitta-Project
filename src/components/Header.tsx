@@ -5,7 +5,7 @@ import { db } from "@/lib/db/client";
 import { initials } from "@/lib/utils";
 import { countDaysWithGlucoseRecord, motivationalMessage } from "@/lib/patient/motivation";
 import { detectGlucoseTrend } from "@/lib/patient/trend";
-import { NotificationBell } from "@/components/NotificationBell";
+import { NotificationBellLazy } from "@/components/NotificationBellLazy";
 import wordmark from "@/assets/images/tittle.svg";
 
 const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
@@ -55,7 +55,7 @@ export async function Header() {
       {session ? (
         <div className="flex items-center gap-2">
           {notifications ? (
-            <NotificationBell
+            <NotificationBellLazy
               motivationMessage={notifications.motivationMessage}
               trend={notifications.trend}
             />

@@ -1,20 +1,55 @@
 "use client";
 
 import { useState } from "react";
+import { Plus, Utensils } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
-import { NovaGlicoseDialog } from "@/components/patient/NovaGlicoseDialog";
-import { NovaRefeicaoDialog } from "@/components/patient/NovaRefeicaoDialog";
+import { useDeferredModule } from "@/lib/ui/use-after-load";
 
 type RecentMeal = { id: string; name: string | null; eatenAt: Date };
 type RecentGlucoseRecord = { id: string; valueMgdl: number; measuredAt: Date };
+
+// G6 (LCP): os botões aparecem no primeiro desenho com o mesmo visual dos
+// gatilhos reais; os diálogos (Radix Dialog/Select, formulários) só são
+// baixados depois do carregamento da página ou no primeiro clique.
+function GlicoseButton({ onClick }: { onClick?: () => void }) {
+  return (
+    <Button
+      type="button"
+      size="lg"
+      className="h-12 rounded-lg px-4"
+      onClick={onClick}
+    >
+      <Plus aria-hidden />
+      Nova glicose
+    </Button>
+  );
+}
+
+function RefeicaoButton({ onClick }: { onClick?: () => void }) {
+  return (
+    <Button
+      type="button"
+      size="lg"
+      variant="secondary"
+      className="h-12 rounded-lg px-4"
+      onClick={onClick}
+    >
+      <Utensils aria-hidden />
+      Nova refeição
+    </Button>
+  );
+}
+
+const loadDialogs = () =>
+  Promise.all([
+    import("@/components/patient/NovaGlicoseDialog"),
+    import("@/components/patient/NovaRefeicaoDialog"),
+    import("@/components/patient/MealLinkPrompt"),
+  ]).then(([glicose, refeicao, prompt]) => ({
+    NovaGlicoseDialog: glicose.NovaGlicoseDialog,
+    NovaRefeicaoDialog: refeicao.NovaRefeicaoDialog,
+    MealLinkPrompt: prompt.MealLinkPrompt,
+  }));
 
 export function AcoesRapidas({
   recentMeals,
@@ -25,6 +60,8 @@ export function AcoesRapidas({
   recentGlucoseRecords: RecentGlucoseRecord[];
   mealNameSuggestions: string[];
 }) {
+  const [dialogs, load] = useDeferredModule(loadDialogs);
+  const [glicoseOpenOnLoad, setGlicoseOpenOnLoad] = useState(false);
   const [promptOpen, setPromptOpen] = useState(false);
   const [refeicaoOpen, setRefeicaoOpen] = useState(false);
   const [refeicaoPreselectId, setRefeicaoPreselectId] = useState<
@@ -45,12 +82,33 @@ export function AcoesRapidas({
     setRefeicaoOpen(true);
   }
 
+  if (!dialogs) {
+    return (
+      <div className="flex gap-3">
+        <GlicoseButton
+          onClick={() => {
+            setGlicoseOpenOnLoad(true);
+            load();
+          }}
+        />
+        <RefeicaoButton
+          onClick={() => {
+            setRefeicaoOpen(true);
+            load();
+          }}
+        />
+      </div>
+    );
+  }
+
+  const { NovaGlicoseDialog, NovaRefeicaoDialog, MealLinkPrompt } = dialogs;
   return (
     <>
       <div className="flex gap-3">
         <NovaGlicoseDialog
           recentMeals={recentMeals}
           onSuggestMealLink={handleSuggestMealLink}
+          defaultOpen={glicoseOpenOnLoad}
         />
         <NovaRefeicaoDialog
           open={refeicaoOpen}
@@ -61,34 +119,11 @@ export function AcoesRapidas({
         />
       </div>
 
-      <Dialog open={promptOpen} onOpenChange={setPromptOpen}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>Que tal registrar sua refeição?</DialogTitle>
-            <DialogDescription>
-              Você comeu alguma coisa nas últimas 2 horas? Vamos registrar
-              isso também!
-            </DialogDescription>
-          </DialogHeader>
-          <DialogFooter>
-            <Button
-              type="button"
-              variant="outline"
-              className="rounded-lg"
-              onClick={() => setPromptOpen(false)}
-            >
-              Agora não
-            </Button>
-            <Button
-              type="button"
-              className="rounded-lg"
-              onClick={handleConfirmMealPrompt}
-            >
-              Sim, registrar
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+      <MealLinkPrompt
+        open={promptOpen}
+        onOpenChange={setPromptOpen}
+        onConfirm={handleConfirmMealPrompt}
+      />
     </>
   );
 }

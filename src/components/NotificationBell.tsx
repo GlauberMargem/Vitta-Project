@@ -26,11 +26,14 @@ const MAX_READINGS_SHOWN = 6;
 export function NotificationBell({
   motivationMessage,
   trend,
+  defaultOpen = false,
 }: {
   motivationMessage: string;
   trend: TrendAlert;
+  /** Abre já montado (clique feito antes do carregamento adiado). */
+  defaultOpen?: boolean;
 }) {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(defaultOpen);
   const extraReadings = trend
     ? trend.readings.length - MAX_READINGS_SHOWN
     : 0;

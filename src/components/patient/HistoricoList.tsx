@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils";
 import { formatDateTime } from "@/lib/patient/format";
 import { glucoseAlertLabel } from "@/lib/patient/glucose";
 import type { HistoryItem } from "@/lib/patient/history";
-import { DeleteHistoryItemButton } from "./DeleteHistoryItemButton";
+import { DeleteHistoryItemButtonLazy } from "./DeleteHistoryItemButtonLazy";
 
 /** `editable` só pra visão do próprio paciente — o médico vê o mesmo
  * componente em modo somente leitura (sem botão de excluir), já que ele
@@ -49,7 +49,7 @@ export function HistoricoList({
               ) : null}
             </div>
             {editable ? (
-              <DeleteHistoryItemButton kind={item.kind} id={item.id} />
+              <DeleteHistoryItemButtonLazy kind={item.kind} id={item.id} />
             ) : null}
           </div>
         </li>
