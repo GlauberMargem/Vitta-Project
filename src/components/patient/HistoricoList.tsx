@@ -35,7 +35,12 @@ export function HistoricoList({
           key={`${item.kind}-${item.id}`}
           className={cn(
             "flex items-center justify-between gap-2 rounded-lg px-3 py-2 text-sm",
-            item.alert ? "bg-alert/20" : undefined
+            // Hipo em vermelho e hiper em laranja (antes, o mesmo rosa).
+            item.alert === "HIPERGLICEMIA"
+              ? "border-l-4 border-[#B26A00] bg-[#FFF4E0]"
+              : item.alert
+                ? "border-l-4 border-[#C62828] bg-[#FDECEA]"
+                : undefined
           )}
         >
           <div>
@@ -51,7 +56,14 @@ export function HistoricoList({
                 {formatDateTime(item.date)}
               </time>
               {item.alert ? (
-                <span className="text-xs font-medium text-alert-foreground">
+                <span
+                  className={cn(
+                    "text-xs font-semibold",
+                    item.alert === "HIPERGLICEMIA"
+                      ? "text-[#8A4B00]"
+                      : "text-[#B71C1C]"
+                  )}
+                >
                   {glucoseAlertLabel(item.alert)}
                 </span>
               ) : null}

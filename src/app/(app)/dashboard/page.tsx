@@ -24,13 +24,12 @@ import {
   DEFAULT_GLUCOSE_THRESHOLDS,
   estimateHbA1c,
   glucoseAlert,
-  glucoseAlertLabel,
   hba1cColor,
   mostSevereAlert,
   toGlucoseThresholds,
 } from "@/lib/patient/glucose";
 import { cn } from "@/lib/utils";
-import { formatPercent } from "@/lib/patient/format";
+import { formatDateTime, formatPercent } from "@/lib/patient/format";
 
 const NINETY_DAYS_MS = 90 * 24 * 60 * 60 * 1000;
 const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
@@ -214,7 +213,15 @@ async function DoctorDashboard({
 
   const alertsByPatient = new Map<string, ReturnType<typeof glucoseAlert>[]>();
   const hba1cRecordsByPatient = new Map<string, { valueMgdl: number }[]>();
+  const lastRecordByPatient = new Map<
+    string,
+    { valueMgdl: number; measuredAt: Date }
+  >();
   for (const record of glucoseRecords90d) {
+    const last = lastRecordByPatient.get(record.patientId);
+    if (!last || record.measuredAt > last.measuredAt) {
+      lastRecordByPatient.set(record.patientId, record);
+    }
     const hba1cRecords = hba1cRecordsByPatient.get(record.patientId) ?? [];
     hba1cRecords.push(record);
     hba1cRecordsByPatient.set(record.patientId, hba1cRecords);
@@ -256,10 +263,26 @@ async function DoctorDashboard({
   );
   const totalUnread = [...unreadByLink.values()].reduce((a, b) => a + b, 0);
 
+  // Ordem: mensagens novas, depois o risco mais grave dos últimos 7 dias
+  // (hipoglicemia grave, hipoglicemia, hiperglicemia) e, por fim, a HbA1c
+  // mais alta. Rodada 3 da avaliação (ordenação por risco).
+  const riskRank = (patientId: string | null) => {
+    if (!patientId) return 0;
+    const risk = mostSevereAlert(alertsByPatient.get(patientId) ?? []);
+    return risk === "HIPOGLICEMIA_GRAVE"
+      ? 3
+      : risk === "HIPOGLICEMIA"
+        ? 2
+        : risk === "HIPERGLICEMIA"
+          ? 1
+          : 0;
+  };
   const sortedLinks = [...activeLinks].sort((a, b) => {
     const unreadA = unreadByLink.get(a.id) ?? 0;
     const unreadB = unreadByLink.get(b.id) ?? 0;
     if ((unreadA > 0) !== (unreadB > 0)) return unreadA > 0 ? -1 : 1;
+    const rankDiff = riskRank(b.patientId) - riskRank(a.patientId);
+    if (rankDiff !== 0) return rankDiff;
     const hba1cA = a.patientId ? (hba1cByPatient.get(a.patientId) ?? null) : null;
     const hba1cB = b.patientId ? (hba1cByPatient.get(b.patientId) ?? null) : null;
     if (hba1cA === null && hba1cB === null) return 0;
@@ -296,57 +319,85 @@ async function DoctorDashboard({
           <ul className="flex flex-col gap-2">
             {sortedLinks.map((link) => {
               if (!link.patientId) return null;
-              const risk = mostSevereAlert(
-                alertsByPatient.get(link.patientId) ?? []
-              );
+              const alerts = alertsByPatient.get(link.patientId) ?? [];
+              const risk = mostSevereAlert(alerts);
+              const hypoCount = alerts.filter(
+                (alert) =>
+                  alert === "HIPOGLICEMIA" || alert === "HIPOGLICEMIA_GRAVE"
+              ).length;
+              const severeCount = alerts.filter(
+                (alert) => alert === "HIPOGLICEMIA_GRAVE"
+              ).length;
+              const hyperCount = alerts.filter(
+                (alert) => alert === "HIPERGLICEMIA"
+              ).length;
               const hba1c = hba1cByPatient.get(link.patientId) ?? null;
               const unread = unreadByLink.get(link.id) ?? 0;
+              const last = lastRecordByPatient.get(link.patientId);
+              const isHypo = risk === "HIPOGLICEMIA" || risk === "HIPOGLICEMIA_GRAVE";
               return (
                 <li key={link.id}>
                   <Link
-                    href={`/dashboard/pacientes/${link.patientId}${unread ? "#chat" : ""}`}
+                    href={`/dashboard/pacientes/${link.patientId}`}
                     className={cn(
-                      "flex items-center justify-between gap-2 rounded-lg px-3 py-2 text-sm transition-colors hover:bg-muted",
-                      risk ? "bg-alert/20" : undefined
+                      "flex flex-col gap-1 rounded-lg border-l-4 px-3 py-2 text-sm transition-colors hover:bg-muted",
+                      isHypo
+                        ? "border-[#C62828] bg-[#FDECEA]"
+                        : risk === "HIPERGLICEMIA"
+                          ? "border-[#B26A00] bg-[#FFF4E0]"
+                          : "border-transparent bg-muted/40"
                     )}
                   >
-                    <span className="flex flex-col gap-0.5">
+                    <span className="flex items-start justify-between gap-2">
                       <span className="font-medium text-foreground">
                         {link.patient?.user.name ?? "Paciente"}
                       </span>
-                      {unread > 0 ? (
-                        <span className="inline-flex items-center gap-1 text-xs font-semibold text-primary-foreground">
-                          <span className="inline-flex items-center gap-1 rounded-full bg-primary px-2 py-0.5">
-                            <MessageCircle className="size-3" aria-hidden />
-                            {unread === 1
-                              ? "1 mensagem nova"
-                              : `${unread} mensagens novas`}
-                          </span>
-                        </span>
-                      ) : null}
-                    </span>
-                    <span className="flex flex-col items-end gap-0.5">
                       {hba1c !== null ? (
                         <span
-                          className={cn(
-                            "text-xs font-semibold",
-                            risk ? "text-foreground" : undefined
-                          )}
-                          style={risk ? undefined : { color: hba1cColor(hba1c) }}
+                          className="shrink-0 text-xs font-semibold"
+                          style={{ color: hba1cColor(hba1c) }}
                         >
                           HbA1c {formatPercent(hba1c)}
                         </span>
-                      ) : (
-                        <span className="text-xs text-muted-foreground">
-                          Sem registros
-                        </span>
-                      )}
-                      {risk ? (
-                        <span className="text-xs font-medium text-alert-foreground">
-                          {glucoseAlertLabel(risk)} (últimos 7 dias)
-                        </span>
                       ) : null}
                     </span>
+                    {unread > 0 ? (
+                      <span className="inline-flex w-fit items-center gap-1 rounded-full bg-primary px-2 py-0.5 text-xs font-semibold text-primary-foreground">
+                        <MessageCircle className="size-3" aria-hidden />
+                        {unread === 1
+                          ? "1 mensagem nova"
+                          : `${unread} mensagens novas`}
+                      </span>
+                    ) : null}
+                    <span className="text-xs text-muted-foreground">
+                      {last
+                        ? `Última medição: ${last.valueMgdl} mg/dL em ${formatDateTime(last.measuredAt)}`
+                        : "Nenhuma medição nos últimos 90 dias"}
+                    </span>
+                    {risk ? (
+                      <span
+                        className={cn(
+                          "text-xs font-semibold",
+                          isHypo ? "text-[#B71C1C]" : "text-[#8A4B00]"
+                        )}
+                      >
+                        Últimos 7 dias:{" "}
+                        {[
+                          hypoCount
+                            ? `${hypoCount} ${hypoCount === 1 ? "hipoglicemia" : "hipoglicemias"}${severeCount ? ` (${severeCount} ${severeCount === 1 ? "grave" : "graves"})` : ""}`
+                            : null,
+                          hyperCount
+                            ? `${hyperCount} ${hyperCount === 1 ? "hiperglicemia" : "hiperglicemias"}`
+                            : null,
+                        ]
+                          .filter(Boolean)
+                          .join(", ")}
+                      </span>
+                    ) : (
+                      <span className="text-xs text-muted-foreground">
+                        Últimos 7 dias: sem alertas
+                      </span>
+                    )}
                   </Link>
                 </li>
               );

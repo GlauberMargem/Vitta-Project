@@ -27,6 +27,9 @@ function ConsumeCodeForm() {
     consumeInviteCode,
     null
   );
+  // Controlado: o código não some depois de um erro, e o paciente pode
+  // conferir o que digitou (rodada 3 da avaliação).
+  const [code, setCode] = useState("");
 
   return (
     <form action={formAction} className="flex flex-col gap-3">
@@ -37,6 +40,8 @@ function ConsumeCodeForm() {
           name="code"
           placeholder="Digite o código recebido do médico"
           autoCapitalize="characters"
+          value={code}
+          onChange={(event) => setCode(event.target.value.toUpperCase())}
           required
         />
       </div>

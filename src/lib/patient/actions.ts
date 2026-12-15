@@ -221,14 +221,14 @@ export async function consumeInviteCode(
     where: { patientId, status: "ACTIVE" },
   });
   if (existingActiveLink) {
-    return "Você já está vinculado a um médico. Revogue o vínculo atual antes de usar outro código.";
+    return "Você já está vinculado a um médico. Desvincule-se do médico atual antes de usar outro código.";
   }
 
   const link = await db.patientDoctorLink.findUnique({
     where: { inviteCode },
   });
   if (!link || link.status !== "PENDING" || link.patientId) {
-    return "Código inválido ou já utilizado.";
+    return "Código inválido ou já utilizado. Confira o código com seu médico ou peça um novo.";
   }
 
   await db.patientDoctorLink.update({

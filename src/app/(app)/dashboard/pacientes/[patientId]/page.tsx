@@ -1,7 +1,7 @@
 import { decryptField } from "@/lib/crypto/field-encryption";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, MessageCircle } from "lucide-react";
 import { auth } from "@/lib/auth/config";
 import { db } from "@/lib/db/client";
 import {
@@ -55,6 +55,15 @@ export default async function PatientDetailPage({
   }
 
   const patientName = link.patient.user.name;
+  // Contadas antes de o chat abrir (que marca como lidas): aviso no topo
+  // com atalho para o chat, em vez de abrir a tela já rolada.
+  const unreadMessages = await db.message.count({
+    where: {
+      linkId: link.id,
+      senderId: { not: doctorId },
+      createdAt: { gt: link.doctorReadAt ?? new Date(0) },
+    },
+  });
   const ninetyDaysAgo = new Date(Date.now() - NINETY_DAYS_MS);
   const reportWindowStart = new Date(Date.now() - REPORT_WINDOW_MS);
 
@@ -131,6 +140,20 @@ export default async function PatientDetailPage({
           Histórico somente leitura. Você não pode criar ou alterar
           registros deste paciente.
         </p>
+        {unreadMessages > 0 ? (
+          <Link
+            href="#chat"
+            className="mt-3 flex items-center justify-between gap-2 rounded-lg bg-primary px-4 py-3 text-sm font-medium text-primary-foreground"
+          >
+            <span className="flex items-center gap-2">
+              <MessageCircle className="size-4" aria-hidden />
+              {unreadMessages === 1
+                ? "1 mensagem nova"
+                : `${unreadMessages} mensagens novas`}
+            </span>
+            <span>Abrir chat</span>
+          </Link>
+        ) : null}
       </div>
 
       <HbA1cCard

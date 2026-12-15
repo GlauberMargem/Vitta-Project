@@ -1,5 +1,14 @@
 import type { GlucoseContext } from "@/generated/prisma/client";
 
+/** Valor para <input type="datetime-local"> no fuso do navegador. */
+export function toDateTimeLocalValue(date: Date) {
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return (
+    `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}` +
+    `T${pad(date.getHours())}:${pad(date.getMinutes())}`
+  );
+}
+
 /** HbA1c com vírgula decimal (padrão brasileiro): 6,2%. */
 export function formatPercent(value: number): string {
   return `${value.toLocaleString("pt-BR", {

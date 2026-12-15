@@ -22,7 +22,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { createGlucoseRecord } from "@/lib/patient/actions";
-import { formatDateTime } from "@/lib/patient/format";
+import { formatDateTime, toDateTimeLocalValue } from "@/lib/patient/format";
 import { glucoseAlertGuidance } from "@/lib/patient/glucose";
 import {
   GLUCOSE_VALUE_MAX_MGDL,
@@ -33,13 +33,6 @@ const TWO_HOURS_MS = 2 * 60 * 60 * 1000;
 
 type RecentMeal = { id: string; name: string | null; eatenAt: Date };
 
-function toDateTimeLocalValue(date: Date) {
-  const pad = (n: number) => String(n).padStart(2, "0");
-  return (
-    `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}` +
-    `T${pad(date.getHours())}:${pad(date.getMinutes())}`
-  );
-}
 
 export function NovaGlicoseDialog({
   recentMeals = [],

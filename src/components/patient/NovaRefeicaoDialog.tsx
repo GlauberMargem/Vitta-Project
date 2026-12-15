@@ -21,7 +21,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { createMeal } from "@/lib/patient/actions";
-import { formatDateTime } from "@/lib/patient/format";
+import { formatDateTime, toDateTimeLocalValue } from "@/lib/patient/format";
 import { MEAL_CARBS_MAX_G } from "@/lib/patient/limits";
 
 type RecentGlucoseRecord = { id: string; valueMgdl: number; measuredAt: Date };
@@ -50,6 +50,9 @@ export function NovaRefeicaoDialog({
     null
   );
   const wasPending = useRef(false);
+  // Mesmo padrão da Nova glicose: "Agora" por padrão (rodada 3 da avaliação).
+  const [timeMode, setTimeMode] = useState<"now" | "past">("now");
+  const [eatenAt, setEatenAt] = useState("");
 
   useEffect(() => {
     setLinkedGlucoseRecordId(initialLinkedGlucoseRecordId ?? "");
@@ -60,6 +63,8 @@ export function NovaRefeicaoDialog({
       toast.success("Refeição registrada");
       setOpen(false);
       setLinkedGlucoseRecordId("");
+      setTimeMode("now");
+      setEatenAt("");
     }
     wasPending.current = isPending;
   }, [isPending, errorMessage, setOpen]);
@@ -81,7 +86,17 @@ export function NovaRefeicaoDialog({
         <DialogHeader>
           <DialogTitle>Nova Refeição</DialogTitle>
         </DialogHeader>
-        <form action={formAction} className="flex flex-col gap-4">
+        <form
+          action={formAction}
+          onSubmit={(event) => {
+            if (timeMode !== "now") return;
+            const input = event.currentTarget.elements.namedItem(
+              "eatenAt"
+            ) as HTMLInputElement;
+            input.value = toDateTimeLocalValue(new Date());
+          }}
+          className="flex flex-col gap-4"
+        >
           <div className="flex flex-col gap-2">
             <Label htmlFor="name" className="font-support">
               Refeição
@@ -90,7 +105,7 @@ export function NovaRefeicaoDialog({
               id="name"
               name="name"
               list="meal-suggestions"
-              placeholder="Buscar refeição já registrada"
+              placeholder="Ex.: almoço (ou escolha uma já registrada)"
               className="font-support"
             />
             <datalist id="meal-suggestions">
@@ -110,23 +125,52 @@ export function NovaRefeicaoDialog({
               type="number"
               min={0}
               max={MEAL_CARBS_MAX_G}
-              placeholder="Quantidade de carboidratos da refeição"
+              placeholder="Ex.: 45"
               required
               className="font-support"
             />
           </div>
 
           <div className="flex flex-col gap-2">
-            <Label htmlFor="eatenAt" className="font-support">
-              Horário da refeição
-            </Label>
-            <Input
-              id="eatenAt"
-              name="eatenAt"
-              type="datetime-local"
-              required
-              className="font-support"
-            />
+            <Label className="font-support">Que horas você comeu?</Label>
+            <div className="grid grid-cols-2 gap-2">
+              <Button
+                type="button"
+                variant={timeMode === "now" ? "default" : "outline"}
+                aria-pressed={timeMode === "now"}
+                onClick={() => setTimeMode("now")}
+                className="h-11 rounded-lg font-support"
+              >
+                Agora
+              </Button>
+              <Button
+                type="button"
+                variant={timeMode === "past" ? "default" : "outline"}
+                aria-pressed={timeMode === "past"}
+                onClick={() => {
+                  setTimeMode("past");
+                  if (!eatenAt) setEatenAt(toDateTimeLocalValue(new Date()));
+                }}
+                className="h-11 rounded-lg font-support"
+              >
+                Outro horário
+              </Button>
+            </div>
+            {timeMode === "past" ? (
+              <Input
+                id="eatenAt"
+                name="eatenAt"
+                type="datetime-local"
+                aria-label="Data e horário da refeição"
+                value={eatenAt}
+                max={toDateTimeLocalValue(new Date())}
+                onChange={(event) => setEatenAt(event.target.value)}
+                required
+                className="font-support"
+              />
+            ) : (
+              <input type="hidden" name="eatenAt" />
+            )}
           </div>
 
           {recentGlucoseRecords.length > 0 ? (
