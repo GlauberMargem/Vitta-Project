@@ -1,0 +1,633 @@
+{
+ "verificacoes": [
+  {
+   "id": "U3",
+   "situacao": "corrigido",
+   "gravidade_atual": 0,
+   "evidencia": "shots/14_codigo_invalido.png",
+   "observacao": "Nova glicose mantém o valor quando falta o contexto (04_semcontexto.png). No Perfil, o código inválido agora continua no campo ('ABC5Z2') e a mensagem orienta: 'Confira o código com seu médico ou peça um novo.'"
+  },
+  {
+   "id": "U4",
+   "situacao": "persiste",
+   "gravidade_atual": 2,
+   "evidencia": "shots/04_valor5.png",
+   "observacao": "Nova glicose continua sem informar a faixa 10–600: o placeholder é 'Digite o valor da sua glicose' e só o balão nativo aparece (5 e 700). No cadastro e em 'Alterar senha' (Perfil) a regra de 8 caracteres não é informada; só aparece o balão nativo de minlength (10_cad_curta.png). Só 'Criar nova senha' informa a regra (30_redef.png)."
+  },
+  {
+   "id": "U6",
+   "situacao": "persiste",
+   "gravidade_atual": 1,
+   "evidencia": "shots/15_ok160.png",
+   "observacao": "Salvar dados pessoais, dados clínicos e limites continua sem nenhuma confirmação (sem toast nem texto; 14_salvar_pessoais.png, 15_ok160.png). A exclusão de registro só tira o item da lista, sem aviso (17_excluido.png). O download do PDF e o vínculo mostram confirmação em texto."
+  },
+  {
+   "id": "U8",
+   "situacao": "persiste",
+   "gravidade_atual": 2,
+   "evidencia": "shots/17_tap_registro.png",
+   "observacao": "Tocar num registro (Início ou Histórico completo) não faz nada. Não há edição nem desfazer, só a lixeira com confirmação."
+  },
+  {
+   "id": "U10",
+   "situacao": "parcial",
+   "gravidade_atual": 1,
+   "evidencia": "shots/07_a_chart_30dias.png",
+   "observacao": "A legenda agora explica as faixas ('Meta em jejum: 70 a 130 mg/dL', 'Aceitável só depois de comer: até 180 mg/dL'), e a unidade aparece na legenda. O eixo Y continua sem unidade."
+  },
+  {
+   "id": "U12",
+   "situacao": "persiste",
+   "gravidade_atual": 1,
+   "evidencia": "shots/02_home_a.png",
+   "observacao": "A barra flutuante continua sobre o conteúdo durante a rolagem: na abertura do Início ela cobre o topo do gráfico logo abaixo dos botões de período, e no Perfil cobre as abas (13_novo_perfil_full.png). Como a página tem espaço no fim (padding de 112 px), tudo pode ser alcançado rolando, por isso a gravidade foi reduzida."
+  },
+  {
+   "id": "U13",
+   "situacao": "persiste",
+   "gravidade_atual": 2,
+   "evidencia": "shots/15_ok160.png",
+   "observacao": "'Dados pessoais/Dados clínicos' (e 'Dados profissionais' da médica, 28_m_perfil.png) continuam abaixo do formulário, com pontinhos de carrossel. A aba ativa fica disabled com opacity 0,5 e parece desabilitada."
+  },
+  {
+   "id": "U16",
+   "situacao": "parcial",
+   "gravidade_atual": 1,
+   "evidencia": "shots/19_ref_outrohorario.png",
+   "observacao": "O horário da refeição agora vem como 'Agora', com 'Outro horário' já preenchido com a hora atual, e o placeholder de carboidratos é 'Ex.: 45'. Restam: carboidratos obrigatório e o placeholder do nome cortado ('Ex.: almoço (ou escolha uma já regi', 18_refeicao.png)."
+  },
+  {
+   "id": "U17",
+   "situacao": "persiste",
+   "gravidade_atual": 2,
+   "evidencia": "shots/04_ajuda.png",
+   "observacao": "O '?' do Contexto continua explicando só Jejum, Depois de comer e Antes de dormir, sem 'Outro'. Carboidratos e hemoglobina glicada continuam sem ajuda."
+  },
+  {
+   "id": "U18",
+   "situacao": "persiste",
+   "gravidade_atual": 1,
+   "evidencia": "shots/12_hiper_toast.png",
+   "observacao": "O resíduo da rodada 4 continua: o X dos alertas tem 20×20 e o nome em inglês 'Close toast'."
+  },
+  {
+   "id": "U20",
+   "situacao": "persiste",
+   "gravidade_atual": 1,
+   "evidencia": "shots/20_pdf-1.png",
+   "observacao": "O PDF (30 dias, 7 páginas) continua sendo só a tabela dia a dia com a HbA1c estimada no cabeçalho, sem resumo (média, % no alvo, contagem de hipo/hiper) e sem gráfico."
+  },
+  {
+   "id": "U21",
+   "situacao": "parcial",
+   "gravidade_atual": 2,
+   "evidencia": "shots/25_m_home_after.png",
+   "observacao": "Os cards agora mostram a última medição com data e hora e a contagem de episódios (23_medica_home_full.png). Continuam sem busca, filtro ou ordenação explícita, e a ordem muda depois de ler as mensagens: B (hipo grave) estava em 1º e foi para 2º, atrás de A, que tinha mensagem não lida."
+  },
+  {
+   "id": "U22",
+   "situacao": "persiste",
+   "gravidade_atual": 1,
+   "evidencia": "shots/26_m_codigo.png",
+   "observacao": "'Copiar código' e o aviso de validade continuam. Não há compartilhar (WhatsApp/e-mail), e os códigos pendentes não mostram data."
+  },
+  {
+   "id": "U23",
+   "situacao": "persiste",
+   "gravidade_atual": 1,
+   "evidencia": "shots/08_b_recent.png",
+   "observacao": "O Início continua com a lista de 320 px e rolagem interna (scrollHeight 668–748). O Histórico completo continua sem filtro por tipo (16_hist_180.png)."
+  },
+  {
+   "id": "U24",
+   "situacao": "persiste",
+   "gravidade_atual": 2,
+   "evidencia": "shots/25_m_nota.png",
+   "observacao": "A anotação salva ('Anotação de teste da verificação') não tem editar nem excluir, e tocar nela não faz nada."
+  },
+  {
+   "id": "U25",
+   "situacao": "persiste",
+   "gravidade_atual": 1,
+   "evidencia": "shots/22_chat_b.png",
+   "observacao": "O horário das bolhas continua com 10 px em branco a 70% sobre azul. 'Revogar' continua em vermelho com 12 px, e a legenda em cinza #6B7280 com 12 px."
+  },
+  {
+   "id": "U26",
+   "situacao": "persiste",
+   "gravidade_atual": 1,
+   "evidencia": "shots/11_pos_cad.png",
+   "observacao": "Conta nova: o gráfico padrão '7 dias' continua vazio (faixas e eixos sem dados), sem mensagem e sem convite ao primeiro registro. Só 'Hoje' diz 'Nenhum registro de glicose hoje.' (07_a_chart_Hoje.png)."
+  },
+  {
+   "id": "U27",
+   "situacao": "parcial",
+   "gravidade_atual": 1,
+   "evidencia": "shots/17_sino.png",
+   "observacao": "A mensagem do sino agora fala da regularidade dos registros ('Você começou a registrar sua glicose essa semana...') e não contradiz mais o alerta. Continua sem lembrete para medir de novo depois do 'meça de novo em 15 minutos' (ver R8), e a médica não recebe alerta ativo, só vê o card."
+  },
+  {
+   "id": "U28",
+   "situacao": "corrigido",
+   "gravidade_atual": 0,
+   "evidencia": "shots/16_hist_180.png",
+   "observacao": "Hipoglicemia agora tem fundo rosa com barra vermelha, e hiperglicemia tem fundo âmbar com barra marrom, no histórico, no Início e nos cards da médica (23_medica_home_full.png)."
+  },
+  {
+   "id": "U29",
+   "situacao": "persiste",
+   "gravidade_atual": 2,
+   "evidencia": "shots/26_m_codigo.png",
+   "observacao": "Medido: X dos modais 16×16, '?' 20×20, X dos alertas 20×20, lixeira 32×32, botões de período com 28 px de altura (Início e Relatórios), 'Revogar' 66×24 e 'Alterar senha' 95×20."
+  },
+  {
+   "id": "U30",
+   "situacao": "persiste",
+   "gravidade_atual": 1,
+   "evidencia": "shots/13_novo_perfil.png",
+   "observacao": "Os campos e rótulos de formulário continuam misturando Quicksand e Poppins."
+  },
+  {
+   "id": "U32",
+   "situacao": "parcial",
+   "gravidade_atual": 2,
+   "evidencia": "shots/12_hoje_chart.png",
+   "observacao": "O eixo Y agora é regular (40, 80 ... 280). Em 'Hoje', porém, cinco medições do mesmo minuto continuam igualmente espaçadas num eixo categórico com cinco rótulos '00:53', e a curva suavizada liga 250 a 110 e 181 a 40."
+  },
+  {
+   "id": "N4",
+   "situacao": "parcial",
+   "gravidade_atual": 1,
+   "evidencia": "shots/21_chat_a.png",
+   "observacao": "O Início agora tem h1 (nome do paciente/da médica). O <title> continua 'Vitta' em todas as telas, e o Chat continua sem h1."
+  },
+  {
+   "id": "N5",
+   "situacao": "persiste",
+   "gravidade_atual": 1,
+   "evidencia": "shots/21_chat_a.png",
+   "observacao": "O campo de mensagem do chat continua só com placeholder, sem label nem aria-label. O SVG do gráfico continua focável (tabindex 0, role application) e sem nome."
+  },
+  {
+   "id": "R2",
+   "situacao": "corrigido",
+   "gravidade_atual": 0,
+   "evidencia": "shots/15_chart_lim160.png",
+   "observacao": "As faixas agora são verde de 70 a 130 ('Meta em jejum') e âmbar de 130 a 180 ('Aceitável só depois de comer'), com legenda, e seguem os limites do Perfil: com pós-prandial = 160, a faixa e a legenda passaram para 160. Um jejum de 139–150 fica fora do verde, coerente com o rótulo 'Hiperglicemia' (08_c_chart_7dias.png)."
+  },
+  {
+   "id": "R3",
+   "situacao": "corrigido",
+   "gravidade_atual": 0,
+   "evidencia": "shots/08_b_chart_7dias.png",
+   "observacao": "O menor valor agora é tracejado roxo, e o limite de hipoglicemia é uma linha vermelha contínua. Dá para distinguir mesmo com os valores de B perto de 70."
+  },
+  {
+   "id": "R4",
+   "situacao": "persiste",
+   "gravidade_atual": 1,
+   "evidencia": "shots/06_b_hipo_toast.png",
+   "observacao": "Continuam 'Glicose registrada. Atenção: hipoglicemia grave' com ícone de erro, fixo no topo e cobrindo o cabeçalho e o avatar, fechado por um X de 20 px chamado 'Close toast'. Os alertas não somem sozinhos e se acumulam: depois de três registros fora da meta ficaram três empilhados (12_hipo40.png)."
+  },
+  {
+   "id": "R5",
+   "situacao": "persiste",
+   "gravidade_atual": 1,
+   "evidencia": "shots/15_hipo200.png",
+   "observacao": "Com Hipoglicemia = 200, o erro continua falando do limite de hiperglicemia em jejum. Nenhum campo é destacado (sem aria-invalid), o foco não vai ao campo e os inputs não têm min/max."
+  },
+  {
+   "id": "A3-2",
+   "situacao": "persiste",
+   "gravidade_atual": 1,
+   "evidencia": "shots/08_b_recent.png",
+   "observacao": "O Início continua com a caixa de rolagem interna, e o Histórico completo continua sem filtro por tipo e por data específica."
+  },
+  {
+   "id": "A3-4",
+   "situacao": "corrigido",
+   "gravidade_atual": 0,
+   "evidencia": "shots/28_m_home_4pac.png",
+   "observacao": "O card agora mostra todos os tipos de episódio ('1 hipoglicemia (1 grave), 3 hiperglicemias'), a última medição com data/hora e cores diferentes para hipo e hiper."
+  },
+  {
+   "id": "A3-5",
+   "situacao": "persiste",
+   "gravidade_atual": 2,
+   "evidencia": "shots/25_m_home_after.png",
+   "observacao": "Continuam sem busca, ordenação por gravidade e filtro. A ordem segue as mensagens não lidas, e a barra inferior cobre o título 'Vincular paciente' durante a rolagem."
+  },
+  {
+   "id": "A3-6",
+   "situacao": "persiste",
+   "gravidade_atual": 2,
+   "evidencia": "shots/17_excluir_dlg.png",
+   "observacao": "Os registros continuam sem edição. O diálogo agora explica a consequência ('O registro some do histórico, do gráfico e da estimativa de HbA1c'), mas ainda não diz qual registro (valor/data). As anotações continuam sem editar/excluir."
+  },
+  {
+   "id": "A3-8",
+   "situacao": "persiste",
+   "gravidade_atual": 2,
+   "evidencia": "shots/13_novo_perfil_full.png",
+   "observacao": "Os seletores continuam abaixo do conteúdo e cobertos pela barra na rolagem, com a opção ativa esmaecida (opacity 0,5)."
+  },
+  {
+   "id": "A3-9",
+   "situacao": "corrigido",
+   "gravidade_atual": 0,
+   "evidencia": "shots/14_codigo_invalido.png",
+   "observacao": "O código de convite inválido agora permanece no campo. O e-mail continua mantido depois de erro no login (29_login_erro.png)."
+  },
+  {
+   "id": "A3-10",
+   "situacao": "corrigido",
+   "gravidade_atual": 0,
+   "evidencia": "shots/18_refeicao.png",
+   "observacao": "O horário da refeição agora tem 'Agora' (padrão) e 'Outro horário', como na glicose."
+  },
+  {
+   "id": "A3-11",
+   "situacao": "parcial",
+   "gravidade_atual": 2,
+   "evidencia": "shots/18_refeicao.png",
+   "observacao": "O nome agora usa o exemplo 'Ex.: almoço (ou escolha uma já registrada)', mas cortado. Carboidratos continua obrigatório ('Please fill out this field'), sem ajuda nem opção 'não sei'."
+  },
+  {
+   "id": "A3-12",
+   "situacao": "parcial",
+   "gravidade_atual": 1,
+   "evidencia": "shots/17_sino_fechado.png",
+   "observacao": "A mensagem motivacional não contradiz mais o alerta. O ponto vermelho continua sem contador e não apaga depois de abrir e fechar as notificações."
+  },
+  {
+   "id": "A3-13",
+   "situacao": "persiste",
+   "gravidade_atual": 1,
+   "evidencia": "shots/20_pdf-1.png",
+   "observacao": "A confirmação 'Relatório baixado: relatorio-vitta-30-dias-2026-12-15.pdf' continua (20_pos_download.png). O PDF continua sem resumo e sem gráfico."
+  },
+  {
+   "id": "A3-14",
+   "situacao": "corrigido",
+   "gravidade_atual": 0,
+   "evidencia": "shots/07_a_chart_30dias.png",
+   "observacao": "O tooltip ao tocar continua. A faixa agora tem legenda, o vermelho não tem mais dois significados (menor valor em roxo) e o eixo Y é regular (40/80/120/160/200)."
+  },
+  {
+   "id": "A3-15",
+   "situacao": "persiste",
+   "gravidade_atual": 2,
+   "evidencia": "shots/24_m_pacC_full.png",
+   "observacao": "A tela do paciente na visão da médica continua sem tipo de diabetes, idade e limites de alerta configurados."
+  },
+  {
+   "id": "A3-16",
+   "situacao": "persiste",
+   "gravidade_atual": 2,
+   "evidencia": "shots/15_hipo20.png",
+   "observacao": "Os requisitos continuam sem aviso prévio (8 caracteres, faixa 10–600) e aparecem em balões nativos. 'Os limites devem ser números inteiros entre 50 e 500 mg/dL.' continua sem indicar o campo."
+  },
+  {
+   "id": "A3-17",
+   "situacao": "persiste",
+   "gravidade_atual": 1,
+   "evidencia": "shots/26_m_pendentes.png",
+   "observacao": "Continuam sem compartilhar e sem data de criação nos códigos pendentes."
+  },
+  {
+   "id": "A3-18",
+   "situacao": "persiste",
+   "gravidade_atual": 1,
+   "evidencia": "shots/07_a_chart_30dias.png",
+   "observacao": "A legenda do gráfico continua com 12 px em #6B7280 (4,8:1), e as etiquetas Hipo/Hiperglicemia continuam com 12 px."
+  },
+  {
+   "id": "A3-21",
+   "situacao": "persiste",
+   "gravidade_atual": 1,
+   "evidencia": "shots/36_toast_sobre_dialogo.png",
+   "observacao": "O alerta de hipoglicemia continua fixo por cima do overlay do diálogo 'Excluir este registro?', sem escurecer, e por cima do cabeçalho."
+  },
+  {
+   "id": "R6",
+   "situacao": "corrigido",
+   "gravidade_atual": 0,
+   "evidencia": "shots/08_b_chart_7dias.png",
+   "observacao": "O eixo X de 7 dias agora mostra 'Seg 14', com espaçamento regular entre os dias."
+  },
+  {
+   "id": "R7",
+   "situacao": "parcial",
+   "gravidade_atual": 1,
+   "evidencia": "shots/17_sino.png",
+   "observacao": "A mensagem não diz mais 'Continue assim!' junto da hipoglicemia grave: ela fala de regularidade dos registros. A ordem dentro do mesmo minuto continua sem seguir o registro: a lista vem 250, 180, 181, 40, do mais antigo para o mais recente, enquanto nos outros dias vem do mais recente para o mais antigo."
+  },
+  {
+   "id": "R8",
+   "situacao": "persiste",
+   "gravidade_atual": 2,
+   "evidencia": "shots/06_b_hipo_final.png",
+   "observacao": "Paciente B registrou 50 mg/dL às 00:49 e a tela ficou aberta por 22 minutos: nenhum lembrete, diálogo ou notificação para medir de novo. Recarregar o Início depois disso também não mostrou nada."
+  },
+  {
+   "id": "A4-1",
+   "situacao": "corrigido",
+   "gravidade_atual": 0,
+   "evidencia": "shots/08_c_chart_7dias.png",
+   "observacao": "Para a paciente C, 139/141/149 em jejum agora ficam na faixa âmbar ('Aceitável só depois de comer'), fora do verde ('Meta em jejum: 70 a 130'), coerente com 'Hiperglicemia' na lista. A legenda explica as duas faixas."
+  },
+  {
+   "id": "A4-2",
+   "situacao": "corrigido",
+   "gravidade_atual": 0,
+   "evidencia": "shots/08_b_chart_7dias.png",
+   "observacao": "O menor valor agora é tracejado roxo e o limite de hipoglicemia é vermelho contínuo. Dá para distinguir na paciente B."
+  },
+  {
+   "id": "A4-3",
+   "situacao": "corrigido",
+   "gravidade_atual": 0,
+   "evidencia": "shots/08_b_chart_7dias.png",
+   "observacao": "'Seg 14' aparece, o eixo Y é regular (40/80/120/160/200) e o tooltip agora é uma tabela com o valor separado do rótulo. Cosmético: em 30 dias o último intervalo do eixo X é 10/12→15/12, contra 4 dias nos outros."
+  },
+  {
+   "id": "A4-4",
+   "situacao": "persiste",
+   "gravidade_atual": 2,
+   "evidencia": "shots/07_a_chart_7dias.png",
+   "observacao": "Continua sem resumo em texto da semana (média, quantas na meta, comparação com a semana anterior). A tendência depende de ler o gráfico e tocar nos pontos."
+  },
+  {
+   "id": "A4-5",
+   "situacao": "persiste",
+   "gravidade_atual": 2,
+   "evidencia": "shots/17_tap_registro.png",
+   "observacao": "Medições e refeições continuam sem edição, só a lixeira. As anotações clínicas continuam sem editar/excluir (25_m_nota.png)."
+  },
+  {
+   "id": "A4-6",
+   "situacao": "persiste",
+   "gravidade_atual": 2,
+   "evidencia": "shots/17_excluir_dlg.png",
+   "observacao": "A lixeira continua em cada item, inclusive no Início. A confirmação ('Excluir este registro? Essa ação não pode ser desfeita...') ainda não diz qual registro, e não há desfazer."
+  },
+  {
+   "id": "A4-7",
+   "situacao": "parcial",
+   "gravidade_atual": 1,
+   "evidencia": "shots/18_refeicao.png",
+   "observacao": "O horário agora vem como 'Agora' com 'Outro horário'. O placeholder de carboidratos ficou curto ('Ex.: 45'), mas agora o do nome aparece cortado ('...uma já regi')."
+  },
+  {
+   "id": "A4-8",
+   "situacao": "persiste",
+   "gravidade_atual": 2,
+   "evidencia": "shots/19_sugestao_escolhida.png",
+   "observacao": "Escolher 'Almoço (teste): arroz, feijão e frango' na lista de sugestões não preenche os carboidratos: o campo fica vazio."
+  },
+  {
+   "id": "A4-9",
+   "situacao": "persiste",
+   "gravidade_atual": 2,
+   "evidencia": "shots/12_hiper_toast.png",
+   "observacao": "O aviso de hiperglicemia continua em #DC7609 sobre #FFFCF0 (3,08:1) com 13 px. As etiquetas do histórico melhoraram (#8A4B00 sobre #FFF4E0), mas continuam com 12 px."
+  },
+  {
+   "id": "A4-10",
+   "situacao": "persiste",
+   "gravidade_atual": 2,
+   "evidencia": "shots/14_clinicos.png",
+   "observacao": "As abas continuam abaixo do formulário, com pontinhos, e a aba ativa continua esmaecida. Os limites continuam escondidos em 'Dados clínicos'."
+  },
+  {
+   "id": "A4-11",
+   "situacao": "persiste",
+   "gravidade_atual": 1,
+   "evidencia": "shots/17_sino_fechado.png",
+   "observacao": "O ponto vermelho continua aceso depois de abrir e fechar as notificações. Os alertas listados não levam ao registro: o único controle é 'Fechar'."
+  },
+  {
+   "id": "A4-12",
+   "situacao": "parcial",
+   "gravidade_atual": 2,
+   "evidencia": "shots/25_m_home_after.png",
+   "observacao": "Corrigido: a cor separa hipo (rosa/vermelho) e hiper (âmbar), e os cards trazem a última medição, a data e o número e a gravidade dos episódios. Continua: a ordem segue as mensagens não lidas (B foi para 2º depois da leitura) e não há busca, filtro nem ordenação."
+  },
+  {
+   "id": "A4-13",
+   "situacao": "corrigido",
+   "gravidade_atual": 0,
+   "evidencia": "shots/24_m_pacB.png",
+   "observacao": "Tocar no card de um paciente com mensagem nova agora abre a tela no topo (scrollY 0, sem #chat), com o botão '2 mensagens novas, Abrir chat'. É o mesmo comportamento dos demais pacientes."
+  },
+  {
+   "id": "A4-14",
+   "situacao": "parcial",
+   "gravidade_atual": 2,
+   "evidencia": "shots/24_m_pacC_full.png",
+   "observacao": "Há o atalho 'Abrir chat' quando existem mensagens novas. A página continua única e longa (HbA1c, gráfico, histórico, PDF, chat, anotações), sem atalhos para as outras seções e sem tipo de diabetes, idade nem limites."
+  },
+  {
+   "id": "A4-15",
+   "situacao": "persiste",
+   "gravidade_atual": 2,
+   "evidencia": "shots/20_pdf-1.png",
+   "observacao": "O PDF de 30 dias tem 7 páginas só com a lista dia a dia e a HbA1c. Continua sem resumo do período e sem gráfico."
+  },
+  {
+   "id": "A4-16",
+   "situacao": "persiste",
+   "gravidade_atual": 1,
+   "evidencia": "shots/16_hist_180.png",
+   "observacao": "Continua sem filtro por tipo, alerta ou contexto. Os períodos continuam diferentes: no histórico são 7 dias/30 dias/3 meses/Tudo, com padrão de 30 dias, e no gráfico e no relatório são Hoje/7/30/3 meses, com padrão de 7 dias."
+  },
+  {
+   "id": "A4-17",
+   "situacao": "corrigido",
+   "gravidade_atual": 0,
+   "evidencia": "shots/14_codigo_invalido.png",
+   "observacao": "O código digitado permanece no campo, e a mensagem orienta: 'Confira o código com seu médico ou peça um novo.' O código em minúsculas também é aceito (27_vinculado.png)."
+  },
+  {
+   "id": "A4-18",
+   "situacao": "persiste",
+   "gravidade_atual": 2,
+   "evidencia": "shots/11_pos_cad.png",
+   "observacao": "Continua sem ajuda geral nem primeiros passos. A conta nova cai num Início com o gráfico de 7 dias vazio e a frase sobre HbA1c. Vincular-se ao médico só é sugerido ao abrir o Chat (27_novo_chat_semvinculo.png)."
+  },
+  {
+   "id": "A4-19",
+   "situacao": "persiste",
+   "gravidade_atual": 1,
+   "evidencia": "shots/06_b_hipo_toast.png",
+   "observacao": "Continuam os termos 'hemoglobina glicada', 'HbA1c', 'pós-prandial' e 'Hiper/Hipoglicemia' sem explicação. O título 'hemoglobina glicada' continua verde quando o valor (4,2%) está em laranja."
+  },
+  {
+   "id": "A4-20",
+   "situacao": "persiste",
+   "gravidade_atual": 1,
+   "evidencia": "shots/01_login.png",
+   "observacao": "Login, cadastro, alterar senha e redefinir senha continuam sem opção de mostrar a senha."
+  },
+  {
+   "id": "A4-21",
+   "situacao": "persiste",
+   "gravidade_atual": 1,
+   "evidencia": "shots/04_semcontexto.png",
+   "observacao": "'Selecione o contexto da medição.' continua aparecendo perto do botão, longe do campo, sem destaque (sem aria-invalid) e sem foco (activeElement = body)."
+  },
+  {
+   "id": "A4-22",
+   "situacao": "corrigido",
+   "gravidade_atual": 0,
+   "evidencia": "shots/23_medica_home_full.png",
+   "observacao": "O nome do paciente e o status agora ficam em uma linha cada. O selo de mensagens ficou numa linha própria."
+  }
+ ],
+ "novos": [
+  {
+   "id": "R9",
+   "telas": "Nova glicose (alerta), Início/Histórico (etiqueta), Notificações; Perfil > Limites; legenda do gráfico",
+   "heuristica": "H4",
+   "descricao": "Na conta nova (limites padrão), uma glicose de exatamente 180 mg/dL 'Depois de comer' gera o alerta 'Glicose acima do limite (hiperglicemia)' e recebe a etiqueta 'Hiperglicemia' no histórico e no sino. Só que o Perfil define o limite como 'Hiperglicemia pós-prandial (acima de, mg/dL) = 180', e a legenda do gráfico diz 'Aceitável só depois de comer: até 180 mg/dL'. Em jejum a regra é outra: 130 mg/dL (o limite) não é marcado (paciente C, 10/12). O paciente recebe um alerta de saúde para um valor que o próprio sistema chama de aceitável.",
+   "gravidade": 2,
+   "evidencia": "shots/16_hist_180.png"
+  },
+  {
+   "id": "R10",
+   "telas": "Gráfico de glicemia (Início do paciente e tela do paciente na visão da médica)",
+   "heuristica": "H4",
+   "descricao": "A mesma série tem nomes diferentes: a legenda diz 'Média de cada dia', o tooltip diz 'Glicemia (mg/dL)' e, na conta sem dados, a legenda diz 'Cada medição do dia'. Em '3 meses', os pontos são semanais (17/09, ... 19/11, 26/11), mas a legenda continua 'Média de cada dia'.",
+   "gravidade": 1,
+   "evidencia": "shots/07_a_chart_3meses.png"
+  },
+  {
+   "id": "R11",
+   "telas": "Histórico completo (paciente)",
+   "heuristica": "H1",
+   "descricao": "Na tela Histórico completo, nenhum item da barra inferior fica destacado: a 'você está aqui' some. Nas outras telas o item ativo é azul.",
+   "gravidade": 1,
+   "evidencia": "shots/16_hist_180.png"
+  },
+  {
+   "id": "R12",
+   "telas": "Notificações (sino) do paciente",
+   "heuristica": "H4",
+   "descricao": "O sino lista '2 alertas de glicose nos últimos 7 dias', incluindo um de 08/12 (paciente A), enquanto o gráfico '7 dias' vai de Qua 09 a Ter 15. As duas janelas de '7 dias' não coincidem.",
+   "gravidade": 1,
+   "evidencia": "shots/33_sino_a.png"
+  }
+ ],
+ "tarefas": [
+  {
+   "tarefa": "T1-jejum",
+   "passos": 5,
+   "detalhe": [
+    "Início: tocar 'Nova glicose'",
+    "digitar o valor (horário 'Agora' já vem selecionado)",
+    "tocar em 'Contexto'",
+    "escolher 'Jejum'",
+    "tocar 'Inserir glicose' (toast 'Glicose registrada')"
+   ],
+   "concluida": true
+  },
+  {
+   "tarefa": "T1-outro-contexto-com-horario",
+   "passos": 7,
+   "detalhe": [
+    "tocar 'Nova glicose'",
+    "digitar o valor",
+    "tocar 'Outro horário' (o campo já vem com a data/hora atual)",
+    "ajustar data/hora no seletor",
+    "tocar em 'Contexto'",
+    "escolher 'Outro' ou 'Depois de comer'",
+    "tocar 'Inserir glicose'"
+   ],
+   "concluida": true
+  },
+  {
+   "tarefa": "T2",
+   "passos": 2,
+   "detalhe": [
+    "Início: rolar até 'Glicemia nos últimos 7 dias' (7 dias já é o padrão; a barra inferior cobre o topo do gráfico)",
+    "tocar num ponto para ver média/menor/maior do dia; não há resumo em texto da semana"
+   ],
+   "concluida": true
+  },
+  {
+   "tarefa": "T3",
+   "passos": 3,
+   "detalhe": [
+    "tocar 'Relatórios' na barra",
+    "escolher o período (7 dias é o padrão; opcional)",
+    "tocar 'Baixar relatório' (aparece 'Relatório baixado: relatorio-vitta-30-dias-2026-12-15.pdf')"
+   ],
+   "concluida": true
+  },
+  {
+   "tarefa": "T4",
+   "passos": 2,
+   "detalhe": [
+    "Painel: o card da paciente B aparece em vermelho com 'Últimos 7 dias: 5 hipoglicemias (1 grave)' e a última medição; tocar no card",
+    "rolar até 'Histórico recente' ou tocar 'Ver histórico completo' (+1)"
+   ],
+   "concluida": true
+  }
+ ],
+ "quick_diagnostic": [
+  {
+   "pergunta": "Can I tell what site/page this is immediately?",
+   "resposta": "Parcial",
+   "detalhe": "Logo e h1 na maioria das telas (o Início ganhou h1), mas o <title> é sempre 'Vitta', o Chat não tem título e o Histórico completo não destaca nenhum item da barra (R11, N4)."
+  },
+  {
+   "pergunta": "Is the main action obvious?",
+   "resposta": "Sim",
+   "detalhe": "'Nova glicose' e 'Nova refeição' em destaque no Início. A médica vê os cards coloridos por gravidade."
+  },
+  {
+   "pergunta": "Is the navigation clear?",
+   "resposta": "Parcial",
+   "detalhe": "Barra inferior com rótulos, mas as abas do Perfil ficam abaixo do formulário e a ativa parece desabilitada (U13/A4-10). A barra flutuante cobre conteúdo durante a rolagem (U12)."
+  },
+  {
+   "pergunta": "Can I find the search?",
+   "resposta": "Não",
+   "detalhe": "Não há busca nem filtro na lista de pacientes da médica (A3-5/A4-12), e o histórico filtra só por período (A4-16)."
+  },
+  {
+   "pergunta": "Does the system show what's happening?",
+   "resposta": "Parcial",
+   "detalhe": "Há toast ao registrar, mensagem ao baixar o PDF e estado de vínculo. Salvar perfil e limites e excluir registro não confirmam nada (U6). O ponto do sino nunca apaga (A4-11). Não há lembrete depois da hipoglicemia (R8)."
+  },
+  {
+   "pergunta": "Are error messages helpful?",
+   "resposta": "Parcial",
+   "detalhe": "O código inválido agora orienta e mantém o texto. A faixa 10–600 e a regra de 8 caracteres só aparecem em balões nativos (U4). O erro de limites aponta o campo errado (R5) ou nenhum campo (A3-16). O erro de contexto fica longe do campo (A4-21)."
+  },
+  {
+   "pergunta": "Can users undo or go back?",
+   "resposta": "Parcial",
+   "detalhe": "Há 'Cancelar', 'Fechar', '← Início' e confirmação para excluir e desvincular. Não há edição de registros nem de anotações, nem desfazer (U8/A4-5/U24)."
+  },
+  {
+   "pergunta": "Does it work without hover?",
+   "resposta": "Sim",
+   "detalhe": "O tooltip do gráfico abre com toque, e as ajudas '?' abrem por toque."
+  },
+  {
+   "pergunta": "Are all interactive elements labeled?",
+   "resposta": "Parcial",
+   "detalhe": "Ícones principais com rótulo. O X dos alertas se chama 'Close toast' (U18), o campo do chat não tem label e o SVG do gráfico é focável sem nome (N5)."
+  },
+  {
+   "pergunta": "Does anything make me stop and think 'huh?'",
+   "resposta": "Sim (falha)",
+   "detalhe": "180 pós-prandial marcado como hiperglicemia embora a legenda diga 'até 180' (R9). Em 'Hoje', cinco rótulos '00:53' igualmente espaçados (U32). O sino conta 7 dias diferente do gráfico (R12)."
+  }
+ ],
+ "nota_0a10": {
+  "nota": 6,
+  "justificativa": "Os dois problemas graves (3) da rodada 4 foram resolvidos: a faixa do gráfico contradizia a lista (A4-1/R2) e os cards da médica eram rosa e sem informação (A4-12, agora parcial grav. 2). Também foram corrigidos o código de convite, o horário da refeição, as cores hipo/hiper, a linha de menor valor, o eixo X e a abertura da tela do paciente. Não resta problema grave (3) nem catástrofe. Pelo Quick Diagnostic, duas linhas falham (busca e 'huh?') e seis são parciais, todas com gravidade máxima 2, e restam cerca de 25 itens de gravidade 2 sem correção: sem edição/desfazer, sem lembrete depois da hipoglicemia, PDF sem resumo, painel da médica sem busca/ordenação, abas do Perfil abaixo do formulário, alvos de toque pequenos, contraste do alerta de hiperglicemia e falta de primeiros passos. Há ainda um problema novo de coerência no limite de 180 (R9). Contando cada falha como 1 ponto a menos e cada parcial como meio ponto (cerca de 5 pontos a menos), o resultado fica entre 5 e 6. Fica 6, na faixa 6–8 do guia (sem gravidade 3+, várias linhas falhando), porque as tarefas centrais T1–T4 são concluídas em 2 a 7 passos sem bloqueio. Para chegar a 10: edição/desfazer de registros, lembrete de remedição, resumo em texto e no PDF, busca/ordenação por gravidade para a médica, abas no topo do Perfil, alvos ≥44 px, mensagens de erro junto ao campo e regra de limite coerente (> ou ≥) em todo o sistema."
+ }
+}

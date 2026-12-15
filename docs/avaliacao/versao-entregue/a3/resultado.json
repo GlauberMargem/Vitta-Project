@@ -1,0 +1,254 @@
+{
+ "avaliador": "A3",
+ "problemas": [
+  {
+   "id": "A3-1",
+   "telas": "Início (gráfico), Relatórios, tela do paciente na visão do médico",
+   "heuristica": "H2",
+   "descricao": "O período 'Semana' é a semana do calendário (seg a dom), não os últimos 7 dias. Na terça às 00h o gráfico semanal da paciente A, que tem 90 dias de dados, mostrou só um ponto (segunda), e o PDF 'Semana' trouxe só 2 dias. Já 'Mês' traz os últimos 30 dias (16/11 a 15/12), um critério diferente. Nenhuma das telas mostra as datas do período.",
+   "gravidade": 3,
+   "recomendacao": "Usar 'Últimos 7 dias' / 'Últimos 30 dias' com o mesmo critério em todos os períodos e mostrar o intervalo de datas no gráfico e no PDF.",
+   "evidencia": "/root/eval_a3/shots/11_grafico_semana.png"
+  },
+  {
+   "id": "A3-2",
+   "telas": "Início (Histórico recente), tela do paciente na visão do médico",
+   "heuristica": "H7",
+   "descricao": "O histórico mostra só os 10 registros mais recentes, dentro de uma caixa com rolagem interna (320 px visíveis de 748). Não existe tela de histórico completo, nem filtro por data ou por tipo. Para ver uma medição de semanas atrás, o paciente ou o médico precisa baixar o PDF.",
+   "gravidade": 3,
+   "recomendacao": "Criar uma tela 'Histórico' com paginação ou rolagem infinita e filtros por período, tipo (glicose/refeição) e alerta, com link 'Ver tudo' no cartão.",
+   "evidencia": "/root/eval_a3/shots/10c_pa_dash_scroll2.png"
+  },
+  {
+   "id": "A3-3",
+   "telas": "Painel do médico",
+   "heuristica": "H1",
+   "descricao": "O painel não indica mensagens novas dos pacientes: a paciente B enviou mensagem e nada mudou no cartão dela. O perfil médico não tem aba Chat nem sino de notificações, então a médica só descobre mensagens abrindo paciente por paciente.",
+   "gravidade": 3,
+   "recomendacao": "Mostrar no cartão do paciente um indicador de mensagens não lidas e criar uma aba ou caixa de entrada de mensagens para o médico.",
+   "evidencia": "/root/eval_a3/shots/40_med_painel.png"
+  },
+  {
+   "id": "A3-4",
+   "telas": "Painel do médico",
+   "heuristica": "H1",
+   "descricao": "O cartão mostra só um status por paciente: a paciente A teve hipoglicemia (55) e hiperglicemia (185) na semana e aparece apenas 'Hipoglicemia (últimos 7 dias)'. Todos os cartões têm o mesmo fundo rosa, seja hipo ou hiper, e não mostram o último valor nem a data da última medição.",
+   "gravidade": 2,
+   "recomendacao": "Exibir contagem de hipo e de hiper separadamente, com cores e ícones distintos, além do último valor e da data.",
+   "evidencia": "/root/eval_a3/shots/40_med_painel.png"
+  },
+  {
+   "id": "A3-5",
+   "telas": "Painel do médico",
+   "heuristica": "H8",
+   "descricao": "A área de convite ocupa a parte de cima da tela e a lista de pacientes, que é o que o médico mais usa, fica abaixo da dobra no celular, encoberta pelo menu inferior. Não há busca, ordenação por gravidade nem filtro, o que pesa com muitos pacientes.",
+   "gravidade": 2,
+   "recomendacao": "Colocar a lista de pacientes no topo, ordenada por gravidade, com busca; mover 'Vincular paciente' para um botão secundário.",
+   "evidencia": "/root/eval_a3/shots/40b_med_painel_vp.png"
+  },
+  {
+   "id": "A3-6",
+   "telas": "Início (histórico), tela do paciente (anotações clínicas)",
+   "heuristica": "H3",
+   "descricao": "Registros de glicose e de refeição não podem ser editados, só excluídos; para corrigir um valor digitado errado é preciso excluir e registrar de novo. O diálogo de exclusão não diz qual registro será apagado (valor/data). As anotações clínicas do médico não têm opção de editar nem de excluir.",
+   "gravidade": 2,
+   "recomendacao": "Permitir editar registros e anotações; mostrar no diálogo de exclusão o valor, o contexto e o horário do registro; oferecer 'Desfazer' após excluir.",
+   "evidencia": "/root/eval_a3/shots/17_excluir_confirm.png"
+  },
+  {
+   "id": "A3-7",
+   "telas": "Perfil (vínculo com médico)",
+   "heuristica": "H4",
+   "descricao": "O botão destrutivo 'Revogar vínculo' é verde, a mesma cor de ações positivas como 'Nova refeição' e 'Finalizar cadastro'. Além disso, o rótulo usa 'Revogar' e o diálogo usa 'Desvincular', termo mais claro, gerando inconsistência.",
+   "gravidade": 2,
+   "recomendacao": "Usar estilo de perigo (vermelho/contorno) e o rótulo 'Desvincular do médico', igual ao diálogo.",
+   "evidencia": "/root/eval_a3/shots/20_pa_perfil.png"
+  },
+  {
+   "id": "A3-8",
+   "telas": "Perfil (paciente e médico)",
+   "heuristica": "H6",
+   "descricao": "Os botões que alternam 'Dados pessoais' e 'Dados clínicos' ficam abaixo do conteúdo, parcialmente atrás do menu inferior. A opção ativa aparece esmaecida, como se estivesse desabilitada. Os limites de alerta ficam escondidos na segunda aba, sem indicação no topo.",
+   "gravidade": 2,
+   "recomendacao": "Mover as abas para o topo, logo abaixo do título, com destaque claro da aba ativa.",
+   "evidencia": "/root/eval_a3/shots/24_perfil_abas.png"
+  },
+  {
+   "id": "A3-9",
+   "telas": "Login, Perfil (código de convite)",
+   "heuristica": "H5",
+   "descricao": "Após um erro, o formulário apaga o que foi digitado: no login, e-mail e senha errados limpam os dois campos; um código de convite inválido também é apagado. O usuário precisa redigitar tudo.",
+   "gravidade": 2,
+   "recomendacao": "Manter os valores digitados (pelo menos o e-mail e o código) e destacar o campo com erro.",
+   "evidencia": "/root/eval_a3/shots/02c_login_senha_errada.png"
+  },
+  {
+   "id": "A3-10",
+   "telas": "Nova refeição",
+   "heuristica": "H4",
+   "descricao": "O horário da refeição começa vazio e exige o seletor de data e hora. O formulário de glicose tem os botões 'Agora' e 'Outro horário', mas o de refeição não segue o mesmo padrão, o que aumenta os passos no caso mais comum.",
+   "gravidade": 2,
+   "recomendacao": "Repetir o padrão 'Agora / Outro horário' no formulário de refeição, com 'Agora' pré-selecionado.",
+   "evidencia": "/root/eval_a3/shots/18_nova_refeicao.png"
+  },
+  {
+   "id": "A3-11",
+   "telas": "Nova refeição",
+   "heuristica": "H10",
+   "descricao": "O campo 'Carboidratos (g)' é obrigatório e não tem ajuda, exemplos ou opção 'não sei', o que é difícil para pacientes com baixo letramento. O campo do nome tem o rótulo 'Buscar refeição já registrada', sugerindo que só dá para escolher refeições antigas. Refeição salva sem nome aparece apenas como 'Refeição'.",
+   "gravidade": 2,
+   "recomendacao": "Tornar carboidratos opcional ou oferecer estimativas por porções comuns e um ícone de ajuda; trocar o rótulo para 'O que você comeu?' com sugestões das refeições anteriores.",
+   "evidencia": "/root/eval_a3/shots/19d_refeicao_sem_nome.png"
+  },
+  {
+   "id": "A3-12",
+   "telas": "Notificações (sino)",
+   "heuristica": "H1",
+   "descricao": "O sino não tem contador e só mostra uma mensagem motivacional sem data ('Você registrou sua glicose todos os dias essa semana', exibida na terça às 00h). As hipo e hiperglicemias que acabaram de ser registradas não aparecem nas notificações.",
+   "gravidade": 2,
+   "recomendacao": "Listar alertas de hipo/hiper e mensagens do médico com data e hora, e mostrar um contador de não lidas no sino.",
+   "evidencia": "/root/eval_a3/shots/23_pa_notificacoes.png"
+  },
+  {
+   "id": "A3-13",
+   "telas": "Relatórios (paciente e médico)",
+   "heuristica": "H1",
+   "descricao": "Ao tocar em 'Baixar relatório', a tela não muda (sem 'gerando…' nem 'relatório baixado'). O PDF informa o período só como 'Semana', sem datas. Ele não traz resumo (média, tempo no alvo, gráfico), e o arquivo tem nome em inglês ('relatorio-vitta-weekly.pdf'). Não há opção de 3 meses, que existe no gráfico e é o período da HbA1c.",
+   "gravidade": 2,
+   "recomendacao": "Mostrar carregamento e confirmação; incluir no PDF o intervalo de datas, o resumo estatístico e o gráfico; nomear o arquivo em português com as datas; oferecer 3 meses ou período personalizado.",
+   "evidencia": "/root/eval_a3/shots/28_pdf-1.png"
+  },
+  {
+   "id": "A3-14",
+   "telas": "Início (gráfico)",
+   "heuristica": "H6",
+   "descricao": "Tocar num ponto do gráfico não mostra o valor nem a data, só um contorno de foco. A faixa verde (alvo) não aparece na legenda, e o vermelho indica tanto o menor valor quanto o limite de hipoglicemia. Depois de um registro de 185, o eixo Y passou a ter marcas irregulares (40, 85, 130, 175, 205).",
+   "gravidade": 2,
+   "recomendacao": "Mostrar tooltip com valor, data e contexto ao tocar; incluir a faixa-alvo na legenda; usar cores distintas e marcas redondas no eixo.",
+   "evidencia": "/root/eval_a3/shots/11_grafico_tap.png"
+  },
+  {
+   "id": "A3-15",
+   "telas": "Tela do paciente na visão do médico",
+   "heuristica": "H6",
+   "descricao": "Ao abrir um paciente, o médico não vê tipo de diabetes, idade nem os limites de alerta configurados pelo paciente. É preciso lembrar ou perguntar esses dados para interpretar as marcações de hipo/hiper.",
+   "gravidade": 2,
+   "recomendacao": "Exibir no topo um cabeçalho com tipo de diabetes, idade e limites em uso.",
+   "evidencia": "/root/eval_a3/shots/41_med_paciente_c.png"
+  },
+  {
+   "id": "A3-16",
+   "telas": "Cadastro, Nova glicose, Limites de alerta",
+   "heuristica": "H5",
+   "descricao": "Os requisitos (senha de no mínimo 8 caracteres, glicose entre 10 e 600) não são informados antes. A validação aparece só em balões nativos do navegador, que somem e não ficam junto ao campo. Nos limites de alerta, a mensagem 'devem ser números inteiros entre 50 e 500' não indica qual campo está errado.",
+   "gravidade": 2,
+   "recomendacao": "Mostrar os requisitos como texto de ajuda sob o campo e as mensagens de erro inline, persistentes, no campo correspondente.",
+   "evidencia": "/root/eval_a3/shots/05b_cad_senhas.png"
+  },
+  {
+   "id": "A3-17",
+   "telas": "Painel do médico (convites)",
+   "heuristica": "H7",
+   "descricao": "O código de convite gerado não tem botão de copiar nem de compartilhar (WhatsApp/e-mail), e não informa a validade. Os códigos pendentes não mostram data de criação.",
+   "gravidade": 2,
+   "recomendacao": "Adicionar 'Copiar' e 'Compartilhar', mostrar a validade e a data de geração.",
+   "evidencia": "/root/eval_a3/shots/44_convite_gerado.png"
+  },
+  {
+   "id": "A3-18",
+   "telas": "Início, Histórico, legendas",
+   "heuristica": "H8",
+   "descricao": "Textos secundários importantes, como a legenda do gráfico e a data/hora dos registros, têm 12 px em cinza (#6B7280, contraste 4,8:1). É pequeno para o público idoso.",
+   "gravidade": 2,
+   "recomendacao": "Usar no mínimo 14–16 px para datas e legendas e aumentar o contraste.",
+   "evidencia": "/root/eval_a3/shots/10b_pa_dash_scroll.png"
+  },
+  {
+   "id": "A3-19",
+   "telas": "Início, Login, Cadastro, Perfil",
+   "heuristica": "H2",
+   "descricao": "Detalhes de idioma e formato: HbA1c '6.2%' com ponto decimal; botão 'Login' em inglês; 'Dr(a). Dra. Teste' com título duplicado; crédito 'Work illustrations by Storyset' em inglês no cadastro.",
+   "gravidade": 1,
+   "recomendacao": "Usar vírgula decimal (6,2%), 'Entrar', exibir o título só uma vez e traduzir o crédito.",
+   "evidencia": "/root/eval_a3/shots/10_pa_dash_viewport.png"
+  },
+  {
+   "id": "A3-20",
+   "telas": "Chat do paciente",
+   "heuristica": "H4",
+   "descricao": "O Chat é uma aba principal, mas a tela tem um link de voltar '← Perfil'. Sem vínculo, a tela diz 'Vincule-se pela tela de Perfil' sem link para lá.",
+   "gravidade": 1,
+   "recomendacao": "Remover o voltar para Perfil (ou levar ao Início) e transformar a orientação em botão 'Vincular a um médico'.",
+   "evidencia": "/root/eval_a3/shots/22_pa_chat.png"
+  },
+  {
+   "id": "A3-21",
+   "telas": "Início (alertas após registro)",
+   "heuristica": "H8",
+   "descricao": "O aviso de hipo/hiperglicemia fica fixo até ser fechado: cobre o cabeçalho (sino e avatar) e continua por cima de outros diálogos, como o de exclusão.",
+   "gravidade": 1,
+   "recomendacao": "Posicionar o alerta dentro do conteúdo (ex.: cartão no topo do Início) ou fechá-lo ao abrir outro diálogo.",
+   "evidencia": "/root/eval_a3/shots/17_excluir_confirm.png"
+  }
+ ],
+ "tarefas": [
+  {
+   "tarefa": "T1-jejum",
+   "passos": 7,
+   "detalhe": [
+    "Tocar 'Nova glicose' no Início",
+    "Digitar o valor (98)",
+    "Tocar 'Outro horário'",
+    "Informar data e hora no seletor",
+    "Abrir o campo 'Contexto'",
+    "Escolher 'Jejum'",
+    "Tocar 'Inserir glicose'"
+   ],
+   "concluida": true,
+   "obs": "Aviso 'Glicose registrada' e registro no topo do histórico com a hora informada (14/12, 07:30). Se a hora for 'Agora' (padrão), são 5 passos. O seletor nativo de data e hora pode exigir mais toques."
+  },
+  {
+   "tarefa": "T1-outro-contexto",
+   "passos": 5,
+   "detalhe": [
+    "Tocar 'Nova glicose'",
+    "Digitar o valor (185)",
+    "Abrir 'Contexto'",
+    "Escolher 'Depois de comer' (hora: 'Agora', já selecionada)",
+    "Tocar 'Inserir glicose'"
+   ],
+   "concluida": true,
+   "obs": "Vincular a uma refeição (opcional) acrescenta 2 passos (7 no total). Apareceu o aviso de hiperglicemia com orientação. Também foi testado o contexto 'Outro' com 55 mg/dL (aviso de hipoglicemia)."
+  },
+  {
+   "tarefa": "T2",
+   "passos": 1,
+   "detalhe": [
+    "Rolar o Início até 'Glicemia ao longo da semana' (a aba 'Semana' já vem selecionada)"
+   ],
+   "concluida": true,
+   "obs": "Chega-se ao gráfico em 1 passo, mas 'Semana' é a semana do calendário: na terça só aparecia o ponto de segunda, e a tendência não pôde ser lida. Para ver tendência, foi preciso tocar em 'Mês' ou '3 meses' (+1 passo). Tocar nos pontos não mostra valores."
+  },
+  {
+   "tarefa": "T3",
+   "passos": 2,
+   "detalhe": [
+    "Tocar 'Relatórios' no menu inferior",
+    "Tocar 'Baixar relatório' (período 'Semana' já selecionado; trocar o período é +1 passo)"
+   ],
+   "concluida": true,
+   "obs": "O PDF foi baixado ('relatorio-vitta-weekly.pdf'), mas a tela não deu nenhum retorno. O PDF não informa as datas do período nem traz resumo ou gráfico."
+  },
+  {
+   "tarefa": "T4",
+   "passos": 3,
+   "detalhe": [
+    "Rolar o painel até 'Pacientes vinculados' (lista abaixo da dobra)",
+    "Identificar e tocar o cartão 'Paciente de Teste C' (Hiperglicemia, últimos 7 dias)",
+    "Rolar a tela do paciente até 'Histórico recente'"
+   ],
+   "concluida": true,
+   "obs": "O histórico mostra só os 10 últimos registros e não há histórico completo. Todos os cartões são rosa, sem distinção visual entre hipo e hiper. Os cartões indicam só um tipo de alerta."
+  }
+ ]
+}

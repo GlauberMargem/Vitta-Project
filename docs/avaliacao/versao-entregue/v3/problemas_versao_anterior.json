@@ -1,0 +1,247 @@
+[
+ {
+  "id": "U2",
+  "heuristica": "H5",
+  "gravidade_na_versao_anterior": 3,
+  "descricao": "Cadastro: senhas divergentes só detectadas ao finalizar a etapa 2, com dados apagados",
+  "observacao_do_verificador": "Reproduzido nas duas versões: a divergência passa da etapa 1, o erro só aparece ao finalizar a etapa 2 e TODO o formulário é apagado (nome, e-mail, senhas, perfil, data, tipo e, na final, também o consentimento). O relato B está correto; o de A ('só os campos da etapa 2') subestima a perda. É um problema de H5 (validar na etapa 1), agravado por H9."
+ },
+ {
+  "id": "U3",
+  "heuristica": "H9",
+  "gravidade_na_versao_anterior": 2,
+  "descricao": "Campos apagados após erro (nova glicose sem contexto, código de vínculo inválido)",
+  "observacao_do_verificador": "Confirmado: em Nova Glicose o valor some quando falta o contexto, e no vínculo o código some após 'Código inválido ou já utilizado'. O caso do cadastro é o mesmo de U2 e não deve ser contado duas vezes. O que sobra (1 campo numérico ou um código de 8 caracteres) causa retrabalho, mas não falha da tarefa: baixo de 3 para 2."
+ },
+ {
+  "id": "U4",
+  "heuristica": "H5",
+  "gravidade_na_versao_anterior": 2,
+  "descricao": "Regras dos campos não informadas antes (senha mínima, faixa de glicose)",
+  "observacao_do_verificador": "Confirmado: o cadastro não informa o mínimo de 8 caracteres e a glicose não informa a faixa de 10 a 600 mg/dL. Os dois só aparecem no balão nativo (minlength=8, max=600); na final, só a tela de redefinição informa a regra. O balão em inglês vem do Chromium headless usado no teste: num navegador em pt-BR ele sai em português, então não deve ser atribuído ao sistema."
+ },
+ {
+  "id": "U5",
+  "heuristica": "H6",
+  "gravidade_na_versao_anterior": 3,
+  "descricao": "Botões de ação e barra de navegação só com ícones, sem rótulo",
+  "observacao_do_verificador": "Confirmado: '+' e talheres (as ações principais) e os 3 ícones da barra inferior (4 na final, com o Chat; 2 na visão da médica) não têm texto visível, só aria-label. Isso afeta a tarefa mais frequente (registrar glicose) de um público idoso e com baixo letramento, em toda sessão."
+ },
+ {
+  "id": "U6",
+  "heuristica": "H1",
+  "gravidade_na_versao_anterior": 1,
+  "descricao": "Sem confirmação após salvar (glicose, refeição, perfil, limites)",
+  "observacao_do_verificador": "Inicial: nenhuma confirmação ao salvar glicose, refeição, perfil ou limites (os dados persistem, verificado após recarregar). Final: glicose e refeição mostram toast ('Glicose registrada', 'Refeição registrada'), mas perfil e limites continuam silenciosos. Como essas são ações raras, a final cai para 1. A divergência de iniciais 'PB'/'PX' não se reproduziu com o nome testado."
+ },
+ {
+  "id": "U8",
+  "heuristica": "H3",
+  "gravidade_na_versao_anterior": 2,
+  "descricao": "Registros sem edição nem exclusão",
+  "observacao_do_verificador": "Inicial: tocar no item não faz nada e não há como excluir nem editar; um 35 mg/dL digitado por engano contamina a HbA1c e os gráficos. Final: há lixeira com confirmação ('não pode ser desfeita'), mas não há edição nem desfazer. A parte das anotações clínicas citada por C é o U24 e não deve ser contada aqui."
+ },
+ {
+  "id": "U9",
+  "heuristica": "H2",
+  "gravidade_na_versao_anterior": 3,
+  "descricao": "Card de HbA1c: mensagem e cor de sucesso para HbA1c baixa com hipoglicemias",
+  "observacao_do_verificador": "Inicial: a frase fixa 'Não desanime...' aparece em verde para qualquer valor (6,1% e 4,2%), e o painel da médica também mostra a HbA1c em verde. Final: o texto varia, mas a paciente B (4,2%, com hipoglicemias) recebe 'Muito bem, você está dentro da meta' em verde. Isso reforça como sucesso um sinal clínico de excesso de tratamento; mantenho 3 pelo impacto sobre o grupo de maior risco. No painel da médica, o verde foi removido."
+ },
+ {
+  "id": "U10",
+  "heuristica": "H1",
+  "gravidade_na_versao_anterior": 1,
+  "descricao": "Gráfico: escala fixa, sem faixa-alvo, sem unidade e sem legenda",
+  "observacao_do_verificador": "Inicial: escala fixa de 50 a 500, sem faixa-alvo nem unidade no eixo, curva achatada. Porém, ao tocar, aparece um tooltip com o valor e 'Glicemia (mg/dL)', então 'sem valores' é exagero; baixo para 2. Final: faixa-alvo e escala adaptativa; faltam legenda da faixa e unidade no eixo (1). Ter só 2 pontos no 'Dia' reflete os dados (2 medições no dia), não é defeito. O mascaramento por médias diárias é outro problema (N1)."
+ },
+ {
+  "id": "U12",
+  "heuristica": "H8",
+  "gravidade_na_versao_anterior": 2,
+  "descricao": "Barra de navegação flutuante cobre conteúdo",
+  "observacao_do_verificador": "Confirmado nas duas versões: a barra flutuante cobre o eixo e o tooltip do gráfico (inclusive o valor tocado), as abas do Perfil, o campo de mensagem do chat e os cards de pacientes da médica. O conteúdo fica acessível ao rolar, então continua 2."
+ },
+ {
+  "id": "U13",
+  "heuristica": "H4",
+  "gravidade_na_versao_anterior": 2,
+  "descricao": "Abas do perfil abaixo do formulário, aba ativa esmaecida, limites escondidos",
+  "observacao_do_verificador": "Confirmado: as abas 'Dados pessoais/Dados clínicos' ficam abaixo do formulário, num carrossel com pontos. A aba ativa está disabled e com opacity 0,5 (parece desabilitada), enquanto a inativa parece selecionada: o padrão fica invertido. Os limites de alerta só existem em 'Dados clínicos'."
+ },
+ {
+  "id": "U14",
+  "heuristica": "H4",
+  "gravidade_na_versao_anterior": 1,
+  "descricao": "\"Revogar vínculo\" (ação destrutiva) em botão verde",
+  "observacao_do_verificador": "Confirmado: 'Revogar vínculo' é verde cheio (rgb 49,129,80) e 'Sim, desvincular' é azul primário, enquanto 'Revogar'/'Sim, revogar' da médica e 'Sim, excluir' são vermelhos. Mas existe um diálogo de confirmação claro e a ação é reversível com novo código; por isso o risco real de engano é baixo e baixo de 2 para 1 (inconsistência visual)."
+ },
+ {
+  "id": "U15",
+  "heuristica": "H1",
+  "gravidade_na_versao_anterior": 2,
+  "descricao": "Chat só pelo Perfil; sem indicador de mensagens novas",
+  "observacao_do_verificador": "Inicial: o chat só abre por Perfil > Abrir chat, e não há indicador de mensagem nova. Final: o Chat entrou na barra do paciente, mas depois de a paciente B enviar mensagem o painel da médica não mostra nada (ela não tem sino nem lista de conversas). O que persiste é falta de visibilidade de estado (H1), não H7; mantenho 2 pelo risco de mensagens clínicas não lidas."
+ },
+ {
+  "id": "U16",
+  "heuristica": "H4",
+  "gravidade_na_versao_anterior": 2,
+  "descricao": "Nova refeição: horário vazio sem \"Agora\", rótulo ambíguo, carboidratos obrigatório",
+  "observacao_do_verificador": "Confirmado: o horário começa vazio e é obrigatório, sem 'Agora' (inconsistente com Nova Glicose). 'Carboidratos (g)' é obrigatório. O campo 'Refeição' tem o placeholder 'Buscar refeição já registrada', e o placeholder de carboidratos (298 px) não cabe no campo (282 px). O relato mistura inconsistência (H4) com exigência de dado difícil (H5/H10); o formato 'mm/dd/yyyy' das capturas vem do Chromium headless, não do sistema."
+ },
+ {
+  "id": "U17",
+  "heuristica": "H10",
+  "gravidade_na_versao_anterior": 2,
+  "descricao": "Falta ajuda para termos (contextos, carboidratos, HbA1c, limites)",
+  "observacao_do_verificador": "Inicial: não há ajuda para contextos, HbA1c nem carboidratos. Final: o '?' do Contexto explica Jejum, Depois de comer e Antes de dormir, mas não 'Outro'. 'Carboidratos (g)', obrigatório, continua sem ajuda, e não há explicação do que é HbA1c. Correção ao relato: os 'Limites de alerta' já têm texto explicativo nas duas versões (e um '?' na final)."
+ },
+ {
+  "id": "U18",
+  "heuristica": "H2",
+  "gravidade_na_versao_anterior": 1,
+  "descricao": "Convenções fora do padrão brasileiro e textos em inglês (ponto decimal, \"Login\", \"Close\", arquivo do PDF)",
+  "observacao_do_verificador": "Confirmado: decimal com ponto ('6.1%', '4.2%', também no PDF), botão 'Login', crédito 'Work illustrations by Storyset', nome acessível 'Close' no X dos modais e arquivo 'relatorio-vitta-weekly.pdf'. É falta de correspondência com a língua e as convenções do usuário (H2), não de consistência interna. 'Dr(a). Dra.' é o U19 e não deve ser contado aqui."
+ },
+ {
+  "id": "U19",
+  "heuristica": "H8",
+  "gravidade_na_versao_anterior": 1,
+  "descricao": "Tratamento duplicado \"Dr(a). Dra.\"",
+  "observacao_do_verificador": "Confirmado no Perfil, no Chat e no diálogo de desvincular: 'Dr(a). Dra. Teste (Médica de Teste)'. É cosmético."
+ },
+ {
+  "id": "U20",
+  "heuristica": "H7",
+  "gravidade_na_versao_anterior": 2,
+  "descricao": "Relatório: sem \"3 meses\", sem datas do período, sem resumo",
+  "observacao_do_verificador": "Confirmado: só há Dia/Semana/Mês (sem '3 meses' nem período livre), e o PDF diz 'Período: Semana' sem datas de início e fim nem estatísticas (média, % no alvo, contagem de hipo/hiper). Correção ao relato: o PDF traz a HbA1c estimada, os registros agrupados por dia com data e uma coluna 'Alerta', então dizer que não há nenhum resumo é exagero."
+ },
+ {
+  "id": "U21",
+  "heuristica": "H7",
+  "gravidade_na_versao_anterior": 2,
+  "descricao": "Painel do médico: cards sem última medição, sem ordenação por risco nem busca",
+  "observacao_do_verificador": "Confirmado: o convite e os códigos ocupam a primeira tela e a lista fica abaixo da dobra. Os cards mostram HbA1c e um rótulo genérico, sem a última glicemia nem a data; não há busca, filtro ou ordenação por risco (a paciente B, com hipoglicemias, é a última). Na final, a HbA1c deixou de ser verde. O fundo rosa igual para todos é o U28."
+ },
+ {
+  "id": "U22",
+  "heuristica": "H7",
+  "gravidade_na_versao_anterior": 1,
+  "descricao": "Código de convite sem copiar/compartilhar e sem validade",
+  "observacao_do_verificador": "Confirmado: o código de 8 caracteres não tem botão de copiar/compartilhar nem validade informada. Como a tarefa é pouco frequente (uma vez por paciente) e é possível concluí-la copiando à mão, baixo para 1."
+ },
+ {
+  "id": "U23",
+  "heuristica": "H7",
+  "gravidade_na_versao_anterior": 2,
+  "descricao": "Só histórico recente (~10 itens), sem histórico completo nem filtros",
+  "observacao_do_verificador": "Confirmado: o 'Histórico recente' mostra exatamente 10 itens numa caixa com rolagem interna (320 px de 748). Não há histórico completo nem filtros, nem para o paciente nem para a médica. Medições antigas só aparecem no PDF ou no gráfico de médias."
+ },
+ {
+  "id": "U24",
+  "heuristica": "H3",
+  "gravidade_na_versao_anterior": 2,
+  "descricao": "Anotações clínicas sem edição nem exclusão",
+  "observacao_do_verificador": "Confirmado: a anotação clínica salva não tem botão de editar nem de excluir, nas duas versões."
+ },
+ {
+  "id": "U25",
+  "heuristica": "H8",
+  "gravidade_na_versao_anterior": 1,
+  "descricao": "Contraste insuficiente de textos e botões",
+  "observacao_do_verificador": "Inicial medido: texto cinza #9CA3AF sobre branco com 2,54:1 ('Esqueci minha senha', textos secundários, placeholders), branco sobre o azul do botão com 3,19:1 e o verde da HbA1c com 2,78:1, em todas as telas. Mantenho 2 (B deu 3): prejudica a leitura, mas não impede tarefas. Final: login, cadastro e início passam no AA; restam casos limítrofes ('Revogar' vermelho de 12 px com 4,38:1; subtítulos cinza sobre o fundo do cabeçalho com cerca de 4,1:1)."
+ },
+ {
+  "id": "U26",
+  "heuristica": "H1",
+  "gravidade_na_versao_anterior": 1,
+  "descricao": "Gráfico vazio sem mensagem para conta nova",
+  "observacao_do_verificador": "Confirmado: numa conta nova, o gráfico aparece vazio, só com os dias, sem mensagem nem convite para o primeiro registro (o histórico diz 'Nenhum registro ainda.'). Ver também N2: o gráfico continua vazio mesmo depois dos primeiros registros do dia."
+ },
+ {
+  "id": "U27",
+  "heuristica": "H1",
+  "gravidade_na_versao_anterior": 3,
+  "descricao": "Sem alerta ao registrar valor fora dos limites; notificações sem hipo/hiper",
+  "observacao_do_verificador": "Confirmado: registrar 35 mg/dL (rotulado 'Hipoglicemia grave') ou 245 mg/dL não gera alerta nem orientação. Na final aparece só o toast 'Glicose registrada' e o convite 'Que tal registrar sua refeição?', e as notificações continuam só motivacionais (a paciente B recebe 'Continue assim!'). É o problema clinicamente mais relevante; mantenho 3 porque o registro em si se completa e o rótulo aparece no histórico. Na correção deve ser tratado como prioridade máxima."
+ },
+ {
+  "id": "U28",
+  "heuristica": "H4",
+  "gravidade_na_versao_anterior": 2,
+  "descricao": "Hipo e hiperglicemia com a mesma cor, sem legenda",
+  "observacao_do_verificador": "Confirmado: 'Hipoglicemia grave' (35) e 'Hiperglicemia' (245) usam o mesmo fundo rosa, lado a lado; o mesmo vale para os cards da médica. Como há rótulo de texto, não viola o WCAG 1.4.1, mas a cor não diferencia urgências opostas."
+ },
+ {
+  "id": "U29",
+  "heuristica": "H5",
+  "gravidade_na_versao_anterior": 2,
+  "descricao": "Alvos de toque pequenos",
+  "observacao_do_verificador": "Medido: X dos modais com 16×16, 'Revogar' com 66×24, 'Alterar senha' com 95×20, botões de período com 28 px de altura e 'Esqueci minha senha' (final) com 128×16. A final acrescenta alvos pequenos novos: lixeira 'Excluir registro' com 32×32 (vizinha de outros itens) e '?' de ajuda com 20×20."
+ },
+ {
+  "id": "U30",
+  "heuristica": "H4",
+  "gravidade_na_versao_anterior": 1,
+  "descricao": "Tipografia diferente nos modais",
+  "observacao_do_verificador": "Confirmado por estilo computado: rótulos e campos dos modais usam Quicksand, e o resto do sistema usa Poppins. É cosmético."
+ },
+ {
+  "id": "U31",
+  "heuristica": "H9",
+  "gravidade_na_versao_anterior": 1,
+  "descricao": "Redefinir senha: campos apagados após erro (tela nova)",
+  "observacao_do_verificador": "Confirmado: depois de 'As senhas não coincidem.', os DOIS campos são apagados (o relato B está certo; A diz só 'Nova senha'), e a mensagem não indica o campo. Limpar campos de senha é prática aceitável por segurança, então fica cosmético (1)."
+ },
+ {
+  "id": "U32",
+  "heuristica": "H2",
+  "gravidade_na_versao_anterior": 2,
+  "descricao": "Gráfico \"Dia\": eixo de tempo categórico e linha suavizada entre medições",
+  "observacao_do_verificador": "Confirmado: no 'Dia', o eixo X é categórico (3 medições no mesmo minuto, 22:40, ficam igualmente espaçadas), a curva suavizada cria um vale e um pico entre os pontos, e o eixo Y usa marcas como 35/95/155/215/265. O relato o chama de 'novo', mas o mesmo eixo categórico já existe na versão inicial (i_novo_graf_Dia.png)."
+ },
+ {
+  "id": "U33",
+  "heuristica": "H4",
+  "gravidade_na_versao_anterior": 1,
+  "descricao": "Chat aberto pela barra mostra \"← Perfil\" como origem",
+  "observacao_do_verificador": "Confirmado: com o ícone Chat ativo na barra, o cabeçalho mostra '← Perfil' como origem, o que confunde a orientação (falha no Trunk Test 'onde estou')."
+ },
+ {
+  "id": "N1",
+  "heuristica": "H1",
+  "gravidade_na_versao_anterior": 3,
+  "descricao": "Os gráficos de Semana, Mês e 3 meses mostram a MÉDIA diária: um dia com 35 mg/dL (hipoglicemia grave) e 245 mg/dL aparece como cerca de 127 mg/dL, dentro da faixa verde, e o tooltip mostra um único valor por dia. As hipoglicemias da paciente B ficam invisíveis no gráfico da médica (linha sempre perto de 70-80), e o histórico só mostra 10 itens. O gráfico, principal resumo para a médica e o paciente, esconde justamente os eventos de risco. O defeito também existe na inicial. Não é o U10 (escala/legenda).",
+  "telas": "Gráfico Semana/Mês/3 meses (paciente e tela do paciente na visão da médica)"
+ },
+ {
+  "id": "N2",
+  "heuristica": "H1",
+  "gravidade_na_versao_anterior": 2,
+  "descricao": "Com registros em um único dia (por exemplo, o primeiro dia de uso), Semana, Mês e 3 meses não desenham nada: um só ponto não gera linha e não há marcadores. O usuário registra e o gráfico continua vazio, o que sugere que o registro falhou. Difere do U26 (conta sem nenhum registro). O defeito também existe na inicial.",
+  "telas": "Início do paciente (gráfico) com dados de um único dia"
+ },
+ {
+  "id": "N3",
+  "heuristica": "H2",
+  "gravidade_na_versao_anterior": 2,
+  "descricao": "A HbA1c estimada aparece com apenas 3 medições feitas no mesmo minuto ('6.0%', 'Muito bem, você está dentro da meta'), e o texto diz que foi 'calculada a partir dos seus registros dos últimos 90 dias'. Não há quantidade mínima de dados nem aviso de baixa confiabilidade: uma estimativa clínica sem base é apresentada como resultado, e com elogio.",
+  "telas": "Início do paciente (card HbA1c) e painel da médica"
+ },
+ {
+  "id": "N4",
+  "heuristica": "H4",
+  "gravidade_na_versao_anterior": 1,
+  "descricao": "O <title> do documento é sempre 'Vitta' (login, início, perfil, chat, relatórios, tela do paciente). Isso falha no WCAG 2.4.2 e no Trunk Test ('em que página estou?') para leitores de tela, abas e histórico. Também não há título visível de página no Início.",
+  "telas": "Todas as telas"
+ },
+ {
+  "id": "N5",
+  "heuristica": "H4",
+  "gravidade_na_versao_anterior": 1,
+  "descricao": "Faltam nomes acessíveis: o link do logotipo (69×24, leva ao Início) não tem nome; o campo de mensagem do chat (paciente e médica) só tem placeholder, sem <label>; o item ativo da barra não expõe aria-current; e o SVG do gráfico recebe foco pelo teclado sem nome. O foco visível existe (anel de 3 px), mas é claro e de baixo contraste (WCAG 1.1.1, 1.3.1, 4.1.2).",
+  "telas": "Cabeçalho (todas), Chat, tela do paciente (médica), barra de navegação"
+ }
+]

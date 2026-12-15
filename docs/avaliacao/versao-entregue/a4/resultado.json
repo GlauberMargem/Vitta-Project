@@ -1,0 +1,265 @@
+{
+ "avaliador": "A4",
+ "problemas": [
+  {
+   "id": "A4-1",
+   "telas": "Gráfico de glicemia (início do paciente e tela do paciente na visão do médico)",
+   "heuristica": "H4",
+   "descricao": "A faixa verde do gráfico vai de ~70 a ~180 mg/dL e só a linha de hipoglicemia (70) é desenhada. Glicemias de jejum entre 130 e 180 (ex.: 139, 141, 149 mg/dL da paciente C) ficam dentro da faixa verde, mas na lista logo abaixo aparecem destacadas em rosa como 'Hiperglicemia'. A legenda não explica a faixa verde. O gráfico e a lista dão mensagens contrárias sobre o mesmo valor.",
+   "gravidade": 3,
+   "recomendacao": "Usar no gráfico os mesmos limites do perfil (jejum/antes de dormir e pós-prandial), desenhar a linha de hiperglicemia, colorir os pontos fora da faixa e explicar a faixa verde na legenda.",
+   "evidencia": "/root/eval_a4/shots/102_excluido.png"
+  },
+  {
+   "id": "A4-2",
+   "telas": "Gráfico de glicemia (paciente e médico)",
+   "heuristica": "H4",
+   "descricao": "A linha tracejada vermelha do 'menor valor' e a linha tracejada vermelha do limite de hipoglicemia (70 mg/dL) têm a mesma cor e o mesmo estilo. Na paciente B, com valores perto de 70, as duas linhas se sobrepõem e não dá para distingui-las.",
+   "gravidade": 2,
+   "recomendacao": "Diferenciar as duas linhas pela cor, pela espessura ou por um rótulo direto ('Limite 70'), ou trocar o limite por uma faixa sombreada.",
+   "evidencia": "/root/eval_a4/shots/60_pb_dash.png"
+  },
+  {
+   "id": "A4-3",
+   "telas": "Gráfico de glicemia, período 7 dias",
+   "heuristica": "H8",
+   "descricao": "No eixo X falta o rótulo 'Seg 14', embora exista ponto nesse dia, e há um vão entre 'Dom 13' e 'Ter 15'. O eixo Y usa marcas irregulares (40, 85, 130, 175, 202). Na dica do ponto, o rótulo encosta no valor ('Glicemia (mg/dL)121').",
+   "gravidade": 1,
+   "recomendacao": "Mostrar todos os dias do período, usar marcas redondas no eixo Y (50/100/150/200) e separar rótulo e valor na dica.",
+   "evidencia": "/root/eval_a4/shots/43_chart_tap.png"
+  },
+  {
+   "id": "A4-4",
+   "telas": "Início do paciente: tendência da semana",
+   "heuristica": "H6",
+   "descricao": "Para saber a tendência da semana, o paciente precisa ler um gráfico com média, mínimo e máximo, e tocar nos pontos para ver os números. Não há resumo em texto (média da semana, quantas medições ficaram na meta, comparação com a semana anterior). Isso pesa para idosos e pessoas com baixo letramento.",
+   "gravidade": 2,
+   "recomendacao": "Pôr acima do gráfico um resumo em linguagem simples, por exemplo 'Média 7 dias: 118 mg/dL; 12 de 14 medições na meta; estável em relação à semana passada'.",
+   "evidencia": "/root/eval_a4/shots/42_chart_7dias.png"
+  },
+  {
+   "id": "A4-5",
+   "telas": "Histórico, início do paciente e anotações clínicas do médico",
+   "heuristica": "H3",
+   "descricao": "Não há como editar uma medição ou uma refeição: só existe o ícone de lixeira. Para corrigir um valor ou um horário digitado errado, é preciso excluir e cadastrar de novo. As anotações clínicas do médico também não podem ser editadas nem excluídas depois de salvas.",
+   "gravidade": 2,
+   "recomendacao": "Permitir editar o registro ao tocar nele (valor, horário, contexto) e oferecer editar/excluir nas anotações clínicas.",
+   "evidencia": "/root/eval_a4/shots/44_historico.png"
+  },
+  {
+   "id": "A4-6",
+   "telas": "Início e histórico do paciente: excluir registro",
+   "heuristica": "H5",
+   "descricao": "A lixeira aparece ao lado de cada item da lista, inclusive na tela inicial, o que facilita toque acidental. A confirmação ('Excluir este registro? Essa ação não pode ser desfeita') não diz qual registro será apagado (valor, data e hora), e a exclusão é definitiva.",
+   "gravidade": 2,
+   "recomendacao": "Mostrar na confirmação o valor, o contexto e a data/hora do registro. Considerar 'Desfazer' por alguns segundos e tirar a lixeira da tela inicial, deixando-a só no histórico ou dentro do item.",
+   "evidencia": "/root/eval_a4/shots/34_excluir_confirm.png"
+  },
+  {
+   "id": "A4-7",
+   "telas": "Modal Nova refeição",
+   "heuristica": "H4",
+   "descricao": "Na glicose, o horário vem como 'Agora', com a opção 'Outro horário'. Na refeição, o campo 'Horário da refeição' vem vazio, é obrigatório e só aceita o seletor de data/hora, então o usuário sempre precisa preencher. O texto de exemplo do campo de carboidratos aparece cortado ('…da refeiçã').",
+   "gravidade": 2,
+   "recomendacao": "Usar o mesmo padrão da glicose (Agora / Outro horário, com a hora atual já preenchida) e encurtar o texto de exemplo ('Ex.: 45').",
+   "evidencia": "/root/eval_a4/shots/35_nova_refeicao.png"
+  },
+  {
+   "id": "A4-8",
+   "telas": "Modal Nova refeição",
+   "heuristica": "H7",
+   "descricao": "O campo 'Refeição' sugere refeições já registradas, mas, ao escolher uma delas (ex.: 'Almoço (teste): arroz, feijão e frango', que tinha 65 g), os carboidratos não são preenchidos. O paciente precisa lembrar e redigitar o valor.",
+   "gravidade": 2,
+   "recomendacao": "Ao escolher uma refeição já registrada, preencher os carboidratos usados da última vez, deixando o valor editável.",
+   "evidencia": "/root/eval_a4/shots/104_ref_sem_autofill.png"
+  },
+  {
+   "id": "A4-9",
+   "telas": "Aviso de hiperglicemia após registrar; etiquetas de estado",
+   "heuristica": "H8",
+   "descricao": "O aviso de saúde mais importante ('Glicose acima do limite… fale com seu médico') usa texto laranja (#DC7609) sobre fundo creme, com contraste de 3,08:1 em 13 px, abaixo do mínimo de 4,5:1. As etiquetas 'Hiperglicemia'/'Hipoglicemia' têm 12 px. Para um público idoso, isso dificulta a leitura.",
+   "gravidade": 2,
+   "recomendacao": "Escurecer o texto do aviso (contraste de pelo menos 4,5:1) ou usar texto escuro com ícone colorido, e subir a fonte dos avisos e etiquetas para 16 px ou mais.",
+   "evidencia": "/root/eval_a4/shots/100_pc_toast_hiper.png"
+  },
+  {
+   "id": "A4-10",
+   "telas": "Perfil (paciente e médico)",
+   "heuristica": "H6",
+   "descricao": "As abas 'Dados pessoais' e 'Dados clínicos' ficam abaixo do formulário, parecem um carrossel (com pontinhos) e a aba selecionada aparece desbotada, como se estivesse desativada. Os 'Limites de alerta' ficam escondidos em 'Dados clínicos', e só é possível achá-los rolando a tela e adivinhando.",
+   "gravidade": 2,
+   "recomendacao": "Colocar as abas no topo, com destaque claro na aba ativa, ou listar as seções em sequência com títulos ('Limites de alerta' visível).",
+   "evidencia": "/root/eval_a4/shots/51_perfil_abas.png"
+  },
+  {
+   "id": "A4-11",
+   "telas": "Notificações (sino) do paciente",
+   "heuristica": "H1",
+   "descricao": "O ponto vermelho no sino continua aceso depois que o paciente abre e fecha as notificações, e aparece até quando só há mensagem de incentivo. Os alertas listados não levam ao registro correspondente.",
+   "gravidade": 2,
+   "recomendacao": "Apagar o indicador quando as notificações forem vistas, mostrar quantas são novas e fazer cada alerta abrir o registro ou o histórico do dia.",
+   "evidencia": "/root/eval_a4/shots/61b_pb_notif_fechada.png"
+  },
+  {
+   "id": "A4-12",
+   "telas": "Painel do médico (pacientes vinculados)",
+   "heuristica": "H1",
+   "descricao": "Todos os cartões de paciente têm o mesmo fundo rosa, seja hipoglicemia ou hiperglicemia, e trazem só 'Hiperglicemia/Hipoglicemia (últimos 7 dias)' e a HbA1c. Não mostram a última medição, a data, quantos episódios houve nem a gravidade. A ordem segue as mensagens não lidas: depois que a médica leu o chat, a paciente B (hipoglicemias) foi para o fim da lista. Não há busca, filtro nem ordenação, o que pesa para quem acompanha muitos pacientes.",
+   "gravidade": 3,
+   "recomendacao": "Diferenciar hipo e hiper por cor e ícone, mostrar a última glicemia com data e a contagem de eventos, ordenar por risco por padrão (hipoglicemia grave primeiro) e oferecer busca e filtros.",
+   "evidencia": "/root/eval_a4/shots/87_med_convite.png"
+  },
+  {
+   "id": "A4-13",
+   "telas": "Painel do médico → tela do paciente",
+   "heuristica": "H4",
+   "descricao": "Tocar no cartão de um paciente com mensagem nova abre a tela já rolada até o chat (#chat). Nos demais pacientes, a tela abre no topo. O mesmo gesto leva a lugares diferentes, e o médico que quer o histórico precisa rolar de volta.",
+   "gravidade": 2,
+   "recomendacao": "Abrir sempre no topo e mostrar o aviso de mensagens nova como atalho separado ('Ver 1 mensagem').",
+   "evidencia": "/root/eval_a4/shots/103_t4_cardA_landing.png"
+  },
+  {
+   "id": "A4-14",
+   "telas": "Tela do paciente na visão do médico",
+   "heuristica": "H7",
+   "descricao": "Tudo fica numa única página longa: HbA1c, gráfico, histórico recente, PDF, chat e anotações, sem atalhos entre as seções. Não aparecem dados clínicos do paciente (tipo de diabetes, idade) nem os limites de alerta que ele configurou.",
+   "gravidade": 2,
+   "recomendacao": "Adicionar um cabeçalho com tipo de diabetes, idade e limites, e abas ou âncoras (Resumo, Histórico, Chat, Anotações).",
+   "evidencia": "/root/eval_a4/shots/81b_med_pc_full.png"
+  },
+  {
+   "id": "A4-15",
+   "telas": "Relatório em PDF (paciente e médico)",
+   "heuristica": "H8",
+   "descricao": "O PDF traz só a lista dia a dia (7 páginas para 30 dias) e a HbA1c estimada. Não tem resumo do período (média, mínima/máxima, percentual na meta, número de hipo e hiper por contexto) nem gráfico, o que dificulta a leitura na consulta.",
+   "gravidade": 2,
+   "recomendacao": "Abrir o relatório com um resumo estatístico e um gráfico do período, deixando o registro detalhado como anexo.",
+   "evidencia": "/root/eval_a4/shots/48_pdf-1.png"
+  },
+  {
+   "id": "A4-16",
+   "telas": "Histórico completo",
+   "heuristica": "H7",
+   "descricao": "Com 103 registros em 30 dias, não há filtro por tipo (glicose ou refeição), por alerta (só fora da meta) nem por contexto. Os períodos também diferem dos do gráfico: no histórico são '7 dias/30 dias/3 meses/Tudo', com padrão de 30 dias; no gráfico e no relatório são 'Hoje/7 dias/30 dias/3 meses', com padrão de 7 dias.",
+   "gravidade": 2,
+   "recomendacao": "Incluir filtros rápidos (Glicoses, Refeições, Fora da meta) e padronizar as opções de período entre histórico, gráfico e relatório.",
+   "evidencia": "/root/eval_a4/shots/44_historico.png"
+  },
+  {
+   "id": "A4-17",
+   "telas": "Perfil do paciente: Vínculo com médico (código de convite)",
+   "heuristica": "H9",
+   "descricao": "Quando o código é inválido, aparece 'Código inválido ou já utilizado.' e o campo é apagado. O usuário não consegue conferir o que digitou (ex.: S/5, Z/2) e precisa redigitar tudo. A mensagem também não orienta o que fazer.",
+   "gravidade": 2,
+   "recomendacao": "Manter o texto digitado e marcar o campo, orientar ('Confira as letras e números ou peça um novo código ao seu médico') e gerar códigos sem caracteres ambíguos.",
+   "evidencia": "/root/eval_a4/shots/68_pd_codigo_invalido.png"
+  },
+  {
+   "id": "A4-18",
+   "telas": "Início do paciente novo; sistema em geral",
+   "heuristica": "H10",
+   "descricao": "Não há ajuda geral, tutorial nem primeiros passos. A conta recém-criada cai num início com gráfico vazio e uma frase sobre HbA1c, sem orientar a registrar a primeira glicose nem a se vincular ao médico (isso só aparece ao abrir o Chat). A ajuda existente se resume a dicas pontuais (contexto e limites).",
+   "gravidade": 2,
+   "recomendacao": "Criar uma tela de boas-vindas ou uma lista de primeiros passos (registrar glicose, vincular médico, ajustar limites) e uma seção 'Ajuda' acessível pelo perfil.",
+   "evidencia": "/root/eval_a4/shots/14_cad_ok.png"
+  },
+  {
+   "id": "A4-19",
+   "telas": "Início do paciente, perfil (limites)",
+   "heuristica": "H2",
+   "descricao": "Há termos técnicos sem explicação para um público de baixo letramento: 'hemoglobina glicada', 'HbA1c', 'pós-prandial', 'Hiperglicemia/Hipoglicemia'. Além disso, o título 'hemoglobina glicada' fica sempre verde, mesmo quando o valor está fora do esperado (paciente B, 4,3%, em laranja).",
+   "gravidade": 1,
+   "recomendacao": "Usar linguagem simples junto ao termo ('açúcar alto', 'depois de comer'), oferecer uma dica de ajuda na HbA1c e aplicar a cor de estado só ao valor e à mensagem.",
+   "evidencia": "/root/eval_a4/shots/60_pb_dash.png"
+  },
+  {
+   "id": "A4-20",
+   "telas": "Login, cadastro, alterar e redefinir senha",
+   "heuristica": "H5",
+   "descricao": "Os campos de senha não têm opção de mostrar a senha. Para usuários idosos, no celular, isso aumenta os erros de digitação, sobretudo na confirmação de senha.",
+   "gravidade": 1,
+   "recomendacao": "Adicionar um ícone de olho para mostrar/ocultar a senha.",
+   "evidencia": "/root/eval_a4/shots/01_inicio.png"
+  },
+  {
+   "id": "A4-21",
+   "telas": "Modal Nova glicose",
+   "heuristica": "H9",
+   "descricao": "Quando o contexto não é escolhido, a mensagem 'Selecione o contexto da medição.' aparece embaixo, perto do botão, longe do campo, que não recebe destaque nem foco.",
+   "gravidade": 1,
+   "recomendacao": "Mostrar a mensagem logo abaixo do campo Contexto, com borda vermelha e foco no campo.",
+   "evidencia": "/root/eval_a4/shots/25_glic_outrohorario.png"
+  },
+  {
+   "id": "A4-22",
+   "telas": "Painel do médico",
+   "heuristica": "H8",
+   "descricao": "Nos cartões, o nome do paciente quebra em duas linhas ('Paciente de Teste / A') porque disputa espaço com o selo de mensagens e o texto de estado, que também quebra ('…(últimos 7 / dias)').",
+   "gravidade": 1,
+   "recomendacao": "Pôr o nome em linha própria e as informações de estado e mensagens numa segunda linha.",
+   "evidencia": "/root/eval_a4/shots/80b_med_dash_full.png"
+  }
+ ],
+ "tarefas": [
+  {
+   "tarefa": "T1-jejum",
+   "passos": 7,
+   "detalhe": [
+    "Tocar em 'Nova glicose' (início)",
+    "Digitar o valor (98)",
+    "Tocar em 'Outro horário'",
+    "Ajustar data e hora no seletor (14/12 07:00); num celular real são vários toques no seletor nativo",
+    "Tocar em 'Selecione o contexto'",
+    "Escolher 'Jejum'",
+    "Tocar em 'Inserir glicose'"
+   ],
+   "concluida": true,
+   "obs": "Aviso 'Glicose registrada' e registro no topo do histórico. Com 'Agora' seriam 5 passos. O contexto é obrigatório e o erro aparece longe do campo."
+  },
+  {
+   "tarefa": "T1-depois-de-comer",
+   "passos": 5,
+   "detalhe": [
+    "Tocar em 'Nova glicose'",
+    "Digitar o valor (182)",
+    "Tocar em 'Selecione o contexto'",
+    "Escolher 'Depois de comer'",
+    "Tocar em 'Inserir glicose' (horário 'Agora' já selecionado)"
+   ],
+   "concluida": true,
+   "obs": "Aviso amarelo de hiperglicemia com orientação; o texto tem contraste baixo. Vincular a uma refeição é opcional (+2 toques)."
+  },
+  {
+   "tarefa": "T2",
+   "passos": 1,
+   "detalhe": [
+    "Rolar a tela inicial até o cartão 'Glicemia nos últimos 7 dias' (o período 7 dias já vem selecionado)",
+    "(opcional) Tocar nos pontos para ver média/mín./máx. de cada dia"
+   ],
+   "concluida": true,
+   "obs": "Há acesso direto, mas não há resumo textual da tendência. Faltam o rótulo de segunda-feira no eixo e a linha de hiperglicemia, e a faixa verde contradiz os rótulos de hiperglicemia."
+  },
+  {
+   "tarefa": "T3",
+   "passos": 2,
+   "detalhe": [
+    "Tocar em 'Relatórios' na barra inferior",
+    "Tocar em 'Baixar relatório' (7 dias por padrão; +1 toque para escolher outro período)"
+   ],
+   "concluida": true,
+   "obs": "PDF baixado e confirmado com o nome do arquivo. O relatório é só a lista diária, sem resumo nem gráfico."
+  },
+  {
+   "tarefa": "T4",
+   "passos": 4,
+   "detalhe": [
+    "Ler o painel 'Pacientes vinculados' e identificar a paciente fora da faixa (todos os cartões rosa; o texto diz Hipo/Hiperglicemia)",
+    "Tocar no cartão da paciente (ex.: Paciente de Teste C)",
+    "Rolar até 'Histórico recente'",
+    "Tocar em 'Ver histórico completo'"
+   ],
+   "concluida": true,
+   "obs": "Para pacientes com mensagem nova, o cartão abre rolado até o chat, o que exige rolar mais para cima. Todos os cartões têm a mesma cor, então diferenciar hipo e hiper exige ler o texto."
+  }
+ ]
+}

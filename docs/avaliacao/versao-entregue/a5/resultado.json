@@ -1,0 +1,257 @@
+{
+ "avaliador": "A5",
+ "problemas": [
+  {
+   "id": "A5-1",
+   "telas": "Perfil > Dados pessoais; Perfil > Dados clínicos (dados e Limites de alerta); paciente e médico",
+   "heuristica": "H1",
+   "descricao": "Ao tocar em 'Salvar' nos dados pessoais, nos dados clínicos ou nos limites de alerta, nada visível acontece: não aparece mensagem de sucesso, toast nem mudança no botão (texto da página idêntico antes e depois). Só recarregando a página dá para confirmar que os limites foram gravados. Em contraste, registrar glicose mostra 'Glicose registrada'.",
+   "gravidade": 2,
+   "recomendacao": "Mostrar confirmação explícita após salvar ('Dados salvos', 'Limites atualizados') e estado de carregamento no botão; em caso de falha, mensagem de erro junto ao formulário.",
+   "evidencia": "/root/eval_a5/shots/a38_salvar_dados.png"
+  },
+  {
+   "id": "A5-2",
+   "telas": "Histórico recente (Início), Histórico completo; paciente",
+   "heuristica": "H3",
+   "descricao": "Registros de glicose e refeição só podem ser excluídos (ícone de lixeira); não há como editar valor, horário ou contexto. Para corrigir um erro de digitação (ex.: contexto errado) o paciente precisa excluir e registrar de novo, perdendo o horário original se não lembrar dele.",
+   "gravidade": 2,
+   "recomendacao": "Permitir tocar no registro para abrir o mesmo formulário preenchido e editar valor, horário, contexto e vínculo com refeição.",
+   "evidencia": "/root/eval_a5/shots/a17_historico.png"
+  },
+  {
+   "id": "A5-3",
+   "telas": "Todas as telas do paciente (lista de registros, modais, filtros de período, gráfico)",
+   "heuristica": "H5",
+   "descricao": "Alvos de toque e textos pequenos para público idoso: botão de excluir registro com 32x32 px, ícone de ajuda '?' com 20x20 px, 'X' de fechar o modal com 16x16 px, botões de período com 28 px de altura; textos dos eixos do gráfico e informações secundárias com 11 a 12 px. A lixeira fica colada à data de cada item, o que favorece toques errados (mitigados pela confirmação de exclusão).",
+   "gravidade": 2,
+   "recomendacao": "Alvos de pelo menos 44x44 px (principalmente fechar, ajuda e lixeira), afastar a lixeira do conteúdo ou movê-la para dentro do detalhe do registro, e usar no mínimo 14 a 16 px nos textos do gráfico e nas informações secundárias.",
+   "evidencia": "/root/eval_a5/shots/a06_glic_ajuda.png"
+  },
+  {
+   "id": "A5-4",
+   "telas": "Início (paciente), após registrar glicose fora da faixa; Notificações",
+   "heuristica": "H6",
+   "descricao": "A orientação de conduta para hipo e hiperglicemia (ex.: '15 g de carboidrato... meça de novo em 15 minutos... SAMU 192') aparece só num aviso flutuante no topo, que cobre o sino e o avatar e fica na tela até ser fechado. Depois de fechado, a orientação não pode ser consultada de novo: a lista de Notificações mostra só data, tipo e valor, sem a conduta, e os itens não são tocáveis.",
+   "gravidade": 2,
+   "recomendacao": "Manter a orientação acessível depois do aviso: no item da lista de Notificações, no registro do histórico ou numa página 'O que fazer em caso de hipoglicemia'. Posicionar o aviso sem cobrir o cabeçalho.",
+   "evidencia": "/root/eval_a5/shots/b03_hipo_grave.png"
+  },
+  {
+   "id": "A5-5",
+   "telas": "Modal Nova refeição; paciente",
+   "heuristica": "H2",
+   "descricao": "O campo 'Carboidratos (g)' é obrigatório (o formulário bloqueia o envio sem ele), enquanto o nome da refeição é opcional: uma refeição sem nome é salva como 'Refeição'. Pacientes idosos ou com baixo letramento dificilmente sabem estimar gramas de carboidrato, e não há ajuda nem exemplos de porções.",
+   "gravidade": 2,
+   "recomendacao": "Tornar os carboidratos opcionais (ou oferecer 'não sei') e privilegiar a descrição da refeição; oferecer ajuda com porções comuns (ex.: '1 colher de arroz ~ 5 g').",
+   "evidencia": "/root/eval_a5/shots/a21_refeicao_vazio.png"
+  },
+  {
+   "id": "A5-6",
+   "telas": "Card de glicemia (Início do paciente e tela do paciente na visão do médico)",
+   "heuristica": "H8",
+   "descricao": "O gráfico exige leitura técnica: seis itens de legenda (média, menor, maior, limite de hipo, faixa de jejum, faixa pós-refeição), área azul da média preenchida até o eixo e sobreposta às faixas coloridas, pontos fora da faixa na mesma cor que os demais (não há faixa vermelha abaixo de 70) e nenhum resumo em texto da tendência ('sua média subiu/caiu', '% dentro da meta'). Na paciente B, a área e as linhas somem no último dia com uma só medição. Para a T2, o paciente tem de deduzir a tendência sozinho.",
+   "gravidade": 2,
+   "recomendacao": "Acrescentar acima do gráfico um resumo em linguagem simples (média da semana, comparação com a semana anterior, nº de hipo e hiper); destacar em vermelho ou laranja os pontos fora da faixa; simplificar a legenda (ex.: mostrar menor e maior só ao tocar).",
+   "evidencia": "/root/eval_a5/shots/a18_grafico_7dias.png"
+  },
+  {
+   "id": "A5-7",
+   "telas": "Perfil (paciente e médico)",
+   "heuristica": "H6",
+   "descricao": "Os limites de alerta e o tipo de diabetes ficam escondidos na segunda 'página' do Perfil. A troca entre 'Dados pessoais' e 'Dados clínicos' (ou 'Dados profissionais') é feita por dois botões e um indicador de pontos abaixo do primeiro cartão, e o botão da seção atual aparece acinzentado, como se estivesse desabilitado. Sem saber disso, o usuário não encontra os limites.",
+   "gravidade": 2,
+   "recomendacao": "Usar abas visíveis no topo do Perfil ou mostrar todas as seções empilhadas com títulos; criar acesso direto aos 'Limites de alerta' (ex.: pela legenda do gráfico).",
+   "evidencia": "/root/eval_a5/shots/a28_perfil_1.png"
+  },
+  {
+   "id": "A5-8",
+   "telas": "Cadastro (etapas 1 e 2)",
+   "heuristica": "H5",
+   "descricao": "A regra de senha (mínimo de 8 caracteres) não é informada antes: só aparece ao tentar avançar, num balão do navegador. O e-mail já cadastrado só é detectado na etapa 2, depois de o usuário preencher nascimento, tipo de diabetes e consentimento; para corrigir, ele precisa voltar à etapa 1.",
+   "gravidade": 2,
+   "recomendacao": "Mostrar os requisitos da senha abaixo do campo desde o início e validar o e-mail (formato e duplicidade) ao sair do campo, ainda na etapa 1.",
+   "evidencia": "/root/eval_a5/shots/p13_cad_emailexistente.png"
+  },
+  {
+   "id": "A5-9",
+   "telas": "Formulários (cadastro, login, Nova glicose, Nova refeição, chat, redefinição de senha)",
+   "heuristica": "H4",
+   "descricao": "A validação mistura dois padrões: campos vazios, valores fora do intervalo e senha curta são avisados por balões nativos do navegador (no idioma do navegador; neste ambiente, em inglês: 'Value must be less than or equal to 600'), enquanto outros erros aparecem como texto vermelho em português dentro do formulário ('Selecione o contexto da medição.'). O limite de 10 a 600 mg/dL também não é informado antes.",
+   "gravidade": 1,
+   "recomendacao": "Padronizar mensagens próprias, em português, abaixo do campo (ex.: 'Digite um valor entre 10 e 600 mg/dL') e informar o intervalo aceito no rótulo ou na dica do campo.",
+   "evidencia": "/root/eval_a5/shots/a04_glic_700.png"
+  },
+  {
+   "id": "A5-10",
+   "telas": "Login > botão Google",
+   "heuristica": "H9",
+   "descricao": "O botão 'Google' leva a uma página genérica 'Server error. There is a problem with the server configuration. Check the server logs for more information.' em inglês, sem identidade do Vitta e sem link de volta para o login. (Pode decorrer da configuração do ambiente de teste, mas a falta de tratamento do erro vale para qualquer falha de login social.)",
+   "gravidade": 2,
+   "recomendacao": "Tratar a falha na própria tela de login com mensagem em português ('Não foi possível entrar com Google agora. Use e-mail e senha.') e esconder o botão quando o provedor não estiver configurado.",
+   "evidencia": "/root/eval_a5/shots/p16_google.png"
+  },
+  {
+   "id": "A5-11",
+   "telas": "Login, cadastro, redefinição de senha",
+   "heuristica": "H5",
+   "descricao": "Os campos de senha não têm a opção 'mostrar senha', o que dificulta digitar no celular para quem tem pouca familiaridade. Na redefinição de senha, depois do erro 'As senhas não coincidem', o campo 'Nova senha' é apagado e o de confirmação mantém o valor, enquanto a mensagem de erro continua visível. Isso confunde quem tenta corrigir só a confirmação.",
+   "gravidade": 2,
+   "recomendacao": "Incluir o botão de mostrar/ocultar senha; validar a coincidência enquanto o usuário digita e preservar (ou limpar ambos de forma coerente) os campos após o erro.",
+   "evidencia": "/root/eval_a5/shots/r05_redefinido.png"
+  },
+  {
+   "id": "A5-12",
+   "telas": "Relatórios (paciente) e Relatório em PDF (tela do paciente na visão do médico)",
+   "heuristica": "H8",
+   "descricao": "O PDF é só uma lista dia a dia de todas as medições e refeições (7 páginas para 30 dias da paciente A), sem resumo (média, % no alvo, contagem de hipo e hiper por contexto) nem gráfico. A única síntese é a HbA1c estimada. Para o médico numa consulta rápida, a informação relevante fica diluída.",
+   "gravidade": 2,
+   "recomendacao": "Abrir o PDF com uma página-resumo (média, desvio, % no alvo, hipo e hiper por contexto, gráfico do período) e deixar a lista detalhada como anexo.",
+   "evidencia": "/root/eval_a5/shots/pdf_a-1.png"
+  },
+  {
+   "id": "A5-13",
+   "telas": "Tela de um paciente (visão do médico)",
+   "heuristica": "H6",
+   "descricao": "A tela do paciente para o médico não mostra o contexto clínico básico: tipo de diabetes, idade e se o paciente alterou os limites de alerta (que mudam o que é marcado como hipo ou hiper e as faixas do gráfico). O médico precisa lembrar ou perguntar.",
+   "gravidade": 2,
+   "recomendacao": "Mostrar no cabeçalho do paciente: tipo de diabetes, idade, data do vínculo e os limites de alerta em uso, com destaque quando forem diferentes do padrão.",
+   "evidencia": "/root/eval_a5/shots/m02_pacA_0.png"
+  },
+  {
+   "id": "A5-14",
+   "telas": "Painel do médico e tela de um paciente (visão do médico)",
+   "heuristica": "H7",
+   "descricao": "A tela do paciente é uma única página longa (cerca de 4 telas no celular) com gráfico, histórico, PDF, chat e anotações em sequência, sem abas nem atalhos. O 'Ver histórico completo' fica a cerca de 2 telas de rolagem. Não existe lista de conversas na navegação do médico (só Início e Perfil): para ler mensagens, ele tem de abrir paciente por paciente. O painel não tem busca, filtro nem legenda para as cores das bordas (vermelho e laranja), o que pesa quando há muitos pacientes.",
+   "gravidade": 2,
+   "recomendacao": "Organizar a tela do paciente em abas (Resumo, Histórico, Chat, Anotações) ou com âncoras no topo; incluir 'Mensagens' na barra do médico; adicionar busca, ordenação e uma legenda das cores no painel.",
+   "evidencia": "/root/eval_a5/shots/m02_pacA_1.png"
+  },
+  {
+   "id": "A5-15",
+   "telas": "Anotações clínicas (visão do médico)",
+   "heuristica": "H3",
+   "descricao": "Depois de salva, uma anotação clínica não pode ser editada nem excluída: não há nenhum controle junto às notas. Um erro de digitação ou uma nota no paciente errado fica permanente.",
+   "gravidade": 2,
+   "recomendacao": "Permitir editar e excluir a nota (com confirmação), mantendo registro da data de alteração.",
+   "evidencia": "/root/eval_a5/shots/m05_nota_salva.png"
+  },
+  {
+   "id": "A5-16",
+   "telas": "Histórico completo (paciente e médico); filtros de período",
+   "heuristica": "H7",
+   "descricao": "O histórico não tem filtro por tipo (só glicose, só refeições, só fora da faixa) nem busca; em 30 dias a paciente A tem 101 registros numa rolagem longa. Os períodos também são inconsistentes: o gráfico do Início abre em '7 dias' e tem 'Hoje', mas não 'Tudo'; o Histórico abre em '30 dias' e tem 'Tudo', mas não 'Hoje'.",
+   "gravidade": 1,
+   "recomendacao": "Adicionar filtros rápidos por tipo e 'fora da faixa' e alinhar o conjunto e o padrão dos períodos entre Início, Histórico e Relatórios.",
+   "evidencia": "/root/eval_a5/shots/a17_historico.png"
+  },
+  {
+   "id": "A5-17",
+   "telas": "Sistema como um todo (paciente e médico)",
+   "heuristica": "H10",
+   "descricao": "Não há seção de ajuda nem de perguntas frequentes. A ajuda se limita a dois ícones '?' (Contexto e Limites de alerta), e o do Contexto não explica a opção 'Outro'. Nada explica como ler o gráfico, o que é a HbA1c estimada, como se vincular ao médico (a instrução só aparece no Chat quando não há vínculo) ou o que fazer em hipoglicemia fora do momento do aviso.",
+   "gravidade": 2,
+   "recomendacao": "Criar uma página 'Ajuda' acessível pelo Perfil, com textos curtos e ilustrados para as tarefas principais, e completar o '?' do Contexto com a opção 'Outro'.",
+   "evidencia": "/root/eval_a5/shots/a06_glic_ajuda.png"
+  },
+  {
+   "id": "A5-18",
+   "telas": "Cabeçalho > Notificações (paciente)",
+   "heuristica": "H1",
+   "descricao": "O ponto vermelho do sino continua aceso depois de o paciente abrir e fechar as notificações (visto em todas as telas seguintes), então não diferencia alerta novo de alerta já visto. Os alertas listados não indicam o contexto da medição (jejum, depois de comer) nem levam ao registro.",
+   "gravidade": 1,
+   "recomendacao": "Apagar o indicador quando o usuário abrir a lista (ou marcar alertas como lidos), mostrar o contexto em cada alerta e tornar o item tocável até o registro.",
+   "evidencia": "/root/eval_a5/shots/a14_notificacoes.png"
+  },
+  {
+   "id": "A5-19",
+   "telas": "Modal Nova refeição; modal Nova glicose",
+   "heuristica": "H8",
+   "descricao": "O placeholder do nome da refeição aparece cortado ('Ex.: almoço (ou escolha uma já regi'). A lista 'Vincular a uma refeição' estoura a largura do modal até a borda da tela, com itens quebrados em duas linhas.",
+   "gravidade": 1,
+   "recomendacao": "Encurtar o placeholder (ex.: 'Ex.: almoço') e pôr a dica de escolher uma refeição já registrada abaixo do campo; limitar a lista suspensa à largura do modal.",
+   "evidencia": "/root/eval_a5/shots/a23_refeicao_sugestoes.png"
+  },
+  {
+   "id": "A5-20",
+   "telas": "Início do paciente > card de hemoglobina glicada",
+   "heuristica": "H4",
+   "descricao": "No card da HbA1c, o termo 'hemoglobina glicada' aparece sempre em verde, mesmo quando o valor está fora da meta e exibido em laranja (paciente B, 4,3%, 'Valor mais baixo que o esperado'). A cor verde, que no resto do sistema indica 'dentro da meta', manda um sinal contraditório.",
+   "gravidade": 1,
+   "recomendacao": "Usar uma cor neutra no termo ou aplicar ao título a mesma cor do status do valor.",
+   "evidencia": "/root/eval_a5/shots/b01_dash.png"
+  },
+  {
+   "id": "A5-21",
+   "telas": "Perfil > Limites de alerta; gráfico (tooltip x legenda)",
+   "heuristica": "H4",
+   "descricao": "A terminologia muda entre telas: os limites usam 'Hiperglicemia pós-prandial', enquanto o registro e o gráfico usam 'Depois de comer'; o tooltip do gráfico chama a linha de 'Glicemia (mg/dL)' e a legenda a chama de 'Média de cada dia'; ora 'HbA1c', ora 'hemoglobina glicada'.",
+   "gravidade": 1,
+   "recomendacao": "Adotar um vocabulário único e leigo ('depois de comer', 'média do dia') e, quando usar termo técnico, mostrá-lo entre parênteses.",
+   "evidencia": "/root/eval_a5/shots/a29_clinicos_1.png"
+  }
+ ],
+ "tarefas": [
+  {
+   "tarefa": "T1-jejum",
+   "passos": 7,
+   "detalhe": [
+    "Início: tocar 'Nova glicose' (abre modal)",
+    "Digitar o valor (98)",
+    "Tocar 'Outro horário'",
+    "Ajustar data/hora no seletor nativo (1 interação; pode exigir mais toques no seletor do celular)",
+    "Tocar 'Contexto' (abre lista)",
+    "Escolher 'Jejum'",
+    "Tocar 'Inserir glicose' (aviso 'Glicose registrada')"
+   ],
+   "concluida": true,
+   "obs": "Registro feito para 14/12 07:10 e exibido no histórico com o horário certo. Se a medição for 'agora', são 5 passos. Depois de salvar, a página rola sozinha para baixo."
+  },
+  {
+   "tarefa": "T1-depois-de-comer",
+   "passos": 5,
+   "detalhe": [
+    "Início: tocar 'Nova glicose'",
+    "Digitar o valor (250)",
+    "Tocar 'Contexto'",
+    "Escolher 'Depois de comer'",
+    "Tocar 'Inserir glicose' (horário 'Agora' já vem marcado)"
+   ],
+   "concluida": true,
+   "obs": "Vincular a uma refeição é opcional (+2 toques). Com 250 mg/dL aparece um aviso amarelo de hiperglicemia com orientação, que fica na tela até ser fechado e cobre o cabeçalho. O registro de teste foi excluído depois (2 toques: lixeira e 'Sim, excluir')."
+  },
+  {
+   "tarefa": "T2",
+   "passos": 1,
+   "detalhe": [
+    "Início: rolar até o card 'Glicemia nos últimos 7 dias' (o período '7 dias' já vem selecionado)",
+    "(Opcional) tocar num dia do gráfico para ver média, menor e maior valor"
+   ],
+   "concluida": true,
+   "obs": "Acesso rápido, mas a tendência precisa ser deduzida do gráfico: não há resumo em texto e a legenda tem 6 itens (ver A5-6). 30 dias e 3 meses: +1 toque."
+  },
+  {
+   "tarefa": "T3",
+   "passos": 3,
+   "detalhe": [
+    "Tocar 'Relatórios' na barra inferior",
+    "Escolher o período (opcional; o padrão é 7 dias; foi escolhido 30 dias)",
+    "Tocar 'Baixar relatório' (o PDF é baixado e aparece 'Relatório baixado: relatorio-vitta-30-dias-2026-12-15.pdf')"
+   ],
+   "concluida": true,
+   "obs": "2 passos com o período padrão. O PDF tem 7 páginas de lista sem resumo (ver A5-12)."
+  },
+  {
+   "tarefa": "T4",
+   "passos": 3,
+   "detalhe": [
+    "Painel: identificar visualmente o paciente fora da faixa (card da Paciente B com borda vermelha e 'Últimos 7 dias: 4 hipoglicemias', primeiro da lista); 0 toques",
+    "Tocar no card 'Paciente de Teste B' (abre a tela do paciente)",
+    "Rolar cerca de 2 telas até o fim do 'Histórico recente'",
+    "Tocar 'Ver histórico completo'"
+   ],
+   "concluida": true,
+   "obs": "A identificação é imediata pelas cores e pela contagem de hipo e hiper, mas não há legenda das cores. O histórico recente já aparece na tela do paciente (1 toque); o histórico completo fica no fim de uma página longa (ver A5-14)."
+  }
+ ]
+}
