@@ -1,0 +1,19 @@
+digraph G {
+  graph [rankdir=TB, nodesep=0.35, ranksep=0.32, dpi=200, bgcolor=white, pad=0.2];
+  node  [shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#1F4E79", penwidth=1.4,
+         fontname="Liberation Sans", fontsize=12, width=4.6, height=0.55, margin="0.18,0.08"];
+  edge  [color="#333333", arrowsize=0.8, penwidth=1.1];
+
+  p1 [label="1. Identificação do problema\n(registro glicêmico e comunicação paciente–médico)"];
+  p2 [label="2. Levantamento de requisitos\n(revisão da literatura e trabalhos correlatos – Quadros 3 e 4)"];
+  p3 [label="3. Prototipação da interface no Figma"];
+  p4 [label="4. Desenvolvimento incremental\n(sete incrementos, Git/GitHub e testes automatizados)"];
+  p5 [label="5. Preparação do ambiente de avaliação\n(versão de produção local e contas de teste)"];
+  p6 [label="6. 1ª rodada de avaliação – versão inicial (autor)\navaliação heurística, percurso das tarefas e Lighthouse", fillcolor="#DDEBF7"];
+  p7 [label="7. Correção dos problemas identificados"];
+  p8 [label="8. 2ª rodada de avaliação – versão revisada (autor)\nmesmos procedimentos da 1ª rodada", fillcolor="#DDEBF7"];
+  p9 [label="9. Avaliação por avaliadores independentes\n(três agentes de IA e agente verificador – versões inicial e final)", fillcolor="#DDEBF7"];
+  p10 [label="10. Consolidação e análise dos resultados\n(problemas por heurística e gravidade, passos por tarefa, métricas)"];
+
+  p1 -> p2 -> p3 -> p4 -> p5 -> p6 -> p7 -> p8 -> p9 -> p10;
+}
