@@ -25,6 +25,7 @@ import {
   estimateHbA1c,
   glucoseAlert,
   hba1cColor,
+  hba1cStatus,
   mostSevereAlert,
   toGlucoseThresholds,
 } from "@/lib/patient/glucose";
@@ -355,7 +356,14 @@ async function DoctorDashboard({
                       {hba1c !== null ? (
                         <span
                           className="shrink-0 text-xs font-semibold"
-                          style={{ color: hba1cColor(hba1c) }}
+                          style={{
+                            // Abaixo de 5%: laranja, não verde (pode indicar
+                            // hipoglicemias frequentes), como no HbA1cCard.
+                            color:
+                              hba1cStatus(hba1c) === "LOW"
+                                ? "#B45309"
+                                : hba1cColor(hba1c),
+                          }}
                         >
                           HbA1c {formatPercent(hba1c)}
                         </span>

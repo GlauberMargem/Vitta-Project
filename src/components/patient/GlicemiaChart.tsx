@@ -64,7 +64,7 @@ export function GlicemiaChart({
       <ChartContainer config={chartConfig} className="aspect-auto h-48 w-full">
         <ComposedChart
           data={data}
-          margin={{ left: 0, right: 8, top: 8, bottom: 0 }}
+          margin={{ left: 0, right: 20, top: 8, bottom: 0 }}
         >
           <CartesianGrid vertical={false} />
           <XAxis
