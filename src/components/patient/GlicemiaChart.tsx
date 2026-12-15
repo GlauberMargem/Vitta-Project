@@ -164,7 +164,7 @@ export function GlicemiaChart({
           Meta em jejum: {thresholds.hypo} a {thresholds.hyperFasting} mg/dL
         </LegendItem>
         <LegendItem swatch={<Swatch color="rgba(249, 168, 37, 0.35)" />}>
-          Aceitável só depois de comer: até {thresholds.hyperPostprandial} mg/dL
+          Aceitável só depois de comer: abaixo de {thresholds.hyperPostprandial} mg/dL
         </LegendItem>
       </ul>
     </div>

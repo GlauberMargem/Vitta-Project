@@ -32,7 +32,11 @@ export function Navbar({ role }: { role: Role | null }) {
   return (
     <nav className="fixed bottom-4 left-1/2 z-50 flex -translate-x-1/2 items-center gap-2 rounded-lg border border-border bg-card p-1.5 shadow-lg">
       {items.map(({ href, label, icon: Icon }) => {
-        const active = pathname === href || pathname.startsWith(`${href}/`);
+        const active =
+          pathname === href ||
+          pathname.startsWith(`${href}/`) ||
+          // O histórico completo é aberto a partir do Início.
+          (href === "/dashboard" && pathname.startsWith("/historico"));
         return (
           <Link
             key={href}

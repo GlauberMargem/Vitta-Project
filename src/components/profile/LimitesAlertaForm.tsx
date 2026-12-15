@@ -111,7 +111,7 @@ export function LimitesAlertaForm(props: Thresholds) {
 
         <div className="flex flex-col gap-2">
           <Label htmlFor="hyperPostprandialThreshold" className="font-support">
-            Hiperglicemia pós-prandial (acima de, mg/dL)
+            Hiperglicemia pós-prandial (a partir de, mg/dL)
           </Label>
           <Input
             id="hyperPostprandialThreshold"
